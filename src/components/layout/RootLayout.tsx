@@ -27,12 +27,47 @@ export const RootLayout = () => {
           <aside className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                ⚡ 빠른 도구 바로가기
+                ⚡ 추천 도구 바로가기
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
                 <li>
-                  <Link to="/character-counter" className="hover:text-indigo-600 transition">
-                    • 자소서 글자수 & 바이트 세기
+                  <Link to="/ladder-game" className="hover:text-indigo-600 transition font-bold text-indigo-600 dark:text-indigo-400">
+                    🪜 사다리 타기 내기 게임
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/lunch-roulette" className="hover:text-amber-600 transition font-medium text-amber-700 dark:text-amber-400">
+                    🎲 점심 메뉴 추천 룰렛
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/gpa-calculator" className="hover:text-purple-600 transition font-medium">
+                    • 대학생 학점·평점 계산기
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/vacation-calculator" className="hover:text-indigo-600 transition font-medium">
+                    • 근속 연차 및 수당 계산기
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/qr-generator" className="hover:text-indigo-600 transition font-medium">
+                    • 초간단 무료 QR 코드 생성기
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/parttime-calculator" className="hover:text-emerald-600 transition">
+                    • 2026 주휴수당 & 알바 시급
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/age-calculator" className="hover:text-rose-600 transition">
+                    • 만 나이 & 띠/별자리 계산기
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/severance-pay-calculator" className="hover:text-blue-600 transition">
+                    • 예상 법정 퇴직금 계산기
                   </Link>
                 </li>
                 <li>
@@ -41,18 +76,8 @@ export const RootLayout = () => {
                   </Link>
                 </li>
                 <li>
-                  <Link to="/clock" className="hover:text-indigo-600 transition">
-                    • 뽀모도로 25분 집중 타이머
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/calendar" className="hover:text-indigo-600 transition">
-                    • D-Day 디데이 플래너
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/holidays" className="hover:text-indigo-600 transition">
-                    • 2026/2027 공휴일 및 연차 팁
+                  <Link to="/character-counter" className="hover:text-emerald-600 transition">
+                    • 자소서 글자수 & 바이트 세기
                   </Link>
                 </li>
               </ul>
