@@ -3,7 +3,7 @@ import QRCode from 'qrcode';
 import { AdBanner } from '../components/common/AdBanner';
 
 export const QrGeneratorPage = () => {
-  const [text, setText] = useState('https://allforyou.kr');
+  const [text, setText] = useState('https://afyneed.com');
   const [qrColor, setQrColor] = useState('#000000');
   const [bgColor, setBgColor] = useState('#ffffff');
   const [size, setSize] = useState<number>(300);

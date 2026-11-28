@@ -1,2 +1,5 @@
 User-agent: *
 Allow: /
+
+# Google Search Console 및 Naver Search Advisor 크롤러용 사이트맵 주소
+Sitemap: https://afyneed.com/sitemap.xml
