@@ -1,3 +1,2 @@
 # Google AdSense ads.txt
-# 애드센스 계정 승인 후 발급받는 고유 게시자 ID(pub-XXXXXXXXXXXXXXXX)로 변경하세요.
-google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-9118835959317689, DIRECT, f08c47fec0942fa0
