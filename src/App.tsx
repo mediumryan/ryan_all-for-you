@@ -14,6 +14,13 @@ import { AgeCalculatorPage } from './pages/AgeCalculatorPage';
 import { LunchRoulettePage } from './pages/LunchRoulettePage';
 import { LadderGamePage } from './pages/LadderGamePage';
 import { QrGeneratorPage } from './pages/QrGeneratorPage';
+import { SavingsCalculatorPage } from './pages/SavingsCalculatorPage';
+import { LoanCalculatorPage } from './pages/LoanCalculatorPage';
+import { ImageCompressorPage } from './pages/ImageCompressorPage';
+import { UnitConverterPage } from './pages/UnitConverterPage';
+import { WeddingGiftCalculatorPage } from './pages/WeddingGiftCalculatorPage';
+import { CertificateCalculatorPage } from './pages/CertificateCalculatorPage';
+import { MeetingTimerPage } from './pages/MeetingTimerPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -35,6 +42,13 @@ export default function App() {
           <Route path="lunch-roulette" element={<LunchRoulettePage />} />
           <Route path="ladder-game" element={<LadderGamePage />} />
           <Route path="qr-generator" element={<QrGeneratorPage />} />
+          <Route path="savings-calculator" element={<SavingsCalculatorPage />} />
+          <Route path="loan-calculator" element={<LoanCalculatorPage />} />
+          <Route path="image-compressor" element={<ImageCompressorPage />} />
+          <Route path="unit-converter" element={<UnitConverterPage />} />
+          <Route path="wedding-gift-calculator" element={<WeddingGiftCalculatorPage />} />
+          <Route path="certificate-calculator" element={<CertificateCalculatorPage />} />
+          <Route path="meeting-timer" element={<MeetingTimerPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

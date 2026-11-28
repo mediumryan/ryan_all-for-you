@@ -2,8 +2,11 @@ import { Link, Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { AdBanner } from '../common/AdBanner';
+import { ALL_TOOLS } from '../../data/tools';
 
 export const RootLayout = () => {
+  const hotTools = ALL_TOOLS.filter((t) => t.isHot).slice(0, 8);
+
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Header />
@@ -25,61 +28,23 @@ export const RootLayout = () => {
 
           {/* 사이드바 영역 */}
           <aside className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
-            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
-                ⚡ 추천 도구 바로가기
+            <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                <span>🔥 실시간 인기 도구</span>
+                <span className="text-[10px] text-slate-400">HOT</span>
               </h3>
               <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
-                <li>
-                  <Link to="/ladder-game" className="hover:text-indigo-600 transition font-bold text-indigo-600 dark:text-indigo-400">
-                    🪜 사다리 타기 내기 게임
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/lunch-roulette" className="hover:text-amber-600 transition font-medium text-amber-700 dark:text-amber-400">
-                    🎲 점심 메뉴 추천 룰렛
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/gpa-calculator" className="hover:text-purple-600 transition font-medium">
-                    • 대학생 학점·평점 계산기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/vacation-calculator" className="hover:text-indigo-600 transition font-medium">
-                    • 근속 연차 및 수당 계산기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/qr-generator" className="hover:text-indigo-600 transition font-medium">
-                    • 초간단 무료 QR 코드 생성기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/parttime-calculator" className="hover:text-emerald-600 transition">
-                    • 2026 주휴수당 & 알바 시급
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/age-calculator" className="hover:text-rose-600 transition">
-                    • 만 나이 & 띠/별자리 계산기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/severance-pay-calculator" className="hover:text-blue-600 transition">
-                    • 예상 법정 퇴직금 계산기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/salary-calculator" className="hover:text-indigo-600 transition">
-                    • 월급 & 연봉 실수령액 계산기
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/character-counter" className="hover:text-emerald-600 transition">
-                    • 자소서 글자수 & 바이트 세기
-                  </Link>
-                </li>
+                {hotTools.map((tool) => (
+                  <li key={tool.id}>
+                    <Link
+                      to={tool.path}
+                      className="flex items-center gap-2 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
+                    >
+                      <span>{tool.icon}</span>
+                      <span className="font-medium truncate">{tool.title}</span>
+                    </Link>
+                  </li>
+                ))}
               </ul>
             </div>
 

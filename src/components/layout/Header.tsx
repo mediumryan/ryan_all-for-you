@@ -1,59 +1,165 @@
-import { NavLink } from 'react-router-dom';
-
-const navItems = [
-  { path: '/', label: '홈' },
-  { path: '/ladder-game', label: '사다리 게임' },
-  { path: '/lunch-roulette', label: '점심 룰렛' },
-  { path: '/vacation-calculator', label: '연차' },
-  { path: '/salary-calculator', label: '실수령액' },
-  { path: '/parttime-calculator', label: '주휴수당' },
-  { path: '/severance-pay-calculator', label: '퇴직금' },
-  { path: '/gpa-calculator', label: '학점 계산' },
-  { path: '/age-calculator', label: '만 나이' },
-  { path: '/qr-generator', label: 'QR 생성' },
-  { path: '/character-counter', label: '글자수' },
-  { path: '/clock', label: '세계 시계' },
-  { path: '/calendar', label: 'D-Day' },
-  { path: '/holidays', label: '공휴일' },
-];
+import { useState, useEffect } from 'react';
+import { NavLink, Link } from 'react-router-dom';
+import { TOOL_CATEGORIES, ALL_TOOLS } from '../../data/tools';
+import { SearchModal } from '../common/SearchModal';
 
 export const Header = () => {
-  return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-4 overflow-hidden">
-          <NavLink to="/" className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm font-black">
-              A
-            </span>
-            <span className="hidden sm:inline font-extrabold tracking-tight">All For You</span>
-          </NavLink>
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-          <nav className="flex items-center gap-1 overflow-x-auto py-1 scrollbar-none text-nowrap">
-            {navItems.map((item) => (
+  // Ctrl+K / Cmd+K 단축키 리스너
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+          {/* 로고 & 메인 드롭다운 네비게이션 */}
+          <div className="flex items-center gap-6">
+            <NavLink
+              to="/"
+              className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400"
+            >
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm font-black">
+                A
+              </span>
+              <span className="font-extrabold tracking-tight">All For You</span>
+            </NavLink>
+
+            {/* 데스크톱 그룹화 드롭다운 네비게이션 */}
+            <nav className="hidden lg:flex items-center gap-1">
               <NavLink
-                key={item.path}
-                to={item.path}
+                to="/"
                 className={({ isActive }) =>
-                  `rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-colors shrink-0 ${
+                  `rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
-                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'
                   }`
                 }
               >
-                {item.label}
+                홈
               </NavLink>
-            ))}
-          </nav>
+
+              {TOOL_CATEGORIES.map((category) => {
+                const categoryTools = ALL_TOOLS.filter((t) => t.category === category.key);
+                const isOpen = activeDropdown === category.key;
+
+                return (
+                  <div
+                    key={category.key}
+                    className="relative"
+                    onMouseEnter={() => setActiveDropdown(category.key)}
+                    onMouseLeave={() => setActiveDropdown(null)}
+                  >
+                    <button
+                      type="button"
+                      className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                    >
+                      <span>{category.icon}</span>
+                      <span>{category.label}</span>
+                      <span className="text-[10px] text-slate-400">▾</span>
+                    </button>
+
+                    {/* 드롭다운 메뉴 레이어 */}
+                    {isOpen && (
+                      <div className="absolute left-0 top-full w-56 rounded-2xl bg-white p-2 shadow-xl border border-slate-200 dark:bg-slate-900 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-100">
+                        <div className="px-2.5 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                          {category.description}
+                        </div>
+                        <div className="space-y-0.5">
+                          {categoryTools.map((tool) => (
+                            <Link
+                              key={tool.id}
+                              to={tool.path}
+                              onClick={() => setActiveDropdown(null)}
+                              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                            >
+                              <div className="flex items-center gap-2">
+                                <span>{tool.icon}</span>
+                                <span>{tool.title}</span>
+                              </div>
+                              {tool.isHot && (
+                                <span className="rounded bg-rose-100 px-1 py-0.2 text-[9px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                                  HOT
+                                </span>
+                              )}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </nav>
+          </div>
+
+          {/* 우측 검색 버튼 & 모바일 햄버거 토글 */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setIsSearchOpen(true)}
+              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-1.5 text-xs text-slate-500 hover:border-indigo-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 transition"
+            >
+              <span>🔍</span>
+              <span className="hidden sm:inline">기능 빠른 검색...</span>
+              <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-400 shadow-sm border border-slate-200 dark:bg-slate-700 dark:border-slate-600">
+                ⌘K
+              </kbd>
+            </button>
+
+            {/* 모바일 메뉴 버튼 */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="lg:hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              ☰
+            </button>
+          </div>
         </div>
 
-        <div className="hidden xl:flex items-center gap-2 shrink-0">
-          <span className="inline-flex items-center rounded-full bg-indigo-50 px-2.5 py-1 text-xs font-medium text-indigo-700 dark:bg-indigo-950/50 dark:text-indigo-400">
-            올인원 웹 툴킷
-          </span>
-        </div>
-      </div>
-    </header>
+        {/* 모바일 전체 카테고리 드로어 */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-4 max-h-[75vh] overflow-y-auto">
+            {TOOL_CATEGORIES.map((category) => {
+              const categoryTools = ALL_TOOLS.filter((t) => t.category === category.key);
+              return (
+                <div key={category.key} className="space-y-1.5">
+                  <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                    <span>{category.icon}</span>
+                    <span>{category.label}</span>
+                  </div>
+                  <div className="grid grid-cols-2 gap-1.5 pl-2">
+                    {categoryTools.map((tool) => (
+                      <Link
+                        key={tool.id}
+                        to={tool.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="rounded-lg p-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                      >
+                        {tool.icon} {tool.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </header>
+
+      {/* 검색 모달 */}
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+    </>
   );
 };
