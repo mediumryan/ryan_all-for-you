@@ -25,6 +25,11 @@ import { DoodlePage } from './pages/DoodlePage';
 import { ReactionTimePage } from './pages/ReactionTimePage';
 import { Game2048Page } from './pages/Game2048Page';
 import { SnakeGamePage } from './pages/SnakeGamePage';
+import { UnemploymentCalculatorPage } from './pages/UnemploymentCalculatorPage';
+import { LottoGeneratorPage } from './pages/LottoGeneratorPage';
+import { TypingTestPage } from './pages/TypingTestPage';
+import { BmiCalculatorPage } from './pages/BmiCalculatorPage';
+import { MilitaryCalculatorPage } from './pages/MilitaryCalculatorPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -57,6 +62,11 @@ export default function App() {
           <Route path="reaction-time" element={<ReactionTimePage />} />
           <Route path="game-2048" element={<Game2048Page />} />
           <Route path="snake-game" element={<SnakeGamePage />} />
+          <Route path="unemployment-calculator" element={<UnemploymentCalculatorPage />} />
+          <Route path="lotto-generator" element={<LottoGeneratorPage />} />
+          <Route path="typing-test" element={<TypingTestPage />} />
+          <Route path="bmi-calculator" element={<BmiCalculatorPage />} />
+          <Route path="military-calculator" element={<MilitaryCalculatorPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

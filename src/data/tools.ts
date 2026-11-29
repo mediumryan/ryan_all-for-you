@@ -79,6 +79,17 @@ export const ALL_TOOLS: ToolItem[] = [
     description: '사내 스탠드업 회의 및 조별과제 3분/5분 스피치 시간 제한 프로그레스 타이머',
     keywords: ['회의', '스탠드업', '타이머', '회의타이머', '발표', '스피치', '시간제한'],
   },
+  {
+    id: 'unemployment',
+    title: '2026 실업급여 모의 계산기',
+    path: '/unemployment-calculator',
+    category: 'work',
+    categoryLabel: '직장 & 급여',
+    icon: '📑',
+    description: '고용보험 가입기간 및 연령별 예상 구직급여일수와 2026년 기준 1일 상·하한액 총 수급액 산출',
+    keywords: ['실업급여', '실업급여계산', '실업급여 계산', '구직급여', '실업급여계산기', '고용보험', '이직', '퇴사'],
+    isHot: true,
+  },
 
   // 2. 금융 & 재테크
   {
@@ -147,6 +158,17 @@ export const ALL_TOOLS: ToolItem[] = [
     description: '대한민국 「만 나이 통일법」 기준 공식 나이, 12간지 띠, 별자리, 다음 생일 D-Day',
     keywords: ['만나이', '만 나이', '나이', '나이계산', '생일', '띠', '별자리', '만나이통일법'],
   },
+  {
+    id: 'military',
+    title: '군대 전역일 & 복무율 계산기',
+    path: '/military-calculator',
+    category: 'student',
+    categoryLabel: '학생 & 취업',
+    icon: '🪖',
+    description: '육군·해군·공군·해병대·공익 입대일 기준 전역일, 남은 D-Day, 계급별 진급일 및 복무율 산출',
+    keywords: ['전역일', '전역일계산', '전역일 계산', '군대', '군복무', '군복무율', '호봉', '입대', '곰신'],
+    isHot: true,
+  },
 
   // 4. 딴짓 & 놀이터
   {
@@ -191,6 +213,28 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '🐍',
     description: '벽과 꼬리를 피해 사과를 먹으며 뱀을 키우는 클래식 노키아 레트로 아케이드',
     keywords: ['스네이크', '스네이크게임', '뱀게임', '레트로게임', '미니게임', 'snake'],
+    isHot: true,
+  },
+  {
+    id: 'lotto',
+    title: '로또 6/45 번호 추첨 & 통계기',
+    path: '/lotto-generator',
+    category: 'games',
+    categoryLabel: '딴짓 & 놀이터',
+    icon: '🎱',
+    description: '물리 난수 셔플 알고리즘과 홀짝/총합 통계 필터로 1장 5게임 로또 번호 자동 추출',
+    keywords: ['로또', '로또번호', '로또생성기', '로또추첨기', '로또 645', '로또번호생성기', '복권'],
+    isHot: true,
+  },
+  {
+    id: 'typing-test',
+    title: '한글 타자 속도 측정 & 명언 연습기',
+    path: '/typing-test',
+    category: 'games',
+    categoryLabel: '딴짓 & 놀이터',
+    icon: '⌨️',
+    description: '명언과 문학 구절을 타이핑하며 실시간 분당 타수(CPM)와 정확도 피지컬 측정',
+    keywords: ['타자', '타자연습', '타자속도', '타수측정', '한글타자', '타자게임', 'wpm'],
     isHot: true,
   },
   {
@@ -287,5 +331,16 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '📐',
     description: '아파트 평수 ↔ ㎡, 인치 ↔ cm, 파운드 ↔ kg, 화씨 ↔ 섭씨, 데이터 용량 단위 변환',
     keywords: ['단위변환', '단위 변환', '평수계산', '평수 계산', '평수', '제곱미터', '인치', 'cm', '단위계산기'],
+  },
+  {
+    id: 'bmi',
+    title: 'BMI 비만도 & 기초대사량(BMR) 계산기',
+    path: '/bmi-calculator',
+    category: 'utility',
+    categoryLabel: '생활 & 편의',
+    icon: '⚖️',
+    description: '대한비만학회 기준 체질량지수(BMI), 표준체중, 기초대사량 및 다이어트 유지 칼로리(TDEE) 산출',
+    keywords: ['BMI', 'BMI계산기', '비만도', '비만도계산기', '기초대사량', 'BMR', 'TDEE', '다이어트', '표준체중'],
+    isHot: true,
   },
 ];
