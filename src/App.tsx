@@ -23,7 +23,8 @@ import { CertificateCalculatorPage } from './pages/CertificateCalculatorPage';
 import { MeetingTimerPage } from './pages/MeetingTimerPage';
 import { DoodlePage } from './pages/DoodlePage';
 import { ReactionTimePage } from './pages/ReactionTimePage';
-import { MinesweeperPage } from './pages/MinesweeperPage';
+import { Game2048Page } from './pages/Game2048Page';
+import { SnakeGamePage } from './pages/SnakeGamePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -54,7 +55,8 @@ export default function App() {
           <Route path="meeting-timer" element={<MeetingTimerPage />} />
           <Route path="doodle" element={<DoodlePage />} />
           <Route path="reaction-time" element={<ReactionTimePage />} />
-          <Route path="minesweeper" element={<MinesweeperPage />} />
+          <Route path="game-2048" element={<Game2048Page />} />
+          <Route path="snake-game" element={<SnakeGamePage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>
