@@ -21,6 +21,9 @@ import { UnitConverterPage } from './pages/UnitConverterPage';
 import { WeddingGiftCalculatorPage } from './pages/WeddingGiftCalculatorPage';
 import { CertificateCalculatorPage } from './pages/CertificateCalculatorPage';
 import { MeetingTimerPage } from './pages/MeetingTimerPage';
+import { DoodlePage } from './pages/DoodlePage';
+import { ReactionTimePage } from './pages/ReactionTimePage';
+import { MinesweeperPage } from './pages/MinesweeperPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -49,6 +52,9 @@ export default function App() {
           <Route path="wedding-gift-calculator" element={<WeddingGiftCalculatorPage />} />
           <Route path="certificate-calculator" element={<CertificateCalculatorPage />} />
           <Route path="meeting-timer" element={<MeetingTimerPage />} />
+          <Route path="doodle" element={<DoodlePage />} />
+          <Route path="reaction-time" element={<ReactionTimePage />} />
+          <Route path="minesweeper" element={<MinesweeperPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>
