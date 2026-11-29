@@ -58,8 +58,32 @@ export const Home = () => {
               value={searchFilter}
               onChange={(e) => setSearchFilter(e.target.value)}
               placeholder="원하는 기능을 검색해보세요 (예: 연차, 사다리, 대출, 학점, 환전...)"
-              className="w-full rounded-2xl bg-white/95 py-3.5 pl-12 pr-4 text-sm text-slate-900 placeholder-slate-400 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:bg-slate-900/95 dark:text-white"
+              className="w-full rounded-2xl bg-white/95 py-3.5 pl-12 pr-10 text-sm text-slate-900 placeholder-slate-400 shadow-lg focus:outline-none focus:ring-4 focus:ring-indigo-300 dark:bg-slate-900/95 dark:text-white dark:focus:ring-indigo-700"
             />
+            {searchFilter && (
+              <button
+                type="button"
+                onClick={() => setSearchFilter('')}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+              >
+                ✕
+              </button>
+            )}
+          </div>
+
+          {/* 추천 인기 검색어 칩 */}
+          <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
+            <span className="text-xs font-medium text-indigo-200 mr-1">인기 검색:</span>
+            {['연차 계산', '월급 실수령액', '사다리 타기', '점심 룰렛', '학점 계산', '이미지 압축', '2026 공휴일', 'QR 코드'].map((keyword) => (
+              <button
+                key={keyword}
+                type="button"
+                onClick={() => setSearchFilter(keyword)}
+                className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-medium text-white backdrop-blur-sm transition hover:bg-white/25 active:scale-95"
+              >
+                {keyword}
+              </button>
+            ))}
           </div>
         </div>
       </section>

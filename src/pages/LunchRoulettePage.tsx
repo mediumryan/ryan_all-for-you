@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { useTheme } from '../context/ThemeContext';
 
 const DEFAULT_MENUS = [
   '제육볶음',
@@ -28,6 +29,7 @@ const COLORS = [
 ];
 
 export const LunchRoulettePage = () => {
+  const { resolvedTheme } = useTheme();
   const [menus, setMenus] = useState<string[]>(() => {
     const saved = localStorage.getItem('afy_lunch_menus');
     return saved ? JSON.parse(saved) : DEFAULT_MENUS;
@@ -44,7 +46,7 @@ export const LunchRoulettePage = () => {
   useEffect(() => {
     localStorage.setItem('afy_lunch_menus', JSON.stringify(menus));
     drawWheel();
-  }, [menus]);
+  }, [menus, resolvedTheme]);
 
   const drawWheel = (currentRotation = rotationRef.current) => {
     const canvas = canvasRef.current;
@@ -61,6 +63,7 @@ export const LunchRoulettePage = () => {
     const centerY = height / 2;
     const radius = width / 2 - 15;
     const arc = (2 * Math.PI) / numSlices;
+    const isDark = resolvedTheme === 'dark';
 
     ctx.clearRect(0, 0, width, height);
 
@@ -73,6 +76,8 @@ export const LunchRoulettePage = () => {
       ctx.arc(centerX, centerY, radius, angle, angle + arc);
       ctx.lineTo(centerX, centerY);
       ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = isDark ? '#1e293b' : '#ffffff';
       ctx.stroke();
 
       // 텍스트 라벨
@@ -82,8 +87,8 @@ export const LunchRoulettePage = () => {
       ctx.textAlign = 'right';
       ctx.fillStyle = '#ffffff';
       ctx.font = 'bold 14px system-ui, sans-serif';
-      ctx.shadowColor = 'rgba(0,0,0,0.4)';
-      ctx.shadowBlur = 3;
+      ctx.shadowColor = 'rgba(0,0,0,0.5)';
+      ctx.shadowBlur = 4;
       ctx.fillText(menus[i], radius - 20, 5);
       ctx.restore();
     }
@@ -91,13 +96,13 @@ export const LunchRoulettePage = () => {
     // 중앙 원형 캡
     ctx.beginPath();
     ctx.arc(centerX, centerY, 24, 0, 2 * Math.PI);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = isDark ? '#0f172a' : '#ffffff';
     ctx.fill();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#334155';
+    ctx.strokeStyle = isDark ? '#64748b' : '#cbd5e1';
     ctx.stroke();
 
-    ctx.fillStyle = '#0f172a';
+    ctx.fillStyle = isDark ? '#f8fafc' : '#0f172a';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('START', centerX, centerY + 4);

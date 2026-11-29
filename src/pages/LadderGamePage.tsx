@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { useTheme } from '../context/ThemeContext';
 
 interface LadderBridge {
   col: number; // 0-indexed column (connecting col and col + 1)
@@ -46,6 +47,7 @@ const COLORS = [
 ];
 
 export const LadderGamePage = () => {
+  const { resolvedTheme } = useTheme();
   const [players, setPlayers] = useState<string[]>(['참가자 1', '참가자 2', '참가자 3', '참가자 4']);
   const [results, setResults] = useState<string[]>(['당첨', '꽝', '꽝', '꽝']);
   const [activePlayerIndex, setActivePlayerIndex] = useState<number | null>(null);
@@ -140,9 +142,11 @@ export const LadderGamePage = () => {
 
     ctx.clearRect(0, 0, width, height);
 
+    const isDark = resolvedTheme === 'dark';
+
     // 1. 세로선 그리기
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#cbd5e1';
+    ctx.strokeStyle = isDark ? '#475569' : '#cbd5e1';
     for (let c = 0; c < numCols; c++) {
       const x = getX(c);
       ctx.beginPath();
@@ -153,7 +157,7 @@ export const LadderGamePage = () => {
 
     // 2. 가로선(Bridges) 그리기
     ctx.lineWidth = 3;
-    ctx.strokeStyle = '#94a3b8';
+    ctx.strokeStyle = isDark ? '#64748b' : '#94a3b8';
     for (const bridge of bridges) {
       const x1 = getX(bridge.col);
       const x2 = getX(bridge.col + 1);
@@ -203,7 +207,7 @@ export const LadderGamePage = () => {
       }
       ctx.stroke();
     }
-  }, [players.length, bridges, currentPath, traceProgress, activePlayerIndex, topPadding, bottomPadding]);
+  }, [players.length, bridges, currentPath, traceProgress, activePlayerIndex, topPadding, bottomPadding, resolvedTheme]);
 
   useEffect(() => {
     drawLadder();

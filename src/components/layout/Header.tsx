@@ -2,6 +2,8 @@ import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
 import { TOOL_CATEGORIES, ALL_TOOLS } from '../../data/tools';
 import { SearchModal } from '../common/SearchModal';
+import { BrandLogo } from '../common/BrandLogo';
+import { ThemeToggle } from '../common/ThemeToggle';
 
 export const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -28,12 +30,9 @@ export const Header = () => {
           <div className="flex items-center gap-6">
             <NavLink
               to="/"
-              className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight text-indigo-600 dark:text-indigo-400"
+              className="group flex shrink-0 items-center transition"
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-indigo-600 text-white shadow-sm font-black">
-                A
-              </span>
-              <span className="font-extrabold tracking-tight">All For You</span>
+              <BrandLogo />
             </NavLink>
 
             {/* 데스크톱 그룹화 드롭다운 네비게이션 */}
@@ -105,7 +104,7 @@ export const Header = () => {
             </nav>
           </div>
 
-          {/* 우측 검색 버튼 & 모바일 햄버거 토글 */}
+          {/* 우측 검색 버튼 & 테마 토글 & 모바일 햄버거 토글 */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setIsSearchOpen(true)}
@@ -117,6 +116,9 @@ export const Header = () => {
                 ⌘K
               </kbd>
             </button>
+
+            {/* 다크/라이트 모드 토글 */}
+            <ThemeToggle />
 
             {/* 모바일 메뉴 버튼 */}
             <button

@@ -4,6 +4,24 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('afy_theme');
+          var isDark = stored === 'dark' || ((!stored || stored === 'system') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+          var meta = document.querySelector('meta[name="color-scheme"]');
+          if (meta) {
+            meta.content = stored === 'light' ? 'light' : stored === 'dark' ? 'dark' : 'light dark';
+          }
+        } catch (e) {}
+      })();
+    </script>
     <title>All For You - 직장인과 학생을 위한 필수 웹 툴킷</title>
     <meta name="description" content="실시간 시계, 뽀모도로 타이머, D-Day 계산기, 2026 연간 공휴일 표, 자소서 글자수/바이트 계산기, 월급 실수령액 계산기를 무료로 이용하세요." />
     <meta name="keywords" content="디지털시계, 뽀모도로타이머, 디데이계산기, 2026공휴일, 글자수세기, 바이트계산기, 월급실수령액계산기, All For You" />
