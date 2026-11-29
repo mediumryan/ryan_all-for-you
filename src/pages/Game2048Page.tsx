@@ -12,11 +12,17 @@ const TILE_STYLES: Record<number, { bg: string; text: string }> = {
   16: { bg: 'bg-[#f59563]', text: 'text-white' },
   32: { bg: 'bg-[#f67c5f]', text: 'text-white' },
   64: { bg: 'bg-[#f65e3b]', text: 'text-white' },
-  128: { bg: 'bg-[#edcf72]', text: 'text-white text-xl sm:text-2xl shadow-md' },
-  256: { bg: 'bg-[#edcc61]', text: 'text-white text-xl sm:text-2xl shadow-md' },
-  512: { bg: 'bg-[#edc850]', text: 'text-white text-xl sm:text-2xl shadow-md' },
-  1024: { bg: 'bg-[#edc53f]', text: 'text-white text-lg sm:text-xl shadow-lg' },
-  2048: { bg: 'bg-[#edc22e]', text: 'text-white text-lg sm:text-xl shadow-xl animate-bounce' },
+  128: { bg: 'bg-[#edcf72]', text: 'text-white shadow-md' },
+  256: { bg: 'bg-[#edcc61]', text: 'text-white shadow-md' },
+  512: { bg: 'bg-[#edc850]', text: 'text-white shadow-md' },
+  1024: { bg: 'bg-[#edc53f]', text: 'text-white shadow-lg' },
+  2048: { bg: 'bg-[#edc22e]', text: 'text-white shadow-xl animate-pulse' },
+};
+
+const getFontSize = (val: number): string => {
+  if (val >= 1024) return 'text-lg sm:text-xl font-bold';
+  if (val >= 128) return 'text-xl sm:text-2xl font-black';
+  return 'text-2xl sm:text-3xl font-black';
 };
 
 const createEmptyBoard = (): Board =>
@@ -261,21 +267,22 @@ export const Game2048Page = () => {
             onTouchEnd={handleTouchEnd}
             className="relative w-full max-w-[360px] sm:max-w-[400px] aspect-square rounded-2xl bg-[#bbada0] p-3 sm:p-4 shadow-xl select-none dark:bg-[#2e2925] touch-none"
           >
-            <div className="grid h-full w-full grid-cols-4 gap-2 sm:gap-3">
+            <div className="grid h-full w-full grid-cols-4 grid-rows-4 gap-2 sm:gap-3">
               {board.map((row, r) =>
                 row.map((val, c) => {
                   const style = TILE_STYLES[val] || {
-                    bg: 'bg-[#cdc1b4] dark:bg-[#3d3834]',
+                    bg: 'bg-[#cdc1b4]/40 dark:bg-[#3d3834]/40',
                     text: 'text-transparent',
                   };
+                  const fontSize = getFontSize(val);
 
                   return (
                     <div
                       key={`${r}-${c}`}
-                      className={`flex items-center justify-center rounded-xl font-mono font-black text-2xl sm:text-3xl transition-all duration-100 ${
+                      className={`w-full h-full aspect-square flex items-center justify-center rounded-xl font-mono overflow-hidden select-none transition-colors duration-100 ${fontSize} ${
                         val > 0
-                          ? `${style.bg} ${style.text} scale-100`
-                          : 'bg-[#cdc1b4]/40 dark:bg-[#3d3834]/40'
+                          ? `${style.bg} ${style.text}`
+                          : 'bg-[#cdc1b4]/40 dark:bg-[#3d3834]/40 text-transparent'
                       }`}
                     >
                       {val > 0 ? val : ''}
