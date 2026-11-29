@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ALL_TOOLS, type ToolItem } from '../../data/tools';
+import { searchTools } from '../../utils/search';
 
 interface SearchModalProps {
   isOpen: boolean;
@@ -33,15 +34,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose }) => 
   if (!isOpen) return null;
 
   const filteredTools = query.trim()
-    ? ALL_TOOLS.filter((tool) => {
-        const q = query.toLowerCase();
-        return (
-          tool.title.toLowerCase().includes(q) ||
-          tool.description.toLowerCase().includes(q) ||
-          tool.categoryLabel.toLowerCase().includes(q) ||
-          tool.keywords.some((k) => k.toLowerCase().includes(q))
-        );
-      })
+    ? searchTools(query)
     : ALL_TOOLS.slice(0, 8); // 빈 검색어일 땐 추천 도구 8개 노출
 
   const handleSelectTool = (tool: ToolItem) => {

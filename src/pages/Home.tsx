@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { TOOL_CATEGORIES, ALL_TOOLS } from '../data/tools';
 import { AdBanner } from '../components/common/AdBanner';
+import { searchTools } from '../utils/search';
 
 export const Home = () => {
   const [time, setTime] = useState(new Date());
@@ -12,16 +13,7 @@ export const Home = () => {
     return () => clearInterval(timer);
   }, []);
 
-  const filteredTools = searchFilter.trim()
-    ? ALL_TOOLS.filter((t) => {
-        const q = searchFilter.toLowerCase();
-        return (
-          t.title.toLowerCase().includes(q) ||
-          t.description.toLowerCase().includes(q) ||
-          t.keywords.some((k) => k.toLowerCase().includes(q))
-        );
-      })
-    : null;
+  const filteredTools = searchFilter.trim() ? searchTools(searchFilter) : null;
 
   return (
     <div className="space-y-10">
