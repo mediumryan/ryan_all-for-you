@@ -90,6 +90,28 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['실업급여', '실업급여계산', '실업급여 계산', '구직급여', '실업급여계산기', '고용보험', '이직', '퇴사'],
     isHot: true,
   },
+  {
+    id: 'salary-timer',
+    title: '실시간 퇴근 타이머 & 월급 카운터',
+    path: '/salary-timer',
+    category: 'work',
+    categoryLabel: '직장 & 급여',
+    icon: '⏱️',
+    description: '오늘 출근 후 지금까지 번 돈과 퇴근까지 남은 시간을 1초 단위로 계산하는 실시간 도파민 카운터',
+    keywords: ['퇴근', '퇴근타이머', '퇴근 타이머', '월급카운터', '월급 카운터', '지금까지번돈', '일당계산', '실시간급여', '보스키'],
+    isHot: true,
+  },
+  {
+    id: 'year-end-tax',
+    title: '연말정산 카드 소득공제 & 황금비율 계산기',
+    path: '/year-end-tax-calculator',
+    category: 'work',
+    categoryLabel: '직장 & 급여',
+    icon: '💳',
+    description: '총급여 25% 초과분에 대해 신용카드(15%)와 체크카드(30%)의 최적 사용 비율 및 절세 환급액 계산',
+    keywords: ['연말정산', '카드소득공제', '신용카드공제', '체크카드공제', '카드황금비율', '소득공제', '절세', '세금환급'],
+    isHot: true,
+  },
 
   // 2. 금융 & 재테크
   {
@@ -112,6 +134,17 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '🏦',
     description: '원리금균등·원금균등·만기일시상환 방식별 월 납부액과 총 이자 비교 스케줄',
     keywords: ['대출', '대출이자', '대출이자계산', '대출이자 계산', '대출계산기', '대출 계산기', '원리금균등', '원금균등', '만기일시', '주담대', '신용대출'],
+    isHot: true,
+  },
+  {
+    id: 'housing-subscription',
+    title: '주택 청약 가점 계산기 (84점 만점)',
+    path: '/housing-subscription-calculator',
+    category: 'finance',
+    categoryLabel: '금융 & 재테크',
+    icon: '🏠',
+    description: '청약홈 기준 무주택기간, 부양가족수, 통장가입기간 3대 항목으로 내 청약 가점 및 경쟁력 판정',
+    keywords: ['청약', '청약가점', '청약계산기', '청약 가점', '아파트청약', '청약홈', '무주택기간', '부양가족', '주택청약'],
     isHot: true,
   },
 
@@ -269,6 +302,17 @@ export const ALL_TOOLS: ToolItem[] = [
     description: '친분 관계 및 식사 참석 여부(호텔/일반웨딩홀)에 따른 평균 적정 경조사비 추천',
     keywords: ['축의금', '축의금계산', '축의금 계산', '조의금', '부의금', '경조사비', '결혼식', '장례식'],
   },
+  {
+    id: 'memory-game',
+    title: '탕비실 이모지 짝맞추기 게임',
+    path: '/memory-game',
+    category: 'games',
+    categoryLabel: '딴짓 & 놀이터',
+    icon: '🎴',
+    description: '커피, 도넛, 노트북 등 오피스 아이템의 짝을 맞추는 모바일 최적화 기억력 카드 퍼즐',
+    keywords: ['카드맞추기', '짝맞추기', '기억력게임', '카드게임', '메모리게임', '미니게임', '딴짓', '보스키'],
+    isHot: true,
+  },
 
   // 5. 생활 & 편의
   {
@@ -341,6 +385,17 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '⚖️',
     description: '대한비만학회 기준 체질량지수(BMI), 표준체중, 기초대사량 및 다이어트 유지 칼로리(TDEE) 산출',
     keywords: ['BMI', 'BMI계산기', '비만도', '비만도계산기', '기초대사량', 'BMR', 'TDEE', '다이어트', '표준체중'],
+    isHot: true,
+  },
+  {
+    id: 'text-diff',
+    title: '텍스트 & 문서 Diff 비교기',
+    path: '/text-diff',
+    category: 'utility',
+    categoryLabel: '생활 & 편의',
+    icon: '📑',
+    description: '두 문서의 변경·추가·삭제 내용을 100% 브라우저 로컬에서 안전하게 비교 (사내 기밀 유출 걱정 제로)',
+    keywords: ['diff', '텍스트비교', '문서비교', '코드비교', '글자비교', '차이점', '과제비교', '보고서비교', 'diff비교'],
     isHot: true,
   },
 ];

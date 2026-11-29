@@ -30,6 +30,11 @@ import { LottoGeneratorPage } from './pages/LottoGeneratorPage';
 import { TypingTestPage } from './pages/TypingTestPage';
 import { BmiCalculatorPage } from './pages/BmiCalculatorPage';
 import { MilitaryCalculatorPage } from './pages/MilitaryCalculatorPage';
+import { SalaryTimerPage } from './pages/SalaryTimerPage';
+import { TextDiffPage } from './pages/TextDiffPage';
+import { YearEndTaxCalculatorPage } from './pages/YearEndTaxCalculatorPage';
+import { HousingSubscriptionPage } from './pages/HousingSubscriptionPage';
+import { MemoryGamePage } from './pages/MemoryGamePage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -67,6 +72,11 @@ export default function App() {
           <Route path="typing-test" element={<TypingTestPage />} />
           <Route path="bmi-calculator" element={<BmiCalculatorPage />} />
           <Route path="military-calculator" element={<MilitaryCalculatorPage />} />
+          <Route path="salary-timer" element={<SalaryTimerPage />} />
+          <Route path="text-diff" element={<TextDiffPage />} />
+          <Route path="year-end-tax-calculator" element={<YearEndTaxCalculatorPage />} />
+          <Route path="housing-subscription-calculator" element={<HousingSubscriptionPage />} />
+          <Route path="memory-game" element={<MemoryGamePage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

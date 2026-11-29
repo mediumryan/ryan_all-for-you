@@ -159,6 +159,29 @@
 
 ---
 
+### 10. 연말정산 신용카드 vs 체크카드 황금비율 계산기
+- **대상 파일**: [`src/pages/YearEndTaxCalculatorPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/YearEndTaxCalculatorPage.tsx)
+- **확인 주기**: 매년 12월~1월 (기획재정부 세법개정안 시행령)
+- **공식 출처**: 국세청 홈택스 연말정산 간소화 [https://www.hometax.go.kr](https://www.hometax.go.kr), 조세특례제한법 제126조의2
+- **법정 기준**:
+  - 공제 문턱: 총급여의 25% 초과 지출분
+  - 공제율: 신용카드 15%, 체크카드/현금영수증 30%, 전통시장/대중교통 40%
+  - 기본 한도: 총급여 7,000만원 이하 300만원, 초과 250만원
+
+---
+
+### 11. 주택 청약 가점 계산기 (84점 만점)
+- **대상 파일**: [`src/pages/HousingSubscriptionPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/HousingSubscriptionPage.tsx)
+- **확인 주기**: 수시 점검 (국토교통부 주택공급에 관한 규칙 개정 시)
+- **공식 출처**: 한국부동산원 청약홈 [https://www.applyhome.co.kr](https://www.applyhome.co.kr), 국토교통부 주택공급에 관한 규칙 별표1
+- **가점 기준**:
+  - 무주택 기간: 만 30세 이상 또는 혼인신고일 기준, 최대 32점 (15년 이상)
+  - 부양가족 수: 본인 제외 기본 5점 + 1인당 5점, 최대 35점 (6명 이상)
+  - 입주자저축 가입기간: 기본 1점 + 매년 1점, 최대 17점 (15년 이상)
+  - 총점 84점 만점
+
+---
+
 ## 🤖 AI 어시스턴트(Antigravity)를 통한 원클릭 갱신 가이드
 
 법령 개정이나 신규 연도가 되었을 때 다음과 같이 요청하면 AI가 본 문서를 읽고 대상 파일들을 자동으로 분석하여 갱신합니다:

@@ -177,4 +177,46 @@ export const STATUTORY_UPDATE_REGISTRY: StatutoryItem[] = [
     },
     description: '이자제한법 및 대부업법상 최고금리 규제 한도',
   },
+  {
+    id: 'year-end-tax-calculator',
+    name: '연말정산 카드 소득공제 계산기',
+    route: '/year-end-tax-calculator',
+    targetFile: 'src/pages/YearEndTaxCalculatorPage.tsx',
+    category: 'tax_labor',
+    updateCycle: '매년 12월~1월 (기획재정부 세법개정안 시행령)',
+    lastVerifiedDate: '2026-01-01',
+    officialSource: {
+      agency: '국세청 연말정산 간소화 서비스 / 조세특례제한법',
+      url: 'https://www.hometax.go.kr',
+    },
+    currentConstants: {
+      thresholdRatio: 0.25, // 총급여 25% 초과분부터 공제
+      creditCardRate: 0.15, // 신용카드 15%
+      debitCardRate: 0.30, // 체크카드/현금영수증 30%
+      traditionalMarketRate: 0.40, // 전통시장/대중교통 40%
+      basicLimitUnder70M: 3000000, // 총급여 7천만원 이하 한도 300만원
+      basicLimitOver70M: 2500000, // 총급여 7천만원 초과 한도 250만원
+    },
+    description: '조세특례제한법 제126조의2 신용카드 등 사용금액 소득공제율 및 한도',
+  },
+  {
+    id: 'housing-subscription-calculator',
+    name: '주택 청약 가점 계산기',
+    route: '/housing-subscription-calculator',
+    targetFile: 'src/pages/HousingSubscriptionPage.tsx',
+    category: 'finance',
+    updateCycle: '수시 점검 (국토교통부 주택공급에 관한 규칙 개정 시)',
+    lastVerifiedDate: '2026-01-01',
+    officialSource: {
+      agency: '한국부동산원 청약홈 / 국토교통부',
+      url: 'https://www.applyhome.co.kr',
+    },
+    currentConstants: {
+      maxHomelessScore: 32, // 무주택 기간 최대 32점 (15년 이상)
+      maxDependentsScore: 35, // 부양가족 수 최대 35점 (6명 이상)
+      maxSavingsScore: 17, // 통장 가입기간 최대 17점 (15년 이상)
+      maxTotalScore: 84, // 만점 84점
+    },
+    description: '주택공급에 관한 규칙 별표1 청약 가점 산출 기준',
+  },
 ];
