@@ -2,6 +2,7 @@ import { Link, Outlet } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { AdBanner } from '../common/AdBanner';
+import { SEO } from '../common/SEO';
 import { ALL_TOOLS } from '../../data/tools';
 
 export const RootLayout = () => {
@@ -9,6 +10,7 @@ export const RootLayout = () => {
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <SEO />
       <Header />
 
       {/* 상단 리더보드 광고 영역 (728x90) */}
