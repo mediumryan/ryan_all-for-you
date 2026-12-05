@@ -40,6 +40,7 @@ import { DutchPayPage } from './pages/DutchPayPage';
 import { TaxVatCalculatorPage } from './pages/TaxVatCalculatorPage';
 import { RealEstateCalculatorPage } from './pages/RealEstateCalculatorPage';
 import { SudokuPage } from './pages/SudokuPage';
+import { ExchangeRateCalculatorPage } from './pages/ExchangeRateCalculatorPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -87,6 +88,7 @@ export default function App() {
           <Route path="tax-vat-calculator" element={<TaxVatCalculatorPage />} />
           <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
           <Route path="sudoku" element={<SudokuPage />} />
+          <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

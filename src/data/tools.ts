@@ -169,6 +169,17 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['복비', '중개수수료', '중개보수', '부동산수수료', '전월세전환율', '전세월세', '반전세', '월세환산'],
     isHot: true,
   },
+  {
+    id: 'exchange-rate',
+    title: '실시간 환율 & 해외여행 경비 계산기',
+    path: '/exchange-rate',
+    category: 'finance',
+    categoryLabel: '금융 & 재테크',
+    icon: '💱',
+    description: '엔화·달러·유로·베트남 동·대만 달러 실시간 환율 환산, 트래블카드/현찰 수수료 비교 및 N일 여행 경비 계산',
+    keywords: ['환율', '환전', '환율계산기', '환율 계산기', '엔화계산', '달러환율', '유로환율', '베트남동', '해외여행경비', '트래블카드'],
+    isHot: true,
+  },
 
   // 3. 학생 & 취업
   {
