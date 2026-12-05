@@ -4,9 +4,9 @@ import { ALL_TOOLS } from '../../data/tools';
 
 const DOMAIN = 'https://afyneed.com';
 
-const DEFAULT_TITLE = 'All For You - 직장인과 학생을 위한 필수 웹 툴킷 29종';
+const DEFAULT_TITLE = `All For You - 직장인과 학생을 위한 필수 웹 툴킷 ${ALL_TOOLS.length}종`;
 const DEFAULT_DESC =
-  '급여 실수령액, 2026 실업급여, 퇴근 타이머, 연차 계산, 학점 계산, 로또 추첨, 한글 타자연습 등 직장인과 학생을 위한 29가지 무료 웹 도구 모음.';
+  `급여 실수령액, 2026 실업급여, 퇴근 타이머, 한국 3개년 달력, 프리랜서 3.3%/부가세, 복비·전월세, 스도쿠 등 직장인과 학생을 위한 ${ALL_TOOLS.length}가지 무료 웹 도구 모음.`;
 const DEFAULT_KEYWORDS =
   '디지털시계, 뽀모도로타이머, 디데이계산기, 2026공휴일, 글자수세기, 바이트계산기, 월급실수령액계산기, 실업급여계산기, 퇴근타이머, All For You';
 

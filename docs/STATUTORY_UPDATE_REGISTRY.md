@@ -98,16 +98,17 @@
 
 ---
 
-### 5. 공휴일 & 황금연휴 캘린더
-- **대상 파일**: [`src/pages/HolidaysPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/HolidaysPage.tsx)
+### 5. 공휴일 & 황금연휴 캘린더 / 한국 스마트 달력 (공휴일 데이터 공용)
+- **대상 파일**: [`src/data/koreanHolidays.ts`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/data/koreanHolidays.ts) ([`HolidaysPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/HolidaysPage.tsx), [`KoreanCalendarPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/KoreanCalendarPage.tsx) 공용 참조)
 - **확인 주기**: 매년 6~7월 (과기정통부 월력요항 고시 발표 시 차년도 데이터 추가)
 - **공식 출처**: 한국천문연구원 천문우주지식포털 월력요항 [https://astro.kasi.re.kr](https://astro.kasi.re.kr), 관공서의 공휴일에 관한 규정
 - **핵심 변수 & 현행 기준**:
   ```typescript
-  const holidayData: Record<number, Holiday[]> = {
-    2026: [ /* 2026년 공휴일 및 대체공휴일 16일 */ ],
+  export const KOREAN_HOLIDAYS_BY_YEAR: Record<number, HolidayItem[]> = {
+    2025: [ /* 2025년 공휴일 및 대체공휴일 */ ],
+    2026: [ /* 2026년 공휴일 및 대체공휴일 */ ],
     2027: [ /* 2027년 공휴일 및 대체공휴일 */ ],
-    // 2027년 하반기에는 2028년 데이터 추가 필요
+    // 2027년 6~7월 월력요항 고시 시 2028년 데이터 추가 필요
   };
   ```
 
@@ -179,6 +180,29 @@
   - 부양가족 수: 본인 제외 기본 5점 + 1인당 5점, 최대 35점 (6명 이상)
   - 입주자저축 가입기간: 기본 1점 + 매년 1점, 최대 17점 (15년 이상)
   - 총점 84점 만점
+
+---
+
+### 12. 프리랜서 3.3% 원천징수 & 부가세(VAT 10%) 계산기
+- **대상 파일**: [`src/pages/TaxVatCalculatorPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/TaxVatCalculatorPage.tsx)
+- **확인 주기**: 매년 1월 1일 (소득세법 및 부가가치세법 개정 시)
+- **공식 출처**: 국세청 홈택스 [https://www.hometax.go.kr](https://www.hometax.go.kr), 소득세법·부가가치세법
+- **법정 기준**:
+  - 사업소득 원천징수: 3.3% (소득세 3.0% + 지방소득세 0.3%)
+  - 기타소득 원천징수: 8.8% (필요경비 60% 공제 후 22% 적용 기준)
+  - 부가가치세(VAT): 10%
+
+---
+
+### 13. 부동산 복비(중개보수) & 전·월세 전환율 계산기
+- **대상 파일**: [`src/pages/RealEstateCalculatorPage.tsx`](file:///Users/ryan/Desktop/Projects/React/all-for-you/src/pages/RealEstateCalculatorPage.tsx)
+- **확인 주기**: 수시 점검 (공인중개사법 시행규칙 개정 및 한국은행 기준금리 변동 시)
+- **공식 출처**: 국가법령정보센터 [https://www.law.go.kr](https://www.law.go.kr) (공인중개사법 시행규칙 별표1, 주택임대차보호법 시행령 제9조)
+- **법정 기준**:
+  - 매매 상한요율: 5천만 미만 0.6%(한도 25만) ~ 15억 이상 0.7%
+  - 임대차 상한요율: 5천만 미만 0.5%(한도 20만) ~ 15억 이상 0.6%
+  - 월세 환산보증금: `보증금 + (월세 × 100)` (단, 5천만원 미만일 경우 `× 70`)
+  - 법정 전월세 전환율 상한: 한국은행 기준금리 + 연 2.0%
 
 ---
 

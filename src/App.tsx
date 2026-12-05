@@ -35,6 +35,11 @@ import { TextDiffPage } from './pages/TextDiffPage';
 import { YearEndTaxCalculatorPage } from './pages/YearEndTaxCalculatorPage';
 import { HousingSubscriptionPage } from './pages/HousingSubscriptionPage';
 import { MemoryGamePage } from './pages/MemoryGamePage';
+import { KoreanCalendarPage } from './pages/KoreanCalendarPage';
+import { DutchPayPage } from './pages/DutchPayPage';
+import { TaxVatCalculatorPage } from './pages/TaxVatCalculatorPage';
+import { RealEstateCalculatorPage } from './pages/RealEstateCalculatorPage';
+import { SudokuPage } from './pages/SudokuPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -77,6 +82,11 @@ export default function App() {
           <Route path="year-end-tax-calculator" element={<YearEndTaxCalculatorPage />} />
           <Route path="housing-subscription-calculator" element={<HousingSubscriptionPage />} />
           <Route path="memory-game" element={<MemoryGamePage />} />
+          <Route path="korean-calendar" element={<KoreanCalendarPage />} />
+          <Route path="dutch-pay" element={<DutchPayPage />} />
+          <Route path="tax-vat-calculator" element={<TaxVatCalculatorPage />} />
+          <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
+          <Route path="sudoku" element={<SudokuPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

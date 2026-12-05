@@ -112,6 +112,17 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['연말정산', '카드소득공제', '신용카드공제', '체크카드공제', '카드황금비율', '소득공제', '절세', '세금환급'],
     isHot: true,
   },
+  {
+    id: 'tax-vat',
+    title: '프리랜서 3.3% 원천징수 & 부가세 계산기',
+    path: '/tax-vat-calculator',
+    category: 'work',
+    categoryLabel: '직장 & 급여',
+    icon: '🧾',
+    description: '프리랜서 3.3% / 기타소득 8.8% 실수령액 역산 및 세금계산서 부가가치세(VAT 10%) 공급가액 분리',
+    keywords: ['3.3%', '프리랜서', '원천징수', '기타소득', '8.8%', '부가세', '부가가치세', 'VAT', '공급가액', '세금계산서', '역산'],
+    isHot: true,
+  },
 
   // 2. 금융 & 재테크
   {
@@ -145,6 +156,17 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '🏠',
     description: '청약홈 기준 무주택기간, 부양가족수, 통장가입기간 3대 항목으로 내 청약 가점 및 경쟁력 판정',
     keywords: ['청약', '청약가점', '청약계산기', '청약 가점', '아파트청약', '청약홈', '무주택기간', '부양가족', '주택청약'],
+    isHot: true,
+  },
+  {
+    id: 'real-estate',
+    title: '부동산 복비(중개보수) & 전·월세 전환율 계산기',
+    path: '/real-estate-calculator',
+    category: 'finance',
+    categoryLabel: '금융 & 재테크',
+    icon: '🏡',
+    description: '매매·전세·월세 법정 상한 중개수수료(부가세 포함) 및 주택임대차보호법 기준 전월세 전환액 산출',
+    keywords: ['복비', '중개수수료', '중개보수', '부동산수수료', '전월세전환율', '전세월세', '반전세', '월세환산'],
     isHot: true,
   },
 
@@ -313,6 +335,17 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['카드맞추기', '짝맞추기', '기억력게임', '카드게임', '메모리게임', '미니게임', '딴짓', '보스키'],
     isHot: true,
   },
+  {
+    id: 'sudoku',
+    title: '클래식 스도쿠 (두뇌 퍼즐)',
+    path: '/sudoku',
+    category: 'games',
+    categoryLabel: '딴짓 & 놀이터',
+    icon: '🧩',
+    description: '모바일 터치 패드, 후보 숫자 메모(연필) 모드, 힌트 및 보스키를 지원하는 9×9 정통 스도쿠',
+    keywords: ['스도쿠', 'sudoku', '스도쿠게임', '퍼즐게임', '두뇌게임', '숫자퍼즐', '미니게임', '보스키'],
+    isHot: true,
+  },
 
   // 5. 생활 & 편의
   {
@@ -396,6 +429,28 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '📑',
     description: '두 문서의 변경·추가·삭제 내용을 100% 브라우저 로컬에서 안전하게 비교 (사내 기밀 유출 걱정 제로)',
     keywords: ['diff', '텍스트비교', '문서비교', '코드비교', '글자비교', '차이점', '과제비교', '보고서비교', 'diff비교'],
+    isHot: true,
+  },
+  {
+    id: 'korean-calendar',
+    title: '한국 스마트 달력 (전년·올해·내년)',
+    path: '/korean-calendar',
+    category: 'utility',
+    categoryLabel: '생활 & 편의',
+    icon: '📆',
+    description: '올해 기준 작년·올해·내년 3개년 한국 달력(월간/12개월 보기), 공휴일 표기 및 기간 내 영업일(평일) 계산',
+    keywords: ['달력', '한국달력', '2026달력', '2027달력', '연간달력', '영업일계산', '평일계산', '공휴일달력', '캘린더'],
+    isHot: true,
+  },
+  {
+    id: 'dutch-pay',
+    title: '회식·모임 차등 N빵 더치페이 정산기',
+    path: '/dutch-pay',
+    category: 'utility',
+    categoryLabel: '생활 & 편의',
+    icon: '🍻',
+    description: '1차·2차 차수별로 참석 인원만 체크해 정밀 분배하고 카카오톡 정산 공지 문구까지 한 번에 복사',
+    keywords: ['더치페이', 'N빵', '엔빵', '회식정산', '모임정산', '정산기', '정산계산기', '카톡정산', '계산기'],
     isHot: true,
   },
 ];

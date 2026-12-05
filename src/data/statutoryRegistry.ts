@@ -107,18 +107,35 @@ export const STATUTORY_UPDATE_REGISTRY: StatutoryItem[] = [
     id: 'holidays',
     name: '공휴일 & 황금연휴 캘린더',
     route: '/holidays',
-    targetFile: 'src/pages/HolidaysPage.tsx',
+    targetFile: 'src/data/koreanHolidays.ts (HolidaysPage.tsx 연동)',
     category: 'calendar',
     updateCycle: '매년 6~7월 (과기정통부 차년도 월력요항 발표 시)',
-    lastVerifiedDate: '2026-01-01',
+    lastVerifiedDate: '2026-12-05',
     officialSource: {
       agency: '과학기술정보통신부 / 한국천문연구원',
       url: 'https://astro.kasi.re.kr',
     },
     currentConstants: {
-      supportedYears: '2026, 2027',
+      supportedYears: '2025, 2026, 2027',
     },
     description: '관공서의 공휴일에 관한 규정에 따른 법정공휴일 및 대체공휴일 데이터',
+  },
+  {
+    id: 'korean-calendar',
+    name: '한국 스마트 달력 (전년·올해·내년)',
+    route: '/korean-calendar',
+    targetFile: 'src/data/koreanHolidays.ts (KoreanCalendarPage.tsx 연동)',
+    category: 'calendar',
+    updateCycle: '매년 6~7월 (과기정통부 차년도 월력요항 발표 시)',
+    lastVerifiedDate: '2026-12-05',
+    officialSource: {
+      agency: '과학기술정보통신부 / 한국천문연구원',
+      url: 'https://astro.kasi.re.kr',
+    },
+    currentConstants: {
+      supportedYears: '2025, 2026, 2027',
+    },
+    description: '전년·올해·내년 3개년 월간/연간 달력 및 영업일 계산용 법정공휴일 데이터',
   },
   {
     id: 'vacation-calculator',
@@ -218,5 +235,44 @@ export const STATUTORY_UPDATE_REGISTRY: StatutoryItem[] = [
       maxTotalScore: 84, // 만점 84점
     },
     description: '주택공급에 관한 규칙 별표1 청약 가점 산출 기준',
+  },
+  {
+    id: 'tax-vat-calculator',
+    name: '프리랜서 3.3% 원천징수 & 부가세 계산기',
+    route: '/tax-vat-calculator',
+    targetFile: 'src/pages/TaxVatCalculatorPage.tsx',
+    category: 'tax_labor',
+    updateCycle: '매년 1월 1일 (소득세법/부가가치세법 개정 시)',
+    lastVerifiedDate: '2026-12-05',
+    officialSource: {
+      agency: '국세청 / 법제처 (소득세법·부가가치세법)',
+      url: 'https://www.hometax.go.kr',
+    },
+    currentConstants: {
+      businessWithholdingRate: 0.033, // 사업소득 3.3%
+      otherIncomeWithholdingRate: 0.088, // 기타소득 8.8%
+      vatRate: 0.1, // 부가가치세 10%
+    },
+    description: '프리랜서 사업소득(3.3%), 기타소득(8.8%) 원천징수율 및 부가세율(10%)',
+  },
+  {
+    id: 'real-estate-calculator',
+    name: '부동산 복비(중개보수) & 전·월세 전환율 계산기',
+    route: '/real-estate-calculator',
+    targetFile: 'src/pages/RealEstateCalculatorPage.tsx',
+    category: 'finance',
+    updateCycle: '수시 점검 (공인중개사법 시행규칙 및 한국은행 기준금리 변동 시)',
+    lastVerifiedDate: '2026-12-05',
+    officialSource: {
+      agency: '국토교통부 / 한국은행 / 법제처',
+      url: 'https://www.law.go.kr',
+    },
+    currentConstants: {
+      statutoryConversionPremium: 2.0, // 기준금리 + 2.0%
+      wolseConversionMultiplier: 100, // 5천만 미만 시 70
+      saleMaxTierRatePercent: 0.7, // 매매 15억 이상 0.7%
+      leaseMaxTierRatePercent: 0.6, // 임대차 15억 이상 0.6%
+    },
+    description: '공인중개사법 시행규칙 별표1 주택 중개보수 상한요율표 및 주택임대차보호법 전월세 전환율 상한',
   },
 ];

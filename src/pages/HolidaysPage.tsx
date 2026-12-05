@@ -1,65 +1,16 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
-
-interface Holiday {
-  date: string;
-  name: string;
-  dayOfWeek: string;
-  isSubstitute?: boolean;
-  vacationTip?: string;
-}
-
-const holidayData: Record<number, Holiday[]> = {
-  2026: [
-    { date: '2026-01-01', name: '신정', dayOfWeek: '목요일', vacationTip: '1월 2일(금) 연차 사용 시 4일 연휴' },
-    { date: '2026-02-16', name: '설날 연휴 (전날)', dayOfWeek: '월요일' },
-    { date: '2026-02-17', name: '설날', dayOfWeek: '화요일' },
-    { date: '2026-02-18', name: '설날 연휴 (다음날)', dayOfWeek: '수요일', vacationTip: '목/금 연차 시 최대 9일 황금연휴' },
-    { date: '2026-03-01', name: '삼일절', dayOfWeek: '일요일' },
-    { date: '2026-03-02', name: '삼일절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true, vacationTip: '3일 연속 연휴' },
-    { date: '2026-05-05', name: '어린이날', dayOfWeek: '화요일', vacationTip: '5월 4일(월) 연차 시 4일 연휴' },
-    { date: '2026-05-24', name: '부처님오신날', dayOfWeek: '일요일' },
-    { date: '2026-05-25', name: '부처님오신날 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-    { date: '2026-06-03', name: '제9회 전국동시지방선거', dayOfWeek: '수요일' },
-    { date: '2026-06-06', name: '현충일', dayOfWeek: '토요일' },
-    { date: '2026-08-15', name: '광복절', dayOfWeek: '토요일' },
-    { date: '2026-08-17', name: '광복절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true, vacationTip: '3일 연속 연휴' },
-    { date: '2026-09-24', name: '추석 연휴 (전날)', dayOfWeek: '목요일' },
-    { date: '2026-09-25', name: '추석', dayOfWeek: '금요일' },
-    { date: '2026-09-26', name: '추석 연휴 (다음날)', dayOfWeek: '토요일' },
-    { date: '2026-09-28', name: '추석 대체공휴일', dayOfWeek: '월요일', isSubstitute: true, vacationTip: '총 5일 연속 연휴' },
-    { date: '2026-10-03', name: '개천절', dayOfWeek: '토요일' },
-    { date: '2026-10-05', name: '개천절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-    { date: '2026-10-09', name: '한글날', dayOfWeek: '금요일', vacationTip: '금토일 3일 연휴' },
-    { date: '2026-12-25', name: '성탄절', dayOfWeek: '금요일', vacationTip: '금토일 3일 연휴' },
-  ],
-  2027: [
-    { date: '2027-01-01', name: '신정', dayOfWeek: '금요일', vacationTip: '금토일 3일 연휴' },
-    { date: '2027-02-06', name: '설날 연휴 (전날)', dayOfWeek: '토요일' },
-    { date: '2027-02-07', name: '설날', dayOfWeek: '일요일' },
-    { date: '2027-02-08', name: '설날 연휴 (다음날)', dayOfWeek: '월요일' },
-    { date: '2027-02-09', name: '설날 대체공휴일', dayOfWeek: '화요일', isSubstitute: true },
-    { date: '2027-03-01', name: '삼일절', dayOfWeek: '월요일', vacationTip: '3일 연속 연휴' },
-    { date: '2027-05-05', name: '어린이날', dayOfWeek: '수요일' },
-    { date: '2027-05-13', name: '부처님오신날', dayOfWeek: '목요일', vacationTip: '금요일 연차 시 4일 연휴' },
-    { date: '2027-06-06', name: '현충일', dayOfWeek: '일요일' },
-    { date: '2027-08-15', name: '광복절', dayOfWeek: '일요일' },
-    { date: '2027-08-16', name: '광복절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-    { date: '2027-09-14', name: '추석 연휴 (전날)', dayOfWeek: '화요일' },
-    { date: '2027-09-15', name: '추석', dayOfWeek: '수요일' },
-    { date: '2027-09-16', name: '추석 연휴 (다음날)', dayOfWeek: '목요일', vacationTip: '금요일 연차 시 6일 연휴' },
-    { date: '2027-10-03', name: '개천절', dayOfWeek: '일요일' },
-    { date: '2027-10-04', name: '개천절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-    { date: '2027-10-09', name: '한글날', dayOfWeek: '토요일' },
-    { date: '2027-10-11', name: '한글날 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-    { date: '2027-12-25', name: '성탄절', dayOfWeek: '토요일' },
-    { date: '2027-12-27', name: '성탄절 대체공휴일', dayOfWeek: '월요일', isSubstitute: true },
-  ],
-};
+import { KOREAN_HOLIDAYS_BY_YEAR } from '../data/koreanHolidays';
 
 export const HolidaysPage = () => {
-  const [selectedYear, setSelectedYear] = useState<number>(2026);
-  const holidays = holidayData[selectedYear] || [];
+  const currentYear = new Date().getFullYear();
+  const availableYears = Object.keys(KOREAN_HOLIDAYS_BY_YEAR)
+    .map(Number)
+    .sort((a, b) => a - b);
+  const [selectedYear, setSelectedYear] = useState<number>(
+    KOREAN_HOLIDAYS_BY_YEAR[currentYear] ? currentYear : availableYears[0]
+  );
+  const holidays = KOREAN_HOLIDAYS_BY_YEAR[selectedYear] || [];
 
   return (
     <div className="space-y-8">
@@ -79,7 +30,7 @@ export const HolidaysPage = () => {
 
           {/* 연도 선택 필터 */}
           <div className="flex items-center gap-2">
-            {[2026, 2027].map((year) => (
+            {availableYears.map((year) => (
               <button
                 key={year}
                 onClick={() => setSelectedYear(year)}
