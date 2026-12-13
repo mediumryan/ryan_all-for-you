@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface DDayItem {
   id: string;
@@ -143,6 +144,8 @@ export const CalendarPage = () => {
           })}
         </div>
       </div>
+
+      <ToolGuideArticle toolId="calendar" />
 
       <AdBanner format="horizontal-responsive" label="D-Day 플래너 하단 광고" />
     </div>

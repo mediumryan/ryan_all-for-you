@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface CurrencyMeta {
   code: string;
@@ -604,6 +605,8 @@ export const ExchangeRateCalculatorPage = () => {
           </a>
         </footer>
       </div>
+
+      <ToolGuideArticle toolId="exchange-rate" />
 
       <AdBanner slotId="exchange-rate-footer" />
     </div>

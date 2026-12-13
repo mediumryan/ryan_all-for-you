@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type DiffType = 'added' | 'removed' | 'unchanged';
 
@@ -263,6 +264,8 @@ export const TextDiffPage = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="text-diff" />
 
       <AdBanner slotId="text-diff-footer" />
     </div>

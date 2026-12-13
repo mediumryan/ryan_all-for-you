@@ -258,7 +258,67 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- 6. 개인정보처리방침 (애드센스 필수) -->
+  <!-- 6. 실전 가이드 & 신뢰성/정책 페이지 -->
+  <url>
+    <loc>https://afyneed.com/guides</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/2026-salary-and-tax-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/unemployment-benefit-checklist</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/year-end-tax-card-strategy</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/housing-subscription-and-rent-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/labor-law-vacation-severance</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/guides/smart-travel-exchange-guide</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/about</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/contact</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://afyneed.com/terms</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
   <url>
     <loc>https://afyneed.com/privacy</loc>
     <lastmod>2026-11-28</lastmod>

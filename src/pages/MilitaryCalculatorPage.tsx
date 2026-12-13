@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type MilitaryBranch = 'army' | 'navy' | 'airforce' | 'social';
 
@@ -205,6 +206,8 @@ export const MilitaryCalculatorPage = () => {
           </table>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="military" />
 
       <AdBanner format="horizontal-responsive" label="전역일 계산기 하단 배너" />
     </div>

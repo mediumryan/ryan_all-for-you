@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type Gender = 'male' | 'female';
 type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active';
@@ -242,6 +243,8 @@ export const BmiCalculatorPage = () => {
           </table>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="bmi" />
 
       <AdBanner format="horizontal-responsive" label="BMI 계산기 하단 배너" />
     </div>

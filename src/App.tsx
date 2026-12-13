@@ -41,6 +41,10 @@ import { TaxVatCalculatorPage } from './pages/TaxVatCalculatorPage';
 import { RealEstateCalculatorPage } from './pages/RealEstateCalculatorPage';
 import { SudokuPage } from './pages/SudokuPage';
 import { ExchangeRateCalculatorPage } from './pages/ExchangeRateCalculatorPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { TermsPage } from './pages/TermsPage';
+import { GuidesPage } from './pages/GuidesPage';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 
 export default function App() {
@@ -89,6 +93,11 @@ export default function App() {
           <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
           <Route path="sudoku" element={<SudokuPage />} />
           <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="terms" element={<TermsPage />} />
+          <Route path="guides" element={<GuidesPage />} />
+          <Route path="guides/:slug" element={<GuidesPage />} />
           <Route path="privacy" element={<PrivacyPolicyPage />} />
         </Route>
       </Routes>

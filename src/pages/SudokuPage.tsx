@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type Difficulty = 'easy' | 'normal' | 'hard';
 type Grid = number[][];
@@ -527,6 +528,8 @@ export const SudokuPage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="sudoku" />
 
       <AdBanner slotId="sudoku-footer" />
     </div>

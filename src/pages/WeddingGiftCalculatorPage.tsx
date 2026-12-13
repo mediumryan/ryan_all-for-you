@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 export const WeddingGiftCalculatorPage = () => {
   const [relation, setRelation] = useState<'close' | 'friend' | 'colleague' | 'formal'>('colleague');
@@ -136,6 +137,8 @@ export const WeddingGiftCalculatorPage = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="wedding-gift" />
 
       <AdBanner format="horizontal-responsive" label="축의금 가이드 하단 배너" />
     </div>

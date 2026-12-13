@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface Participant {
   id: string;
@@ -449,6 +450,8 @@ export const DutchPayPage = () => {
           </div>
         </section>
       </div>
+
+      <ToolGuideArticle toolId="dutch-pay" />
 
       <AdBanner slotId="dutch-pay-footer" />
     </div>

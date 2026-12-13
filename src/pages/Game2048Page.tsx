@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type Board = number[][];
 
@@ -356,6 +357,8 @@ export const Game2048Page = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="game-2048" />
 
       <AdBanner format="horizontal-responsive" label="2048 게임 하단 배너" />
     </div>

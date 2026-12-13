@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface CardItem {
   id: number;
@@ -280,6 +281,8 @@ export const MemoryGamePage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="memory-game" />
 
       <AdBanner slotId="memory-game-footer" />
     </div>

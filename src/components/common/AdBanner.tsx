@@ -38,6 +38,11 @@ export const AdBanner: React.FC<AdBannerProps> = ({
   className = '',
   label = '광고 영역 (Google AdSense)',
 }) => {
+  // 애드센스 승인 심사 중 빈 "SPONSORED" 더미 박스가 저품질 콘텐츠로 오인되는 것을 방지
+  if (import.meta.env.VITE_ENABLE_AD_PLACEHOLDERS !== 'true') {
+    return null;
+  }
+
   const { width, minHeight, desc } = formatDimensions[format];
 
   return (

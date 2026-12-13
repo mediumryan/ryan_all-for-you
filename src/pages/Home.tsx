@@ -168,6 +168,59 @@ export const Home = () => {
         </div>
       )}
 
+      {/* 서비스 소개 및 실전 가이드/FAQ 섹션 */}
+      <article className="rounded-3xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-6">
+        <div className="border-b border-slate-100 pb-4 dark:border-slate-800">
+          <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
+            All For You — 직장인과 학생을 위한 실전 웹 유틸리티 허브
+          </h2>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+            All For You(`afyneed.com`)는 급여·세금·금융 계산부터 학업·취업 준비, 일정·달력 관리, 그리고 두뇌 휴식용 미니게임까지 대한민국 사용자 환경과 법령·고시 기준에 맞춰 설계된 무료 웹 서비스입니다.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
+            <h3 className="font-bold text-slate-900 dark:text-white">💼 최신 대한민국 법령 반영</h3>
+            <p className="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+              2026년 최저임금(10,030원), 4대 보험 요율, 실업급여 상·하한액, 연말정산 공제율, 주택 청약 가점 등 변동되는 법령 수치를 정기 점검하여 반영합니다.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
+            <h3 className="font-bold text-slate-900 dark:text-white">🔒 개인정보 유출 걱정 제로</h3>
+            <p className="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+              회원가입이 없으며 입력한 급여·자소서·사내 문서 비교·사진 압축 데이터는 서버에 저장되지 않고 브라우저 내부에서만 안전하게 연산됩니다.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
+            <h3 className="font-bold text-slate-900 dark:text-white">📚 실전 생활·금융 가이드</h3>
+            <p className="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
+              단순 계산 결과뿐 아니라 왜 그런 결과가 나오는지 이해할 수 있도록{' '}
+              <Link to="/guides" className="font-bold text-indigo-600 hover:underline dark:text-indigo-400">
+                실전 가이드 칼럼
+              </Link>
+              과 각 도구별 상세 FAQ를 함께 제공합니다.
+            </p>
+          </div>
+        </div>
+
+        <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
+          <span className="font-bold text-slate-700 dark:text-slate-200">추천 읽을거리:</span>
+          <Link to="/guides/2026-salary-and-tax-guide" className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
+            2026 월급 실수령액 & 절세 가이드
+          </Link>
+          <Link to="/guides/unemployment-benefit-checklist" className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
+            실업급여 수급 조건 총정리
+          </Link>
+          <Link to="/guides/year-end-tax-card-strategy" className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
+            연말정산 카드 황금비율
+          </Link>
+          <Link to="/about" className="rounded-lg bg-slate-100 px-3 py-1 font-semibold text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300">
+            서비스 운영 원칙 보기
+          </Link>
+        </div>
+      </article>
+
       {/* 본문 하단 스폰서 배너 */}
       <AdBanner format="horizontal-responsive" label="대시보드 추천 스폰서 배너" />
     </div>

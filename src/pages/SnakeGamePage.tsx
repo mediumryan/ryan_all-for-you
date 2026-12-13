@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface Point {
   x: number;
@@ -390,6 +391,8 @@ export const SnakeGamePage = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="snake-game" />
 
       <AdBanner format="horizontal-responsive" label="스네이크 게임 하단 배너" />
     </div>

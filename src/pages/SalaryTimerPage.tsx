@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 export const SalaryTimerPage = () => {
   const [calcMode, setCalcMode] = useState<'annual' | 'hourly'>('annual');
@@ -330,6 +331,8 @@ export const SalaryTimerPage = () => {
           💡 <strong>직장인 꿀팁</strong>: 듀얼 모니터 창 한편에 띄워두고 업무를 진행해 보세요. 실시간으로 올라가는 수당을 보며 오늘 하루도 힘차게 버텨낼 수 있습니다!
         </div>
       </div>
+
+      <ToolGuideArticle toolId="salary-timer" />
 
       <AdBanner slotId="salary-timer-footer" />
     </div>

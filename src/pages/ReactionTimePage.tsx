@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type GameState = 'idle' | 'waiting' | 'ready' | 'early' | 'result';
 
@@ -246,6 +247,8 @@ export const ReactionTimePage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="reaction-time" />
 
       <AdBanner format="horizontal-responsive" label="반응속도 테스트 하단 광고" />
     </div>

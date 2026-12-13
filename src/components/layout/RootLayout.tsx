@@ -13,13 +13,6 @@ export const RootLayout = () => {
       <SEO />
       <Header />
 
-      {/* 상단 리더보드 광고 영역 (728x90) */}
-      <div className="border-b border-slate-200/60 bg-white/40 py-2.5 dark:border-slate-800/60 dark:bg-slate-900/40">
-        <div className="mx-auto max-w-7xl px-4">
-          <AdBanner format="leaderboard" label="상단 리더보드 광고" />
-        </div>
-      </div>
-
       {/* 메인 2컬럼 레이아웃: 본문 + 사이드바 */}
       <main className="mx-auto flex w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:px-8">
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-12">
@@ -50,10 +43,53 @@ export const RootLayout = () => {
               </ul>
             </div>
 
-            {/* 사이드바 스티키 광고 */}
+            {/* 사이드바 추천 가이드 & 신뢰 정보 */}
             <div className="sticky top-20 flex flex-col gap-4">
+              <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                  <span>📚 필수 활용 가이드</span>
+                  <Link to="/guides" className="text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400">
+                    전체보기
+                  </Link>
+                </h3>
+                <ul className="mt-3 space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
+                  <li>
+                    <Link to="/guides/2026-salary-and-tax-guide" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
+                      2026 월급 실수령액 & 4대 보험 절세 가이드
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/unemployment-benefit-checklist" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
+                      실업급여 수급 조건 & 2026 상·하한액 정리
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/year-end-tax-card-strategy" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
+                      연말정산 신용·체크카드 황금비율 공략
+                    </Link>
+                  </li>
+                  <li>
+                    <Link to="/guides/housing-subscription-and-rent-guide" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
+                      청약 가점 84점 & 전월세 전환율 체크리스트
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 text-xs text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-200 space-y-2">
+                <div className="font-bold flex items-center gap-1.5">
+                  <span>🛡️</span>
+                  <span>100% 브라우저 로컬 안전 처리</span>
+                </div>
+                <p className="leading-relaxed text-[11px] text-indigo-800/90 dark:text-indigo-300/90">
+                  입력하신 급여, 문서, 개인정보는 외부 서버에 저장되지 않으며 대한민국 법령·고시 기준에 맞춰 정기 업데이트됩니다.
+                </p>
+                <Link to="/about" className="inline-block font-bold text-indigo-700 hover:underline dark:text-indigo-300">
+                  운영 원칙 및 검증 기준 보기 →
+                </Link>
+              </div>
+
               <AdBanner format="rectangle" label="사이드바 배너 1" />
-              <AdBanner format="rectangle" label="사이드바 배너 2" />
             </div>
           </aside>
         </div>

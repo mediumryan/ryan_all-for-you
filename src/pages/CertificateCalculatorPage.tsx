@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface CertificatePreset {
   name: string;
@@ -155,6 +156,8 @@ export const CertificateCalculatorPage = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="certificate" />
 
       <AdBanner format="horizontal-responsive" label="자격증 계산기 하단 배너" />
     </div>

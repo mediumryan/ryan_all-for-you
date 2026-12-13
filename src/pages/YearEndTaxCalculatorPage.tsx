@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 export const YearEndTaxCalculatorPage = () => {
   const [totalAnnualSalary, setTotalAnnualSalary] = useState<number>(50000000); // 총급여 5,000만원 기본
@@ -194,6 +195,8 @@ export const YearEndTaxCalculatorPage = () => {
           </ol>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="year-end-tax" />
 
       <AdBanner slotId="year-end-tax-footer" />
     </div>

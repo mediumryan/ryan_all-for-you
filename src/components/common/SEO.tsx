@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ALL_TOOLS } from '../../data/tools';
+import { GUIDE_ARTICLES } from '../../data/guides';
 
 const DOMAIN = 'https://afyneed.com';
 
@@ -24,10 +25,30 @@ export const SEO = () => {
     let keywords = DEFAULT_KEYWORDS;
     const canonicalUrl = pathname === '/' ? `${DOMAIN}/` : `${DOMAIN}${pathname}`;
 
+    const matchedGuide = pathname.startsWith('/guides/')
+      ? GUIDE_ARTICLES.find((g) => `/guides/${g.slug}` === pathname)
+      : undefined;
+
     if (matchedTool) {
       title = `${matchedTool.title} | All For You`;
       description = `${matchedTool.description} - 100% 무료, 설치나 회원가입 없는 직장인/학생 필수 도구.`;
       keywords = `${matchedTool.keywords.join(', ')}, all for you, 올포유, 무료계산기`;
+    } else if (matchedGuide) {
+      title = `${matchedGuide.title} | All For You 가이드`;
+      description = matchedGuide.summary;
+      keywords = `${matchedGuide.category}, 직장인 가이드, 생활금융 가이드, All For You`;
+    } else if (pathname === '/guides') {
+      title = '직장인·학생 실전 생활 & 금융 가이드 | All For You';
+      description = '2026 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.';
+    } else if (pathname === '/about') {
+      title = '서비스 소개 및 법령 검증 원칙 | All For You';
+      description = 'All For You의 100% 로컬 프라이버시 원칙과 대한민국 법령·고시 정기 검증 체계를 소개합니다.';
+    } else if (pathname === '/contact') {
+      title = '문의하기 및 오류 제보 | All For You';
+      description = 'All For You 계산 수치 제보, 법령 반영 요청, 버그 문의 및 기능 제안 안내 페이지입니다.';
+    } else if (pathname === '/terms') {
+      title = '서비스 이용약관 | All For You';
+      description = 'All For You 무료 웹 유틸리티 서비스 이용약관 및 계산 결과 참고용 면책 안내입니다.';
     } else if (pathname === '/privacy') {
       title = '개인정보처리방침 | All For You';
       description = 'All For You 서비스의 개인정보처리방침 및 사용자 프라이버시 보호 정책입니다.';

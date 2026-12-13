@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type UnitType = 'area' | 'length' | 'weight' | 'temp' | 'data';
 
@@ -177,6 +178,8 @@ export const UnitConverterPage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="unit-converter" />
 
       <AdBanner format="horizontal-responsive" label="단위 변환기 하단 배너" />
     </div>

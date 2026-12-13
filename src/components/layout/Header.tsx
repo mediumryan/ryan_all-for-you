@@ -101,6 +101,19 @@ export const Header = () => {
                   </div>
                 );
               })}
+
+              <NavLink
+                to="/guides"
+                className={({ isActive }) =>
+                  `rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    isActive
+                      ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'
+                  }`
+                }
+              >
+                📚 가이드
+              </NavLink>
             </nav>
           </div>
 
@@ -133,6 +146,29 @@ export const Header = () => {
         {/* 모바일 전체 카테고리 드로어 */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-4 max-h-[75vh] overflow-y-auto">
+            <div className="flex flex-wrap gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+              <Link
+                to="/guides"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+              >
+                📚 실전 가이드
+              </Link>
+              <Link
+                to="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              >
+                서비스 소개
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+              >
+                문의하기
+              </Link>
+            </div>
             {TOOL_CATEGORIES.map((category) => {
               const categoryTools = ALL_TOOLS.filter((t) => t.category === category.key);
               return (

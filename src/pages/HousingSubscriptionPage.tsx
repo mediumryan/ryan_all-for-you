@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 export const HousingSubscriptionPage = () => {
   // 1. 무주택 기간 (0: 유주택/만30세미만 미혼, 1: 1년미만(2점), 2: 1~2년(4점) ... 15: 15년이상(32점))
@@ -244,6 +245,8 @@ export const HousingSubscriptionPage = () => {
           </div>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="housing-subscription" />
 
       <AdBanner slotId="housing-subscription-footer" />
     </div>

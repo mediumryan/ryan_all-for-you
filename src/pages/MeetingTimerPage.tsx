@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 export const MeetingTimerPage = () => {
   const [totalSeconds, setTotalSeconds] = useState<number>(3 * 60); // 3분 기본
@@ -102,6 +103,8 @@ export const MeetingTimerPage = () => {
           </button>
         </div>
       </div>
+
+      <ToolGuideArticle toolId="meeting-timer" />
 
       <AdBanner format="horizontal-responsive" label="회의 타이머 하단 광고" />
     </div>

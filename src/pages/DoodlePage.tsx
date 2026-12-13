@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 type ToolMode = 'pen' | 'highlighter' | 'eraser';
 type BackgroundPattern = 'blank' | 'grid' | 'lined';
@@ -490,6 +491,8 @@ export const DoodlePage = () => {
           />
         </div>
       </div>
+
+      <ToolGuideArticle toolId="doodle" />
 
       <AdBanner format="horizontal-responsive" label="낙서장 하단 추천 배너" />
     </div>

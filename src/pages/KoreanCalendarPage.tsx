@@ -1,5 +1,6 @@
 import { useState, useMemo } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 import {
   KOREAN_HOLIDAYS_BY_YEAR,
   formatDateKey,
@@ -584,6 +585,8 @@ export const KoreanCalendarPage = () => {
           )}
         </section>
       </div>
+
+      <ToolGuideArticle toolId="korean-calendar" />
 
       <AdBanner slotId="korean-calendar-footer" />
     </div>

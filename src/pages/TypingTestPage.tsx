@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface QuoteItem {
   id: number;
@@ -270,6 +271,8 @@ export const TypingTestPage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="typing-test" />
 
       <AdBanner format="horizontal-responsive" label="타자 연습기 하단 배너" />
     </div>

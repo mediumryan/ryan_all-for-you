@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 
 interface LottoGame {
   id: string;
@@ -208,6 +209,8 @@ export const LottoGeneratorPage = () => {
           </div>
         )}
       </div>
+
+      <ToolGuideArticle toolId="lotto" />
 
       <AdBanner format="horizontal-responsive" label="로또 생성기 하단 배너" />
     </div>
