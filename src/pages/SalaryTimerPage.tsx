@@ -1,11 +1,14 @@
 import { useState, useEffect } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { getStatutoryRates } from '../data/statutoryRegistry';
 
 export const SalaryTimerPage = () => {
+  const rates = getStatutoryRates();
+
   const [calcMode, setCalcMode] = useState<'annual' | 'hourly'>('annual');
   const [annualSalary, setAnnualSalary] = useState<number>(42000000); // 4,200만원
-  const [hourlyWage, setHourlyWage] = useState<number>(10030); // 2026 최저시급
+  const [hourlyWage, setHourlyWage] = useState<number>(rates.minimumWage.hourly); // 법정 최저시급 기본값
 
   // 근무 시간 설정
   const [startTime, setStartTime] = useState<string>('09:00');

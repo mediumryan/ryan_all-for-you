@@ -1,41 +1,36 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
-
-type InsurancePeriod = 'under1' | '1to3' | '3to5' | '5to10' | 'over10';
-type AgeCategory = 'under50' | 'over50';
+import { UNEMPLOYMENT_BENEFIT_DAYS, getStatutoryRates } from '../data/statutoryRegistry';
+import type { BenefitAgeCategory, InsurancePeriod } from '../data/statutoryRegistry';
 
 export const UnemploymentCalculatorPage = () => {
+  // 최저임금·구직급여 상하한액은 statutoryRegistry 단일 기준에서 가져온다
+  const rates = getStatutoryRates();
+  const benefitRule = rates.unemploymentBenefit;
+  const minimumHourlyWage = rates.minimumWage.hourly;
+
   const [monthlySalary, setMonthlySalary] = useState<number>(3000000); // 퇴직 전 세전 월평균 300만원
   const [insurancePeriod, setInsurancePeriod] = useState<InsurancePeriod>('1to3');
-  const [ageCategory, setAgeCategory] = useState<AgeCategory>('under50');
+  const [ageCategory, setAgeCategory] = useState<BenefitAgeCategory>('under50');
   const [dailyHours, setDailyHours] = useState<number>(8); // 8시간 기준
-
-  // 2026년 기준 실업급여 기준치
-  const MINIMUM_HOURLY_WAGE = 10030; // 2026 최저시급
-  const MAX_DAILY_BENEFIT = 66000; // 1일 상한액
-
-  // 1일 하한액: 최저시급의 80% × 1일 근로시간
-  const minDailyBenefit = Math.floor(MINIMUM_HOURLY_WAGE * 0.8 * dailyHours);
 
   // 1일 평균임금 추정 (월급 ÷ 30일)
   const estimatedDailyWage = Math.floor(monthlySalary / 30);
-  // 평균임금의 60%
-  const base60Percent = Math.floor(estimatedDailyWage * 0.6);
+  // 기초일액 상한(시행령 제68조) 적용 후 평균임금의 60%
+  const benefitBaseWage = Math.min(estimatedDailyWage, benefitRule.baseDailyWageCap);
+  const base60Percent = Math.floor(benefitBaseWage * benefitRule.benefitRatio);
 
-  // 상·하한액 필터링 적용 최종 1일 급여액
-  let finalDailyBenefit = Math.max(base60Percent, minDailyBenefit);
-  finalDailyBenefit = Math.min(finalDailyBenefit, MAX_DAILY_BENEFIT);
+  // 1일 하한액(최저구직급여일액): 최저임금의 80% × 1일 소정근로시간
+  const minDailyBenefit = Math.floor(minimumHourlyWage * benefitRule.minWageRatio * dailyHours);
 
-  // 소정급여일수 테이블 매핑
-  const BENEFIT_DAYS_TABLE: Record<InsurancePeriod, Record<AgeCategory, number>> = {
-    under1: { under50: 120, over50: 120 },
-    '1to3': { under50: 150, over50: 180 },
-    '3to5': { under50: 180, over50: 210 },
-    '5to10': { under50: 210, over50: 240 },
-    over10: { under50: 240, over50: 270 },
-  };
+  // 고용보험법 제46조 제2항: 산정액이 하한액보다 낮으면 하한액을 지급
+  const finalDailyBenefit = Math.max(base60Percent, minDailyBenefit);
+  // 최저임금 인상으로 하한액이 현행 시행령 상한액을 넘어선 경우(2027년)
+  const isFloorAboveCap = minDailyBenefit > benefitRule.dailyMax;
+  const unemploymentNotes = rates.pendingNotes.filter((note) => note.includes('구직급여'));
 
-  const totalDays = BENEFIT_DAYS_TABLE[insurancePeriod][ageCategory];
+  // 소정급여일수 테이블 매핑 (고용보험법 제50조 별표 1)
+  const totalDays = UNEMPLOYMENT_BENEFIT_DAYS[insurancePeriod][ageCategory];
   const totalBenefit = finalDailyBenefit * totalDays;
   const monthlyEstimated = finalDailyBenefit * 30;
 
@@ -47,7 +42,7 @@ export const UnemploymentCalculatorPage = () => {
             EMPLOYMENT INSURANCE BENEFIT CALCULATOR
           </span>
           <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            2026 실업급여 모의 계산기
+            {rates.year} 실업급여 모의 계산기
           </h1>
           <p className="mt-1 text-sm text-slate-500">
             근로시간, 퇴직 전 월급 및 고용보험 가입기간을 바탕으로 예상 구직급여일수와 총 수급액을 산출합니다.
@@ -98,7 +93,7 @@ export const UnemploymentCalculatorPage = () => {
             </label>
             <select
               value={ageCategory}
-              onChange={(e) => setAgeCategory(e.target.value as AgeCategory)}
+              onChange={(e) => setAgeCategory(e.target.value as BenefitAgeCategory)}
               className="w-full rounded-lg border border-slate-300 px-3 py-2 text-xs dark:border-slate-700 dark:bg-slate-800"
             >
               <option value="under50">만 50세 미만</option>
@@ -157,9 +152,16 @@ export const UnemploymentCalculatorPage = () => {
             </div>
 
             <div className="flex items-center justify-between border-b border-slate-200/80 pb-2 dark:border-slate-700">
-              <span className="text-slate-500">2026년 기준 1일 상한 / 하한액</span>
+              <span className="text-slate-500">평균임금 60% 산정액 (기초일액 상한 적용)</span>
               <span className="font-mono text-slate-600 dark:text-slate-400">
-                {MAX_DAILY_BENEFIT.toLocaleString()}원 / {minDailyBenefit.toLocaleString()}원
+                {base60Percent.toLocaleString()} 원
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between border-b border-slate-200/80 pb-2 dark:border-slate-700">
+              <span className="text-slate-500">{rates.year}년 기준 1일 상한 / 하한액</span>
+              <span className="font-mono text-slate-600 dark:text-slate-400">
+                {benefitRule.dailyMax.toLocaleString()}원 / {minDailyBenefit.toLocaleString()}원
               </span>
             </div>
 
@@ -171,8 +173,17 @@ export const UnemploymentCalculatorPage = () => {
             </div>
 
             <div className="text-[11px] text-slate-400 leading-relaxed pt-1">
-              ※ 고용보험법상 1일 구직급여액은 평균임금의 60%를 원칙으로 하되, 2026년 기준 1일 상한액(66,000원)과 하한액(최저시급 80% 기준) 범위 내에서 최종 책정됩니다.
+              ※ 고용보험법상 1일 구직급여액은 평균임금의 60%(급여기초임금일액 상한 적용)를 원칙으로 하되, 그 금액이
+              최저구직급여일액보다 낮으면 하한액을 지급합니다. {rates.year}년 기준 1일 상한액은{' '}
+              {benefitRule.dailyMax.toLocaleString()}원, 하한액은 {minDailyBenefit.toLocaleString()}원(최저시급{' '}
+              {minimumHourlyWage.toLocaleString()}원의 80%)입니다.
             </div>
+
+            {isFloorAboveCap && (
+              <div className="rounded-lg bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-800 dark:bg-amber-950/30 dark:text-amber-300">
+                ⚠️ {unemploymentNotes.join(' ')}
+              </div>
+            )}
           </div>
         </div>
 

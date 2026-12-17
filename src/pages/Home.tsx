@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { TOOL_CATEGORIES, ALL_TOOLS } from '../data/tools';
 import { AdBanner } from '../components/common/AdBanner';
 import { searchTools } from '../utils/search';
+import { formatPercent, getStatutoryRates } from '../data/statutoryRegistry';
 
 export const Home = () => {
+  const statutory = getStatutoryRates();
   const [time, setTime] = useState(new Date());
   const [searchFilter, setSearchFilter] = useState('');
 
@@ -183,7 +185,10 @@ export const Home = () => {
           <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">
             <h3 className="font-bold text-slate-900 dark:text-white">💼 최신 대한민국 법령 반영</h3>
             <p className="mt-1.5 text-slate-600 dark:text-slate-300 leading-relaxed">
-              2026년 최저임금(10,030원), 4대 보험 요율, 실업급여 상·하한액, 연말정산 공제율, 주택 청약 가점 등 변동되는 법령 수치를 정기 점검하여 반영합니다.
+              {statutory.year}년 최저임금({statutory.minimumWage.hourly.toLocaleString()}원), 4대 보험 요율(국민연금{' '}
+              {formatPercent(statutory.nationalPension.employeeRate)}, 건강보험{' '}
+              {formatPercent(statutory.healthInsurance.employeeRate, 3)}), 실업급여 상·하한액, 연말정산 공제율,
+              주택 청약 가점 등 변동되는 법령 수치를 정기 점검하여 반영합니다.
             </p>
           </div>
           <div className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/40">

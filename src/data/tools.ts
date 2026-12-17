@@ -1,3 +1,9 @@
+import { getStatutoryRates } from './statutoryRegistry';
+
+/** 최저임금 등 법정 수치의 표시 문구는 statutoryRegistry 단일 기준에서 만든다 */
+const STATUTORY = getStatutoryRates();
+const MINIMUM_WAGE_LABEL = `${STATUTORY.year}년 최저시급(${STATUTORY.minimumWage.hourly.toLocaleString()}원)`;
+
 export interface ToolItem {
   id: string;
   title: string;
@@ -56,7 +62,7 @@ export const ALL_TOOLS: ToolItem[] = [
     category: 'work',
     categoryLabel: '직장 & 급여',
     icon: '⏱️',
-    description: '2026년 최저시급(10,030원) 기준과 주 15시간 이상 주휴수당 자동 산출',
+    description: `${MINIMUM_WAGE_LABEL} 기준과 주 15시간 이상 주휴수당 자동 산출`,
     keywords: ['주휴수당', '알바', '아르바이트', '최저시급', '시급계산', '시급 계산', '주휴수당계산', '파트타임'],
   },
   {
@@ -81,12 +87,12 @@ export const ALL_TOOLS: ToolItem[] = [
   },
   {
     id: 'unemployment',
-    title: '2026 실업급여 모의 계산기',
+    title: `${STATUTORY.year} 실업급여 모의 계산기`,
     path: '/unemployment-calculator',
     category: 'work',
     categoryLabel: '직장 & 급여',
     icon: '📑',
-    description: '고용보험 가입기간 및 연령별 예상 구직급여일수와 2026년 기준 1일 상·하한액 총 수급액 산출',
+    description: `고용보험 가입기간 및 연령별 예상 구직급여일수와 ${STATUTORY.year}년 기준 1일 상·하한액 총 수급액 산출`,
     keywords: ['실업급여', '실업급여계산', '실업급여 계산', '구직급여', '실업급여계산기', '고용보험', '이직', '퇴사'],
     isHot: true,
   },
