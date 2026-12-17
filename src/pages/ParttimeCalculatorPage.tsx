@@ -1,8 +1,13 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { WEEKLY_HOLIDAY_THRESHOLD_HOURS, getStatutoryRates } from '../data/statutoryRegistry';
 
 export const ParttimeCalculatorPage = () => {
-  const [hourlyWage, setHourlyWage] = useState<number>(10030); // 2026년 최저시급 10,030원 기본
+  // 법정 최저임금·주휴수당 기준은 statutoryRegistry 단일 기준에서 가져온다
+  const rates = getStatutoryRates();
+  const minimumWage = rates.minimumWage;
+
+  const [hourlyWage, setHourlyWage] = useState<number>(minimumWage.hourly); // 법정 최저시급 기본값
   const [workDaysPerWeek, setWorkDaysPerWeek] = useState<number>(5);
   const [hoursPerDay, setHoursPerDay] = useState<number>(5);
   const [extraHoursPerWeek, setExtraHoursPerWeek] = useState<number>(0); // 연장/야간 근무
@@ -11,7 +16,7 @@ export const ParttimeCalculatorPage = () => {
   const weeklyRegularHours = workDaysPerWeek * hoursPerDay;
 
   // 주 15시간 이상 여부 (주휴수당 발생 요건)
-  const isEligibleForHolidayPay = weeklyRegularHours >= 15;
+  const isEligibleForHolidayPay = weeklyRegularHours >= WEEKLY_HOLIDAY_THRESHOLD_HOURS;
 
   // 주휴수당 시간: (주 소정근로시간 / 40시간) * 8시간 (최대 8시간)
   const holidayPayHours = isEligibleForHolidayPay
@@ -44,7 +49,8 @@ export const ParttimeCalculatorPage = () => {
             주휴수당 & 알바 시급 계산기
           </h1>
           <p className="mt-1 text-sm text-slate-500">
-            2026년 최저시급(10,030원) 기준과 주 15시간 이상 주휴수당을 자동으로 계산합니다.
+            {rates.year}년 최저시급({minimumWage.hourly.toLocaleString()}원) 기준과 주{' '}
+            {WEEKLY_HOLIDAY_THRESHOLD_HOURS}시간 이상 주휴수당을 자동으로 계산합니다.
           </p>
         </div>
 
@@ -63,11 +69,14 @@ export const ParttimeCalculatorPage = () => {
             />
             <div className="mt-1 flex gap-1">
               <button
-                onClick={() => setHourlyWage(10030)}
+                onClick={() => setHourlyWage(minimumWage.hourly)}
                 className="text-[11px] text-emerald-600 hover:underline"
               >
-                2026 최저(10,030원)
+                {rates.year} 최저({minimumWage.hourly.toLocaleString()}원)
               </button>
+            </div>
+            <div className="mt-1 text-[11px] text-slate-400">
+              월 환산액 {minimumWage.monthly209.toLocaleString()}원 (주 40시간, 월 209시간 기준)
             </div>
           </div>
 
@@ -141,7 +150,7 @@ export const ParttimeCalculatorPage = () => {
               <div className="mt-2 text-xs text-emerald-100">
                 {isEligibleForHolidayPay
                   ? `주당 ${holidayPayHours.toFixed(1)}시간분 주휴수당 인정`
-                  : '주 15시간 미만 근무로 미발생'}
+                  : `주 ${WEEKLY_HOLIDAY_THRESHOLD_HOURS}시간 미만 근무로 미발생`}
               </div>
             </div>
 
@@ -182,8 +191,10 @@ export const ParttimeCalculatorPage = () => {
           💡 알바생 & 고용주가 알아야 할 주휴수당 조건
         </h2>
         <p>
-          근로기준법 제55조에 따라 <strong>1주일 동안 소정근로시간이 15시간 이상</strong>이고, 계약된 근무일에 <strong>개근</strong>한 근로자에게는
-          1주일에 평균 1회 이상의 유급휴일(주휴일)을 부여해야 합니다.
+          근로기준법 제55조에 따라 <strong>1주일 동안 소정근로시간이 {WEEKLY_HOLIDAY_THRESHOLD_HOURS}시간 이상</strong>이고,
+          계약된 근무일에 <strong>개근</strong>한 근로자에게는 1주일에 평균 1회 이상의 유급휴일(주휴일)을 부여해야 합니다.
+          {rates.year}년 법정 최저임금은 시간급 {minimumWage.hourly.toLocaleString()}원(월 환산{' '}
+          {minimumWage.monthly209.toLocaleString()}원)이며, 근거는 {minimumWage.notice}입니다.
         </p>
         <p>
           주휴수당은 4인 이하 사업장 및 아르바이트, 파트타임, 단기 계약직 모두에게 예외 없이 의무 적용됩니다.

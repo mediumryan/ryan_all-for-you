@@ -1,3 +1,23 @@
+import { formatPercent, getStatutoryRates } from './statutoryRegistry';
+
+/** 가이드 본문에 인용되는 법정 수치도 statutoryRegistry 단일 기준에서 만든다 */
+const RATES = getStatutoryRates();
+const MIN_WAGE = RATES.minimumWage.hourly;
+const MIN_WAGE_LABEL = MIN_WAGE.toLocaleString();
+const MEAL_LIMIT_LABEL = (RATES.mealNonTaxableLimit / 10000).toLocaleString();
+const PENSION_LABEL = formatPercent(RATES.nationalPension.employeeRate);
+const HEALTH_LABEL = formatPercent(RATES.healthInsurance.employeeRate, 3);
+const CARE_LABEL = formatPercent(RATES.longTermCare.ratioOfHealthInsurance, 2);
+const EMPLOYMENT_LABEL = formatPercent(RATES.employmentInsurance.employeeRate, 1);
+const BENEFIT_MAX = RATES.unemploymentBenefit.dailyMax;
+const BENEFIT_MIN = Math.floor(MIN_WAGE * RATES.unemploymentBenefit.minWageRatio * 8);
+const BENEFIT_MAX_LABEL = BENEFIT_MAX.toLocaleString();
+const BENEFIT_MIN_LABEL = BENEFIT_MIN.toLocaleString();
+const BENEFIT_RANGE_NOTE =
+  BENEFIT_MIN > BENEFIT_MAX
+    ? ` 다만 ${RATES.year}년에는 최저임금 인상으로 하한액이 현행 시행령 상한액을 넘어서, 고용보험법 제46조 제2항에 따라 하한액이 그대로 적용됩니다.`
+    : ` 상한액과 하한액의 격차가 좁아 실질적으로 대부분의 8시간 전일제 근로자는 하루 약 ${BENEFIT_MIN_LABEL}원~${BENEFIT_MAX_LABEL}원 구간을 수급하게 됩니다.`;
+
 export interface GuideSection {
   heading: string;
   paragraphs: string[];
@@ -17,12 +37,12 @@ export interface GuideArticle {
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
+    // slug는 기존 공개 URL(/guides/2026-salary-and-tax-guide) 유지를 위해 그대로 둔다 (sitemap.xml과 동일)
     slug: '2026-salary-and-tax-guide',
     category: '직장 & 급여',
-    title: '2026 직장인 월급 실수령액 구조와 4대 보험·비과세 식대 절세 총정리',
-    summary:
-      '연봉 협상 후 실제 통장에 찍히는 월 실수령액이 생각보다 적게 느껴지는 이유와 4대 보험 요율, 비과세 식대 20만원 활용법을 알기 쉽게 정리했습니다.',
-    updatedAt: '2026-12-13',
+    title: `${RATES.year} 직장인 월급 실수령액 구조와 4대 보험·비과세 식대 절세 총정리`,
+    summary: `연봉 협상 후 실제 통장에 찍히는 월 실수령액이 생각보다 적게 느껴지는 이유와 4대 보험 요율, 비과세 식대 ${MEAL_LIMIT_LABEL}만원 활용법을 알기 쉽게 정리했습니다.`,
+    updatedAt: '2026-12-18',
     readMinutes: 5,
     relatedTools: [
       { label: '급여 & 실수령액 계산기', path: '/salary-calculator' },
@@ -34,19 +54,19 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         heading: '1. 세전 월급과 실수령액의 차이: 6가지 공제 항목',
         paragraphs: [
           '근로계약서상 연봉을 12로 나눈 금액이 세전 월급이지만, 실제 급여일에는 4대 사회보험료와 소득세·지방소득세가 원천징수된 후 입금됩니다. 이를 이해하면 연봉 협상이나 이직 시 실제 가처분 소득을 정확히 가늠할 수 있습니다.',
-          '우리나라 근로자 부담 기준 4대 보험은 국민연금(4.5%), 건강보험(3.545%), 장기요양보험(건강보험료의 12.95%), 고용보험(0.9%)으로 구성됩니다. 여기에 부양가족 수와 과세 대상 급여에 따라 근로소득세 간이세액표 및 지방소득세(소득세의 10%)가 추가 공제됩니다.',
+          `우리나라 근로자 부담 기준 4대 보험은 국민연금(${PENSION_LABEL}), 건강보험(${HEALTH_LABEL}), 장기요양보험(건강보험료의 ${CARE_LABEL}), 고용보험(${EMPLOYMENT_LABEL})으로 구성됩니다. 여기에 부양가족 수와 과세 대상 급여에 따라 근로소득세 간이세액표 및 지방소득세(소득세의 10%)가 추가 공제됩니다.`,
         ],
         bullets: [
-          '국민연금: 4.5% (기준소득월액 상·하한액 범위 내 부과)',
-          '건강보험 및 장기요양보험: 약 3.545% + 건강보험료의 12.95%',
-          '고용보험: 0.9% (실업급여 및 고용안정 재원)',
+          `국민연금: ${PENSION_LABEL} (기준소득월액 ${RATES.nationalPension.baseMin.toLocaleString()}원~${RATES.nationalPension.baseMax.toLocaleString()}원 범위 내 부과)`,
+          `건강보험 및 장기요양보험: 약 ${HEALTH_LABEL} + 건강보험료의 ${CARE_LABEL}`,
+          `고용보험: ${EMPLOYMENT_LABEL} (실업급여 및 고용안정 재원)`,
           '근로소득세·지방소득세: 국세청 간이세액표 및 부양가족 수 공제 반영',
         ],
       },
       {
-        heading: '2. 비과세 식대 월 20만원이 실수령액에 미치는 영향',
+        heading: `2. 비과세 식대 월 ${MEAL_LIMIT_LABEL}만원이 실수령액에 미치는 영향`,
         paragraphs: [
-          '소득세법상 근로자에게 지급되는 식대는 월 20만원(연 240만원)까지 비과세 혜택을 받을 수 있습니다. 만약 연봉 4,000만원인 직장인의 급여 구성에 식대 20만원이 별도 비과세로 포함되어 있다면, 과세 대상 소득이 매달 20만원씩 줄어듭니다.',
+          `소득세법상 근로자에게 지급되는 식대는 월 ${MEAL_LIMIT_LABEL}만원까지 비과세 혜택을 받을 수 있습니다. 만약 연봉 4,000만원인 직장인의 급여 구성에 식대 ${MEAL_LIMIT_LABEL}만원이 별도 비과세로 포함되어 있다면, 과세 대상 소득이 매달 ${MEAL_LIMIT_LABEL}만원씩 줄어듭니다.`,
           '과세 소득이 줄어들면 4대 보험료와 근로소득세 산정 기준 금액이 동시에 낮아지므로, 동일한 세전 연봉이라도 비과세 항목이 잘 설정된 경우 연간 수십만 원의 세금 및 보험료를 아낄 수 있습니다.',
         ],
       },
@@ -62,13 +82,12 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     slug: 'unemployment-benefit-checklist',
     category: '고용보험 & 복지',
-    title: '실업급여(구직급여) 수급 조건부터 2026 상·하한액 모의 계산까지 완벽 가이드',
-    summary:
-      '퇴직 전 꼭 확인해야 할 고용보험 피보험단위기간 180일 기준, 비자발적 퇴사 사유, 연령·가입기간별 소정급여일수 및 2026년 1일 상·하한액 계산법을 안내합니다.',
-    updatedAt: '2026-12-13',
+    title: `실업급여(구직급여) 수급 조건부터 ${RATES.year} 상·하한액 모의 계산까지 완벽 가이드`,
+    summary: `퇴직 전 꼭 확인해야 할 고용보험 피보험단위기간 180일 기준, 비자발적 퇴사 사유, 연령·가입기간별 소정급여일수 및 ${RATES.year}년 1일 상·하한액 계산법을 안내합니다.`,
+    updatedAt: '2026-12-18',
     readMinutes: 5,
     relatedTools: [
-      { label: '2026 실업급여 모의 계산기', path: '/unemployment-calculator' },
+      { label: `${RATES.year} 실업급여 모의 계산기`, path: '/unemployment-calculator' },
       { label: '법정 퇴직금 모의 계산기', path: '/severance-pay-calculator' },
     ],
     sections: [
@@ -85,10 +104,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
         ],
       },
       {
-        heading: '2. 2026년 1일 구직급여 상한액(66,000원)과 하한액(64,192원)',
+        heading: `2. ${RATES.year}년 1일 구직급여 상한액(${BENEFIT_MAX_LABEL}원)과 하한액(${BENEFIT_MIN_LABEL}원)`,
         paragraphs: [
           '구직급여 일액은 원칙적으로 퇴직 전 평균임금의 60%로 계산하지만, 고소득자 과다 수급 방지 및 저임금 근로자 보호를 위해 상한액과 하한액 제도가 적용됩니다.',
-          '2026년 기준 1일 상한액은 66,000원(월 30일 기준 198만원)이며, 1일 하한액은 최저임금(10,030원)의 80%에 1일 소정근로시간(8시간)을 곱한 64,192원입니다. 상한액과 하한액의 격차가 좁아 실질적으로 대부분의 8시간 전일제 근로자는 하루 약 64,192원~66,000원 구간을 수급하게 됩니다.',
+          `${RATES.year}년 기준 1일 상한액은 ${BENEFIT_MAX_LABEL}원(급여기초임금일액 상한 ${RATES.unemploymentBenefit.baseDailyWageCap.toLocaleString()}원의 60%, 월 30일 기준 약 ${Math.round((BENEFIT_MAX * 30) / 10000)}만원)이며, 1일 하한액은 최저임금(${MIN_WAGE_LABEL}원)의 80%에 1일 소정근로시간(8시간)을 곱한 ${BENEFIT_MIN_LABEL}원입니다.${BENEFIT_RANGE_NOTE}`,
         ],
       },
       {

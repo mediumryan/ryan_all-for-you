@@ -7,19 +7,46 @@ const ROOT_DIR = process.cwd();
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const DOMAIN = 'https://afyneed.com';
 
+/** src/*.ts 모듈 평가 결과 캐시 (data 모듈끼리 import하는 경우 재평가 방지) */
+const tsModuleCache = new Map();
+
+function resolveTsModulePath(fromDir, specifier) {
+  if (!specifier.startsWith('.')) {
+    throw new Error(`prerender-meta: only relative imports are supported (got "${specifier}")`);
+  }
+  const base = path.resolve(fromDir, specifier);
+  const candidates = [base, `${base}.ts`, `${base}.tsx`, path.join(base, 'index.ts')];
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) return candidate;
+  }
+  throw new Error(`prerender-meta: cannot resolve "${specifier}" from ${fromDir}`);
+}
+
 function loadTsModule(relPath) {
   const fullPath = path.join(ROOT_DIR, relPath);
+  const cached = tsModuleCache.get(fullPath);
+  if (cached) return cached;
+
   const source = fs.readFileSync(fullPath, 'utf8');
   const transpiled = ts.transpileModule(source, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
       target: ts.ScriptTarget.ES2022,
     },
+    fileName: fullPath,
   });
 
   const mod = { exports: {} };
-  const fn = new vm.Script(`(function(exports, module) {\n${transpiled.outputText}\n})`).runInThisContext();
-  fn(mod.exports, mod);
+  // 순환 import에서도 같은 exports 객체를 참조하도록 평가 전에 캐시에 넣는다
+  tsModuleCache.set(fullPath, mod.exports);
+
+  const localRequire = (specifier) =>
+    loadTsModule(path.relative(ROOT_DIR, resolveTsModulePath(path.dirname(fullPath), specifier)));
+
+  const fn = new vm.Script(
+    `(function(exports, module, require) {\n${transpiled.outputText}\n})`
+  ).runInThisContext();
+  fn(mod.exports, mod, localRequire);
   return mod.exports;
 }
 
@@ -77,6 +104,10 @@ function main() {
   const { ALL_TOOLS } = loadTsModule('src/data/tools.ts');
   const { GUIDE_ARTICLES } = loadTsModule('src/data/guides.ts');
   const { TOOL_GUIDE_ARTICLES } = loadTsModule('src/data/toolGuides.ts');
+  const { getStatutoryRates } = loadTsModule('src/data/statutoryRegistry.ts');
+
+  // 사이트 메타 문구의 연도 표기도 법정 수치 레지스트리의 적용 연도를 따른다
+  const statutoryYear = getStatutoryRates().year;
 
   const routes = [];
 
@@ -103,8 +134,8 @@ function main() {
   routes.push({
     filePath: indexHtmlPath,
     title: `All For You - 직장인과 학생을 위한 필수 웹 툴킷 ${ALL_TOOLS.length}종`,
-    description: `급여 실수령액, 2026 실업급여, 퇴근 타이머, 한국 3개년 달력, 프리랜서 3.3%/부가세, 복비·전월세, 스도쿠 등 직장인과 학생을 위한 ${ALL_TOOLS.length}가지 무료 웹 도구 모음.`,
-    keywords: '디지털시계, 뽀모도로타이머, 디데이계산기, 2026공휴일, 글자수세기, 월급실수령액계산기, 실업급여계산기, All For You',
+    description: `급여 실수령액, ${statutoryYear} 실업급여, 퇴근 타이머, 한국 3개년 달력, 프리랜서 3.3%/부가세, 복비·전월세, 스도쿠 등 직장인과 학생을 위한 ${ALL_TOOLS.length}가지 무료 웹 도구 모음.`,
+    keywords: `디지털시계, 뽀모도로타이머, 디데이계산기, ${statutoryYear}공휴일, 글자수세기, 월급실수령액계산기, 실업급여계산기, All For You`,
     canonicalUrl: `${DOMAIN}/`,
     jsonLd: {
       '@context': 'https://schema.org',
@@ -154,7 +185,7 @@ function main() {
   routes.push({
     filePath: path.join(DIST_DIR, 'guides.html'),
     title: '직장인·학생 실전 생활 & 금융 가이드 | All For You',
-    description: '2026 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.',
+    description: `${statutoryYear} 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.`,
     keywords: '직장인 가이드, 연말정산, 실업급여, 청약 가점, 근로기준법, 환전 팁, All For You',
     canonicalUrl: `${DOMAIN}/guides`,
     jsonLd: {

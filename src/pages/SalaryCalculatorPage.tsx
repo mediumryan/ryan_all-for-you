@@ -1,10 +1,18 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
+import { formatPercent, getStatutoryRates } from '../data/statutoryRegistry';
 
 export const SalaryCalculatorPage = () => {
+  // 법정 요율은 statutoryRegistry 단일 기준에서 가져온다 (연도 시행일 기준 자동 적용)
+  const rates = getStatutoryRates();
+  const pensionRule = rates.nationalPension;
+  const healthRule = rates.healthInsurance;
+  const careRule = rates.longTermCare;
+  const employmentRule = rates.employmentInsurance;
+
   const [calcType, setCalcType] = useState<'annual' | 'monthly'>('annual');
   const [salaryInput, setSalaryInput] = useState<number>(40000000); // 연봉 4,000만원 기본
-  const [nonTaxable, setNonTaxable] = useState<number>(200000); // 비과세 식대 20만원 기본
+  const [nonTaxable, setNonTaxable] = useState<number>(rates.mealNonTaxableLimit); // 비과세 식대 기본값
   const [familyCount, setFamilyCount] = useState<number>(1); // 본인 포함 부양가족 수
 
   // 월 기준 과세 대상 계산
@@ -12,18 +20,18 @@ export const SalaryCalculatorPage = () => {
   const taxableIncome = Math.max(0, monthlyGross - nonTaxable);
 
   // 4대 보험 요율 (근로자 부담분 기준)
-  // 국민연금: 4.5% (월 상한액 617만원, 하한액 39만원 적용 근사치)
-  const pensionBase = Math.min(Math.max(taxableIncome, 390000), 6170000);
-  const nationalPension = Math.floor(pensionBase * 0.045);
+  // 국민연금: 기준소득월액 상·하한액 범위로 절사 후 근로자 부담률 적용
+  const pensionBase = Math.min(Math.max(taxableIncome, pensionRule.baseMin), pensionRule.baseMax);
+  const nationalPension = Math.floor(pensionBase * pensionRule.employeeRate);
 
-  // 건강보험: 3.545%
-  const healthInsurance = Math.floor(taxableIncome * 0.03545);
+  // 건강보험: 보수월액 × 근로자 부담률
+  const healthInsurance = Math.floor(taxableIncome * healthRule.employeeRate);
 
-  // 장기요양보험: 건강보험료의 12.95%
-  const careInsurance = Math.floor(healthInsurance * 0.1295);
+  // 장기요양보험: 건강보험료 × (장기요양보험료율 ÷ 건강보험료율)
+  const careInsurance = Math.floor(healthInsurance * careRule.ratioOfHealthInsurance);
 
-  // 고용보험: 0.9%
-  const employmentInsurance = Math.floor(taxableIncome * 0.009);
+  // 고용보험(실업급여 계정): 근로자 부담률
+  const employmentInsurance = Math.floor(taxableIncome * employmentRule.employeeRate);
 
   // 근로소득세 간이세액표 근사 추정 (부양가족 수 공제 반영)
   const estimatedTax = Math.max(
@@ -101,7 +109,7 @@ export const SalaryCalculatorPage = () => {
 
           <div>
             <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
-              비과세액 (식대 등 기본 20만원)
+              비과세액 (식대 등 기본 {(rates.mealNonTaxableLimit / 10000).toLocaleString()}만원)
             </label>
             <input
               type="number"
@@ -143,6 +151,7 @@ export const SalaryCalculatorPage = () => {
             <div className="text-right sm:border-l sm:border-blue-400/40 sm:pl-6 text-xs text-blue-100 space-y-1">
               <div>세전 월 환산액: {monthlyGross.toLocaleString()}원</div>
               <div>월 총 공제액: {totalDeduction.toLocaleString()}원</div>
+              <div>{rates.year}년 기준 요율 적용</div>
             </div>
           </div>
         </div>
@@ -162,7 +171,9 @@ export const SalaryCalculatorPage = () => {
                 <td className="px-5 py-3 font-sans font-medium text-slate-800 dark:text-slate-200">
                   국민연금
                 </td>
-                <td className="px-5 py-3 text-slate-500">4.5%</td>
+                <td className="px-5 py-3 text-slate-500">
+                  {formatPercent(pensionRule.employeeRate)}
+                </td>
                 <td className="px-5 py-3 text-right text-rose-600 dark:text-rose-400">
                   -{nationalPension.toLocaleString()}원
                 </td>
@@ -171,7 +182,9 @@ export const SalaryCalculatorPage = () => {
                 <td className="px-5 py-3 font-sans font-medium text-slate-800 dark:text-slate-200">
                   건강보험
                 </td>
-                <td className="px-5 py-3 text-slate-500">3.545%</td>
+                <td className="px-5 py-3 text-slate-500">
+                  {formatPercent(healthRule.employeeRate, 3)}
+                </td>
                 <td className="px-5 py-3 text-right text-rose-600 dark:text-rose-400">
                   -{healthInsurance.toLocaleString()}원
                 </td>
@@ -180,7 +193,9 @@ export const SalaryCalculatorPage = () => {
                 <td className="px-5 py-3 font-sans font-medium text-slate-800 dark:text-slate-200">
                   장기요양보험
                 </td>
-                <td className="px-5 py-3 text-slate-500">건강보험의 12.95%</td>
+                <td className="px-5 py-3 text-slate-500">
+                  건강보험의 {formatPercent(careRule.ratioOfHealthInsurance, 2)}
+                </td>
                 <td className="px-5 py-3 text-right text-rose-600 dark:text-rose-400">
                   -{careInsurance.toLocaleString()}원
                 </td>
@@ -189,7 +204,9 @@ export const SalaryCalculatorPage = () => {
                 <td className="px-5 py-3 font-sans font-medium text-slate-800 dark:text-slate-200">
                   고용보험
                 </td>
-                <td className="px-5 py-3 text-slate-500">0.9%</td>
+                <td className="px-5 py-3 text-slate-500">
+                  {formatPercent(employmentRule.employeeRate, 1)}
+                </td>
                 <td className="px-5 py-3 text-right text-rose-600 dark:text-rose-400">
                   -{employmentInsurance.toLocaleString()}원
                 </td>
@@ -214,6 +231,12 @@ export const SalaryCalculatorPage = () => {
             </tbody>
           </table>
         </div>
+
+        <p className="mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
+          ※ {rates.year}년 기준 근로자 부담 요율입니다. 국민연금 기준소득월액 {pensionRule.baseMin.toLocaleString()}원~
+          {pensionRule.baseMax.toLocaleString()}원({pensionRule.basePeriodLabel}) 범위에서 부과하며, 근로소득세는
+          간이세액표를 근사 추정한 값이라 실제 급여명세서와 차이가 있을 수 있습니다.
+        </p>
       </div>
 
       <AdBanner format="horizontal-responsive" label="급여 계산기 스폰서 광고" />
@@ -225,8 +248,11 @@ export const SalaryCalculatorPage = () => {
         </h2>
         <p>
           직장인의 월급 명세서에 찍히는 세전 금액과 실제 입금액(실수령액) 차이가 발생하는 이유는 법정 4대 보험과
-          소득세 원천징수 때문입니다. 식대 비과세 한도가 월 20만 원까지 적용되어 해당 금액만큼은 4대 보험 및 세금 산정
-          대상 소득에서 제외됩니다.
+          소득세 원천징수 때문입니다. 식대 비과세 한도가 월 {(rates.mealNonTaxableLimit / 10000).toLocaleString()}만 원까지
+          적용되어 해당 금액만큼은 4대 보험 및 세금 산정 대상 소득에서 제외됩니다. {rates.year}년 근로자 부담 요율은
+          국민연금 {formatPercent(pensionRule.employeeRate)}, 건강보험 {formatPercent(healthRule.employeeRate, 3)},
+          장기요양보험(건강보험료의 {formatPercent(careRule.ratioOfHealthInsurance, 2)}), 고용보험{' '}
+          {formatPercent(employmentRule.employeeRate, 1)}입니다.
         </p>
       </article>
     </div>
