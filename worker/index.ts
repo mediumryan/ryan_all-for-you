@@ -78,8 +78,12 @@ export default {
     const url = new URL(request.url);
 
     if (url.pathname === '/api/exchange-rates' && request.method === 'GET') {
+      // Preview 배포처럼 KV 바인딩이 없는 환경에서는 예외 대신 503 JSON으로 응답한다
+      const kv = env.AFY_RATES_KV;
       try {
-        let cached = await env.AFY_RATES_KV.get<CachedRatesPayload>(KV_KEY, 'json');
+        if (!kv) throw new Error('AFY_RATES_KV binding is not configured in this environment');
+
+        let cached = await kv.get<CachedRatesPayload>(KV_KEY, 'json');
 
         // 최초 배포 직후 KV가 비어 있거나 12시간이 지난 경우 백그라운드/즉시 갱신
         if (!cached) {
@@ -99,9 +103,9 @@ export default {
           },
         });
       } catch (error) {
-        const fallbackCached = await env.AFY_RATES_KV.get<CachedRatesPayload>(KV_KEY, 'json').catch(
-          () => null
-        );
+        const fallbackCached = kv
+          ? await kv.get<CachedRatesPayload>(KV_KEY, 'json').catch(() => null)
+          : null;
         if (fallbackCached) {
           return Response.json(fallbackCached, {
             headers: {
