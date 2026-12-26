@@ -101,7 +101,7 @@ function main() {
   }
 
   const template = fs.readFileSync(indexHtmlPath, 'utf8');
-  const { ALL_TOOLS } = loadTsModule('src/data/tools.ts');
+  const { ALL_TOOLS, KNOWLEDGE_SUBCATEGORIES } = loadTsModule('src/data/tools.ts');
   const { GUIDE_ARTICLES } = loadTsModule('src/data/guides.ts');
   const { TOOL_GUIDE_ARTICLES } = loadTsModule('src/data/toolGuides.ts');
   const { getStatutoryRates } = loadTsModule('src/data/statutoryRegistry.ts');
@@ -180,6 +180,37 @@ function main() {
       bodyHtml: `<main><h1>${escapeHtml(tool.title)}</h1><p>${escapeHtml(tool.description)}</p>${guideHtml}</main>`,
     });
   }
+
+  // 2-1. 알쓸지식 블로그 아카이브 (/knowledge)
+  const knowledgeTools = ALL_TOOLS.filter((t) => t.category === 'knowledge');
+  const knowledgeSectionsHtml = KNOWLEDGE_SUBCATEGORIES.map((sub) => {
+    const items = knowledgeTools.filter((t) => t.subCategory === sub.key);
+    return `
+      <section>
+        <h2>${escapeHtml(sub.icon)} ${escapeHtml(sub.label)}</h2>
+        <p>${escapeHtml(sub.description)}</p>
+        <ul>
+          ${items.map((t) => `<li><a href="${escapeHtml(t.path)}">${escapeHtml(t.title)}</a> - ${escapeHtml(t.description)}</li>`).join('\n')}
+        </ul>
+      </section>
+    `;
+  }).join('\n');
+
+  routes.push({
+    filePath: path.join(DIST_DIR, 'knowledge.html'),
+    title: '알쓸지식 - 경제·주식·기초 실무 블로그 | All For You',
+    description: '알아두면 쓸모있는 모든 지식은 여기에! 경제·주식 기초와 직장인 기초 실무 노하우를 카테고리별로 모아보세요.',
+    keywords: '알쓸지식, 경제 기초, 주식 기초, 직장인 기초 실무, 엑셀 단축키, 비즈니스 이메일, 회계 증빙',
+    canonicalUrl: `${DOMAIN}/knowledge`,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '알쓸지식',
+      url: `${DOMAIN}/knowledge`,
+      description: '알아두면 쓸모있는 모든 지식은 여기에!',
+    },
+    bodyHtml: `<main><h1>알쓸지식</h1><p>알아두면 쓸모있는 모든 지식은 여기에!</p>${knowledgeSectionsHtml}</main>`,
+  });
 
   // 3. 가이드 허브 (/guides) 및 개별 가이드 아티클 (/guides/:slug)
   routes.push({

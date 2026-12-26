@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
 type IsaType = 'general' | 'lowIncome';
 
@@ -24,6 +25,7 @@ export const IsaEtfGuidePage = () => {
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <KnowledgeBreadcrumb subCategory="경제 / 주식" title="ISA 계좌 & ETF 절세 가이드" />
         <div>
           <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             ISA &amp; ETF TAX-SAVING GUIDE

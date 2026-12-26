@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
 const SAMPLE_PRESETS = [
   { label: '저평가 가치주 예시', price: 50000, eps: 6500, bps: 72000, dividend: 1800 },
@@ -38,6 +39,7 @@ export const StockMetricsPage = () => {
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <KnowledgeBreadcrumb subCategory="경제 / 주식" title="주식 재무지표(PER·PBR·ROE)" />
         <div>
           <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
             STOCK VALUATION &amp; FUNDAMENTAL BASICS

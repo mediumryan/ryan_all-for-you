@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
 type MacroScenarioKey = 'rateUp' | 'rateDown' | 'fxUp' | 'inflationUp';
 
@@ -61,6 +62,7 @@ export const MacroEconomyGuidePage = () => {
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <KnowledgeBreadcrumb subCategory="경제 / 주식" title="금리·환율·물가 경제지표 읽는 법" />
         <div>
           <span className="text-xs font-semibold text-blue-600 dark:text-blue-400">
             MACRO ECONOMY BASICS

@@ -37,6 +37,9 @@ export const SEO = () => {
       title = `${matchedGuide.title} | All For You 가이드`;
       description = matchedGuide.summary;
       keywords = `${matchedGuide.category}, 직장인 가이드, 생활금융 가이드, All For You`;
+    } else if (pathname === '/knowledge') {
+      title = '알쓸지식 - 경제·주식·기초 실무 블로그 | All For You';
+      description = '알아두면 쓸모있는 모든 지식은 여기에! 경제·주식 기초와 직장인 기초 실무 노하우를 카테고리별로 모아보세요.';
     } else if (pathname === '/guides') {
       title = '직장인·학생 실전 생활 & 금융 가이드 | All For You';
       description = '2026 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.';

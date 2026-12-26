@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { NavLink, Link } from 'react-router-dom';
-import { TOOL_CATEGORIES, ALL_TOOLS } from '../../data/tools';
+import { TOOL_CATEGORIES, ALL_TOOLS, KNOWLEDGE_SUBCATEGORIES } from '../../data/tools';
 import { SearchModal } from '../common/SearchModal';
 import { BrandLogo } from '../common/BrandLogo';
 import { ThemeToggle } from '../common/ThemeToggle';
@@ -72,30 +72,76 @@ export const Header = () => {
 
                     {/* 드롭다운 메뉴 레이어 */}
                     {isOpen && (
-                      <div className="absolute left-0 top-full w-56 rounded-2xl bg-white p-2 shadow-xl border border-slate-200 dark:bg-slate-900 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-100">
-                        <div className="px-2.5 py-1.5 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
-                          {category.description}
-                        </div>
-                        <div className="space-y-0.5">
-                          {categoryTools.map((tool) => (
+                      <div className="absolute left-0 top-full w-64 rounded-2xl bg-white p-2 shadow-xl border border-slate-200 dark:bg-slate-900 dark:border-slate-800 animate-in fade-in zoom-in-95 duration-100">
+                        <div className="flex items-center justify-between px-2.5 py-1.5 text-[10px] font-bold text-slate-400 tracking-wider">
+                          <span>{category.description}</span>
+                          {category.key === 'knowledge' && (
                             <Link
-                              key={tool.id}
-                              to={tool.path}
+                              to="/knowledge"
                               onClick={() => setActiveDropdown(null)}
-                              className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                              className="shrink-0 text-indigo-600 hover:underline dark:text-indigo-400 ml-2"
                             >
-                              <div className="flex items-center gap-2">
-                                <span>{tool.icon}</span>
-                                <span>{tool.title}</span>
-                              </div>
-                              {tool.isHot && (
-                                <span className="rounded bg-rose-100 px-1 py-0.2 text-[9px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
-                                  HOT
-                                </span>
-                              )}
+                              전체보기
                             </Link>
-                          ))}
+                          )}
                         </div>
+
+                        {category.key === 'knowledge' ? (
+                          <div className="space-y-2 mt-1">
+                            {KNOWLEDGE_SUBCATEGORIES.map((sub) => {
+                              const subItems = categoryTools.filter((t) => t.subCategory === sub.key);
+                              return (
+                                <div key={sub.key}>
+                                  <div className="px-2.5 py-1 text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                                    <span>{sub.icon}</span>
+                                    <span>{sub.label}</span>
+                                  </div>
+                                  <div className="space-y-0.5">
+                                    {subItems.map((tool) => (
+                                      <Link
+                                        key={tool.id}
+                                        to={tool.path}
+                                        onClick={() => setActiveDropdown(null)}
+                                        className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                                      >
+                                        <div className="flex items-center gap-2 min-w-0">
+                                          <span>{tool.icon}</span>
+                                          <span className="truncate">{tool.title}</span>
+                                        </div>
+                                        {tool.isHot && (
+                                          <span className="shrink-0 rounded bg-rose-100 px-1 text-[9px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                                            HOT
+                                          </span>
+                                        )}
+                                      </Link>
+                                    ))}
+                                  </div>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        ) : (
+                          <div className="space-y-0.5">
+                            {categoryTools.map((tool) => (
+                              <Link
+                                key={tool.id}
+                                to={tool.path}
+                                onClick={() => setActiveDropdown(null)}
+                                className="flex items-center justify-between rounded-lg px-2.5 py-2 text-xs font-medium text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                              >
+                                <div className="flex items-center gap-2">
+                                  <span>{tool.icon}</span>
+                                  <span>{tool.title}</span>
+                                </div>
+                                {tool.isHot && (
+                                  <span className="rounded bg-rose-100 px-1 py-0.2 text-[9px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                                    HOT
+                                  </span>
+                                )}
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     )}
                   </div>

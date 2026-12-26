@@ -10,11 +10,22 @@ export interface ToolItem {
   path: string;
   category: string;
   categoryLabel: string;
+  subCategory?: '경제 / 주식' | '기초 실무';
   icon: string;
   description: string;
   keywords: string[];
   isHot?: boolean;
 }
+
+export const KNOWLEDGE_SUBCATEGORIES: {
+  key: '경제 / 주식' | '기초 실무';
+  label: string;
+  icon: string;
+  description: string;
+}[] = [
+  { key: '경제 / 주식', label: '경제 / 주식', icon: '📈', description: '주식 재무지표, ISA·ETF 절세, 금리·환율·물가' },
+  { key: '기초 실무', label: '기초 실무', icon: '💻', description: '엑셀 함수·단축키, 비즈니스 이메일, 지출증빙·경리' },
+];
 
 export interface ToolCategory {
   key: string;
@@ -29,7 +40,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
   { key: 'student', label: '학생 & 취업', icon: '🎓', description: '학점 계산, 자소서 글자수, 자격증 만료일, 만 나이' },
   { key: 'games', label: '딴짓 & 놀이터', icon: '🎮', description: '몰컴 낙서장, 반응속도, 2048, 스네이크, 사다리, 점심 룰렛' },
   { key: 'utility', label: '생활 & 편의', icon: '🛠️', description: '시계, D-Day, 공휴일, 이미지 압축, QR 생성, 단위 변환' },
-  { key: 'knowledge', label: '알쓸지식', icon: '📖', description: '주식·경제 기초부터 엑셀·이메일·경리 실무 상식까지' },
+  { key: 'knowledge', label: '알쓸지식', icon: '📖', description: '알아두면 쓸모있는 모든 지식은 여기에!' },
 ];
 
 export const ALL_TOOLS: ToolItem[] = [
@@ -483,13 +494,14 @@ export const ALL_TOOLS: ToolItem[] = [
     isHot: true,
   },
 
-  // 6. 알쓸지식 (경제·주식 기초 & 기초 사무 상식)
+  // 6. 알쓸지식 (경제 / 주식 & 기초 실무)
   {
     id: 'stock-metrics',
     title: '주식 재무지표(PER·PBR·ROE) 계산 & 해석기',
     path: '/stock-metrics',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
     icon: '📊',
     description: '주가, EPS, BPS, 배당금을 입력해 PER·PBR·ROE·배당수익률을 계산하고 저평가 여부를 쉽게 해석',
     keywords: ['주식', '주식기초', 'PER', 'PBR', 'ROE', '배당수익률', '재무제표', '저평가', '가치투자', '알쓸지식'],
@@ -501,6 +513,7 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/isa-etf-guide',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
     icon: '📈',
     description: '일반 계좌 vs 중개형 ISA 세금 절세 시뮬레이터와 국내·미국 지수 ETF 투자 기초 정리',
     keywords: ['ISA', 'ISA계좌', '중개형ISA', 'ETF', '배당소득세', '절세', '재테크기초', '사회초년생', '알쓸지식'],
@@ -512,6 +525,7 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/macro-economy-guide',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
     icon: '🌐',
     description: '기준금리 인상기/인하기와 환율 변동 시 내 예금·대출·주식 자산에 미치는 영향을 시나리오로 정리',
     keywords: ['경제기초', '기준금리', '환율', '인플레이션', '물가', '금리인상', '금리인하', '경제지표', '알쓸지식'],
@@ -522,6 +536,7 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/excel-cheatsheet',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
     icon: '📗',
     description: 'XLOOKUP·VLOOKUP·SUMIFS 등 실무 필수 함수 수식 원클릭 복사 및 윈도우·맥 단축키 모음',
     keywords: ['엑셀', '엑셀함수', '엑셀단축키', 'XLOOKUP', 'VLOOKUP', 'SUMIFS', '사무기초', '신입사원', '알쓸지식'],
@@ -533,6 +548,7 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/business-email-templates',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
     icon: '✉️',
     description: '일정 조율, 자료 요청, 정중한 거절, 회신 독촉 등 상황별 비즈니스 메일 문구 즉시 커스텀·복사',
     keywords: ['비즈니스이메일', '업무메일', '이메일작성', '보고서작성', '두괄식', '사회초년생', '직장인매너', '알쓸지식'],
@@ -543,6 +559,7 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/accounting-proof-guide',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
     icon: '🧾',
     description: '거래 상황별 적격증빙 판별기, 4대 지출증빙 비교표, 간이영수증 한도 및 가산세 주의사항 안내',
     keywords: ['세금계산서', '현금영수증', '지출증빙', '적격증빙', '경리', '회계기초', '간이영수증', '원천징수', '알쓸지식'],

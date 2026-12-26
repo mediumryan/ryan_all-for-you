@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
 interface ExcelFunctionItem {
   name: string;
@@ -116,6 +117,7 @@ export const ExcelCheatsheetPage = () => {
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <KnowledgeBreadcrumb subCategory="기초 실무" title="엑셀 필수 함수 & 단축키 치트시트" />
         <div>
           <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
             EXCEL FUNCTIONS &amp; SHORTCUTS CHEATSHEET

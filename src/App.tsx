@@ -103,6 +103,9 @@ const ExchangeRateCalculatorPage = lazy(() =>
 const CaffeineCalculatorPage = lazy(() =>
   import('./pages/CaffeineCalculatorPage').then((m) => ({ default: m.CaffeineCalculatorPage }))
 );
+const KnowledgeHubPage = lazy(() =>
+  import('./pages/KnowledgeHubPage').then((m) => ({ default: m.KnowledgeHubPage }))
+);
 const StockMetricsPage = lazy(() =>
   import('./pages/StockMetricsPage').then((m) => ({ default: m.StockMetricsPage }))
 );
@@ -185,6 +188,7 @@ export default function App() {
             <Route path="sudoku" element={<SudokuPage />} />
             <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
             <Route path="caffeine-calculator" element={<CaffeineCalculatorPage />} />
+            <Route path="knowledge" element={<KnowledgeHubPage />} />
             <Route path="stock-metrics" element={<StockMetricsPage />} />
             <Route path="isa-etf-guide" element={<IsaEtfGuidePage />} />
             <Route path="macro-economy-guide" element={<MacroEconomyGuidePage />} />

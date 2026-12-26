@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
+import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
 type PayTarget = 'generalCorp' | 'taxExemptBiz' | 'freelancer' | 'smallUnder30k';
 
@@ -45,6 +46,7 @@ export const AccountingProofGuidePage = () => {
   return (
     <div className="space-y-8">
       <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+        <KnowledgeBreadcrumb subCategory="기초 실무" title="세금계산서·현금영수증·3.3% 지출증빙" />
         <div>
           <span className="text-xs font-semibold text-amber-600 dark:text-amber-400">
             ACCOUNTING &amp; TAX PROOF GUIDE

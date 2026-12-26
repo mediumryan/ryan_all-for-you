@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { TOOL_CATEGORIES, ALL_TOOLS } from '../data/tools';
+import { TOOL_CATEGORIES, ALL_TOOLS, KNOWLEDGE_SUBCATEGORIES } from '../data/tools';
 import { AdBanner } from '../components/common/AdBanner';
 import { searchTools } from '../utils/search';
 import { formatPercent, getStatutoryRates } from '../data/statutoryRegistry';
@@ -9,6 +9,7 @@ export const Home = () => {
   const statutory = getStatutoryRates();
   const [time, setTime] = useState(new Date());
   const [searchFilter, setSearchFilter] = useState('');
+  const [knowledgeSubFilter, setKnowledgeSubFilter] = useState<string>('all');
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000);
@@ -126,19 +127,64 @@ export const Home = () => {
       {!filteredTools && (
         <div className="space-y-12">
           {TOOL_CATEGORIES.map((category) => {
-            const categoryTools = ALL_TOOLS.filter((t) => t.category === category.key);
+            const isKnowledge = category.key === 'knowledge';
+            const categoryTools = ALL_TOOLS.filter((t) => {
+              if (t.category !== category.key) return false;
+              if (isKnowledge && knowledgeSubFilter !== 'all') {
+                return t.subCategory === knowledgeSubFilter;
+              }
+              return true;
+            });
 
             return (
               <section key={category.key} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-slate-200/80 pb-3 dark:border-slate-800">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-3 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <span className="text-2xl">{category.icon}</span>
                     <h2 className="text-xl font-extrabold text-slate-900 dark:text-white">
                       {category.label}
                     </h2>
+                    {isKnowledge && (
+                      <Link
+                        to="/knowledge"
+                        className="ml-2 rounded-lg bg-indigo-50 px-2.5 py-1 text-[11px] font-bold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300"
+                      >
+                        블로그 보기 →
+                      </Link>
+                    )}
                   </div>
                   <span className="text-xs text-slate-500">{category.description}</span>
                 </div>
+
+                {isKnowledge && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setKnowledgeSubFilter('all')}
+                      className={`rounded-xl px-3 py-1.5 text-xs font-bold border transition ${
+                        knowledgeSubFilter === 'all'
+                          ? 'border-indigo-600 bg-indigo-600 text-white'
+                          : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                      }`}
+                    >
+                      전체
+                    </button>
+                    {KNOWLEDGE_SUBCATEGORIES.map((sub) => (
+                      <button
+                        key={sub.key}
+                        type="button"
+                        onClick={() => setKnowledgeSubFilter(sub.key)}
+                        className={`rounded-xl px-3 py-1.5 text-xs font-bold border transition ${
+                          knowledgeSubFilter === sub.key
+                            ? 'border-indigo-600 bg-indigo-600 text-white'
+                            : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'
+                        }`}
+                      >
+                        {sub.icon} {sub.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                   {categoryTools.map((tool) => (
@@ -147,13 +193,20 @@ export const Home = () => {
                       to={tool.path}
                       className="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-1 hover:border-indigo-400 hover:shadow-md dark:border-slate-800 dark:bg-slate-900"
                     >
-                      <div className="flex items-center justify-between">
+                      <div className="flex items-center justify-between gap-2">
                         <span className="text-3xl">{tool.icon}</span>
-                        {tool.isHot && (
-                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
-                            HOT 인기
-                          </span>
-                        )}
+                        <div className="flex items-center gap-1.5">
+                          {tool.subCategory && (
+                            <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950/70 dark:text-indigo-300">
+                              {tool.subCategory}
+                            </span>
+                          )}
+                          {tool.isHot && (
+                            <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                              HOT 인기
+                            </span>
+                          )}
+                        </div>
                       </div>
                       <h3 className="mt-3 font-bold text-slate-900 group-hover:text-indigo-600 dark:text-white dark:group-hover:text-indigo-400">
                         {tool.title}
