@@ -144,14 +144,17 @@ export const SEO = () => {
         document.head.appendChild(script);
 
         win.dataLayer = win.dataLayer || [];
-        win.gtag = function gtag(...args: unknown[]) {
-          win.dataLayer?.push(args);
+        win.gtag = function gtag() {
+          // gtag.js는 일반 배열이 아닌 Arguments 객체만 커맨드 큐로 인식함
+          // eslint-disable-next-line prefer-rest-params
+          win.dataLayer?.push(arguments);
         };
         win.gtag('js', new Date());
       }
       win.gtag?.('config', gaId, {
         page_path: pathname,
         page_title: title,
+        page_location: canonicalUrl,
       });
     }
   }, [location.pathname]);
