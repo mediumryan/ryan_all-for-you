@@ -351,11 +351,11 @@ export const CaffeineCalculatorPage = () => {
           {calculatedRows.map(({ row, drink, rowTotalMg }, idx) => (
             <div
               key={row.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80"
+              className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/80 space-y-3"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
-                {/* 번호 + 검색 가능 음료 드롭다운 */}
-                <div className="lg:col-span-6 flex items-center gap-2.5">
+              {/* 1행: 번호 + 검색 가능 음료 드롭다운 + 행 합계 */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3">
+                <div className="flex flex-1 min-w-0 items-center gap-2.5">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-amber-100 text-xs font-extrabold text-amber-800 dark:bg-amber-950 dark:text-amber-300 font-mono">
                     {idx + 1}
                   </span>
@@ -366,34 +366,28 @@ export const CaffeineCalculatorPage = () => {
                   />
                 </div>
 
-                {/* 직접 입력 시 mg 칸 */}
-                {drink.isCustom && (
-                  <div className="lg:col-span-2 flex items-center gap-1.5">
-                    <label htmlFor={`custom-mg-${row.id}`} className="text-xs text-slate-500 shrink-0">
-                      1잔 mg:
-                    </label>
-                    <input
-                      id={`custom-mg-${row.id}`}
-                      type="number"
-                      inputMode="numeric"
-                      min={0}
-                      value={row.customMg || ''}
-                      onChange={(e) => updateRow(row.id, { customMg: Math.max(0, Number(e.target.value)) })}
-                      className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm font-mono font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                    />
-                  </div>
-                )}
+                <div className="flex items-center justify-between sm:justify-end gap-2 pl-9 sm:pl-0 shrink-0">
+                  <span className="text-xs text-slate-400 sm:hidden">소계</span>
+                  <span className="rounded-xl bg-amber-50 px-3 py-1.5 font-mono text-sm sm:text-base font-black text-amber-700 dark:bg-amber-950/50 dark:text-amber-300">
+                    {rowTotalMg.toLocaleString()} mg
+                  </span>
+                </div>
+              </div>
 
-                {/* 잔 수 선택 */}
-                <div className={drink.isCustom ? 'lg:col-span-2' : 'lg:col-span-3'}>
-                  <label htmlFor={`servings-${row.id}`} className="sr-only">
-                    {idx + 1}번째 음료 잔 수
+              {/* 2행: 잔 수 + 샷 추가 (또는 직접 입력 mg) — 겹침 없이 여유로운 그리드 */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-0 sm:pl-9 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div>
+                  <label
+                    htmlFor={`servings-${row.id}`}
+                    className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1"
+                  >
+                    마신 잔(개) 수
                   </label>
                   <select
                     id={`servings-${row.id}`}
                     value={row.servings}
                     onChange={(e) => updateRow(row.id, { servings: Number(e.target.value) })}
-                    className="w-full min-h-[44px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-bold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     <option value={0.5}>0.5잔 (반 잔)</option>
                     <option value={1}>1잔 (1봉/1캔)</option>
@@ -405,25 +399,44 @@ export const CaffeineCalculatorPage = () => {
                   </select>
                 </div>
 
-                {/* 샷 추가 (직접 입력 제외) & 행 합계 */}
-                <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-2">
-                  {!drink.isCustom && (
+                {drink.isCustom ? (
+                  <div>
+                    <label
+                      htmlFor={`custom-mg-${row.id}`}
+                      className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1"
+                    >
+                      1잔(1회) 카페인 함량 (mg)
+                    </label>
+                    <input
+                      id={`custom-mg-${row.id}`}
+                      type="number"
+                      inputMode="numeric"
+                      min={0}
+                      value={row.customMg || ''}
+                      onChange={(e) => updateRow(row.id, { customMg: Math.max(0, Number(e.target.value)) })}
+                      className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-mono font-bold text-slate-900 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    />
+                  </div>
+                ) : (
+                  <div>
+                    <label
+                      htmlFor={`extra-shots-${row.id}`}
+                      className="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1"
+                    >
+                      에스프레소 샷 추가
+                    </label>
                     <select
-                      aria-label={`${idx + 1}번째 음료 샷 추가`}
+                      id={`extra-shots-${row.id}`}
                       value={row.extraShots}
                       onChange={(e) => updateRow(row.id, { extraShots: Number(e.target.value) })}
-                      className="min-h-[40px] rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                      className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs sm:text-sm font-semibold text-slate-700 focus:border-amber-500 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
                     >
-                      <option value={0}>샷 추가 없음</option>
-                      <option value={1}>+1샷 (+75mg)</option>
-                      <option value={2}>+2샷 (+150mg)</option>
+                      <option value={0}>샷 추가 없음 (기본)</option>
+                      <option value={1}>+1샷 추가 (+75mg)</option>
+                      <option value={2}>+2샷 추가 (+150mg)</option>
                     </select>
-                  )}
-
-                  <span className="min-w-[74px] text-right font-mono text-sm sm:text-base font-black text-amber-700 dark:text-amber-400">
-                    {rowTotalMg.toLocaleString()} mg
-                  </span>
-                </div>
+                  </div>
+                )}
               </div>
             </div>
           ))}
