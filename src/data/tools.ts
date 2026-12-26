@@ -471,6 +471,17 @@ export const ALL_TOOLS: ToolItem[] = [
     keywords: ['더치페이', 'N빵', '엔빵', '회식정산', '모임정산', '정산기', '정산계산기', '카톡정산', '계산기'],
     isHot: true,
   },
+  {
+    id: 'caffeine-calculator',
+    title: '하루 카페인 섭취량 계산기',
+    path: '/caffeine-calculator',
+    category: 'utility',
+    categoryLabel: '생활 & 편의',
+    icon: '☕',
+    description: '스타벅스·메가커피·카누·모카골드·에너지음료 등 검색 가능한 음료 목록으로 오늘 총 카페인(mg) 계산',
+    keywords: ['카페인', '카페인계산기', '카페인섭취량', '아메리카노카페인', '스타벅스카페인', '메가커피카페인', '식약처권고량', '커피'],
+    isHot: true,
+  },
 
   // 6. 알쓸지식 (경제·주식 기초 & 기초 사무 상식)
   {
