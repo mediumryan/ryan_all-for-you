@@ -1,106 +1,177 @@
+import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { RootLayout } from './components/layout/RootLayout';
 import { Home } from './pages/Home';
-import { ClockPage } from './pages/ClockPage';
-import { CalendarPage } from './pages/CalendarPage';
-import { HolidaysPage } from './pages/HolidaysPage';
-import { CharacterCounterPage } from './pages/CharacterCounterPage';
-import { SalaryCalculatorPage } from './pages/SalaryCalculatorPage';
-import { VacationCalculatorPage } from './pages/VacationCalculatorPage';
-import { ParttimeCalculatorPage } from './pages/ParttimeCalculatorPage';
-import { SeverancePayCalculatorPage } from './pages/SeverancePayCalculatorPage';
-import { GpaCalculatorPage } from './pages/GpaCalculatorPage';
-import { AgeCalculatorPage } from './pages/AgeCalculatorPage';
-import { LunchRoulettePage } from './pages/LunchRoulettePage';
-import { LadderGamePage } from './pages/LadderGamePage';
-import { QrGeneratorPage } from './pages/QrGeneratorPage';
-import { SavingsCalculatorPage } from './pages/SavingsCalculatorPage';
-import { LoanCalculatorPage } from './pages/LoanCalculatorPage';
-import { ImageCompressorPage } from './pages/ImageCompressorPage';
-import { UnitConverterPage } from './pages/UnitConverterPage';
-import { WeddingGiftCalculatorPage } from './pages/WeddingGiftCalculatorPage';
-import { CertificateCalculatorPage } from './pages/CertificateCalculatorPage';
-import { MeetingTimerPage } from './pages/MeetingTimerPage';
-import { DoodlePage } from './pages/DoodlePage';
-import { ReactionTimePage } from './pages/ReactionTimePage';
-import { Game2048Page } from './pages/Game2048Page';
-import { SnakeGamePage } from './pages/SnakeGamePage';
-import { UnemploymentCalculatorPage } from './pages/UnemploymentCalculatorPage';
-import { LottoGeneratorPage } from './pages/LottoGeneratorPage';
-import { TypingTestPage } from './pages/TypingTestPage';
-import { BmiCalculatorPage } from './pages/BmiCalculatorPage';
-import { MilitaryCalculatorPage } from './pages/MilitaryCalculatorPage';
-import { SalaryTimerPage } from './pages/SalaryTimerPage';
-import { TextDiffPage } from './pages/TextDiffPage';
-import { YearEndTaxCalculatorPage } from './pages/YearEndTaxCalculatorPage';
-import { HousingSubscriptionPage } from './pages/HousingSubscriptionPage';
-import { MemoryGamePage } from './pages/MemoryGamePage';
-import { KoreanCalendarPage } from './pages/KoreanCalendarPage';
-import { DutchPayPage } from './pages/DutchPayPage';
-import { TaxVatCalculatorPage } from './pages/TaxVatCalculatorPage';
-import { RealEstateCalculatorPage } from './pages/RealEstateCalculatorPage';
-import { SudokuPage } from './pages/SudokuPage';
-import { ExchangeRateCalculatorPage } from './pages/ExchangeRateCalculatorPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { TermsPage } from './pages/TermsPage';
-import { GuidesPage } from './pages/GuidesPage';
-import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+
+// 라우트별 코드 스플리팅으로 초기 번들 크기 최소화 (LCP/INP 개선)
+const ClockPage = lazy(() => import('./pages/ClockPage').then((m) => ({ default: m.ClockPage })));
+const CalendarPage = lazy(() => import('./pages/CalendarPage').then((m) => ({ default: m.CalendarPage })));
+const HolidaysPage = lazy(() => import('./pages/HolidaysPage').then((m) => ({ default: m.HolidaysPage })));
+const CharacterCounterPage = lazy(() =>
+  import('./pages/CharacterCounterPage').then((m) => ({ default: m.CharacterCounterPage }))
+);
+const SalaryCalculatorPage = lazy(() =>
+  import('./pages/SalaryCalculatorPage').then((m) => ({ default: m.SalaryCalculatorPage }))
+);
+const VacationCalculatorPage = lazy(() =>
+  import('./pages/VacationCalculatorPage').then((m) => ({ default: m.VacationCalculatorPage }))
+);
+const ParttimeCalculatorPage = lazy(() =>
+  import('./pages/ParttimeCalculatorPage').then((m) => ({ default: m.ParttimeCalculatorPage }))
+);
+const SeverancePayCalculatorPage = lazy(() =>
+  import('./pages/SeverancePayCalculatorPage').then((m) => ({ default: m.SeverancePayCalculatorPage }))
+);
+const GpaCalculatorPage = lazy(() =>
+  import('./pages/GpaCalculatorPage').then((m) => ({ default: m.GpaCalculatorPage }))
+);
+const AgeCalculatorPage = lazy(() =>
+  import('./pages/AgeCalculatorPage').then((m) => ({ default: m.AgeCalculatorPage }))
+);
+const LunchRoulettePage = lazy(() =>
+  import('./pages/LunchRoulettePage').then((m) => ({ default: m.LunchRoulettePage }))
+);
+const LadderGamePage = lazy(() =>
+  import('./pages/LadderGamePage').then((m) => ({ default: m.LadderGamePage }))
+);
+const QrGeneratorPage = lazy(() =>
+  import('./pages/QrGeneratorPage').then((m) => ({ default: m.QrGeneratorPage }))
+);
+const SavingsCalculatorPage = lazy(() =>
+  import('./pages/SavingsCalculatorPage').then((m) => ({ default: m.SavingsCalculatorPage }))
+);
+const LoanCalculatorPage = lazy(() =>
+  import('./pages/LoanCalculatorPage').then((m) => ({ default: m.LoanCalculatorPage }))
+);
+const ImageCompressorPage = lazy(() =>
+  import('./pages/ImageCompressorPage').then((m) => ({ default: m.ImageCompressorPage }))
+);
+const UnitConverterPage = lazy(() =>
+  import('./pages/UnitConverterPage').then((m) => ({ default: m.UnitConverterPage }))
+);
+const WeddingGiftCalculatorPage = lazy(() =>
+  import('./pages/WeddingGiftCalculatorPage').then((m) => ({ default: m.WeddingGiftCalculatorPage }))
+);
+const CertificateCalculatorPage = lazy(() =>
+  import('./pages/CertificateCalculatorPage').then((m) => ({ default: m.CertificateCalculatorPage }))
+);
+const MeetingTimerPage = lazy(() =>
+  import('./pages/MeetingTimerPage').then((m) => ({ default: m.MeetingTimerPage }))
+);
+const DoodlePage = lazy(() => import('./pages/DoodlePage').then((m) => ({ default: m.DoodlePage })));
+const ReactionTimePage = lazy(() =>
+  import('./pages/ReactionTimePage').then((m) => ({ default: m.ReactionTimePage }))
+);
+const Game2048Page = lazy(() => import('./pages/Game2048Page').then((m) => ({ default: m.Game2048Page })));
+const SnakeGamePage = lazy(() => import('./pages/SnakeGamePage').then((m) => ({ default: m.SnakeGamePage })));
+const UnemploymentCalculatorPage = lazy(() =>
+  import('./pages/UnemploymentCalculatorPage').then((m) => ({ default: m.UnemploymentCalculatorPage }))
+);
+const LottoGeneratorPage = lazy(() =>
+  import('./pages/LottoGeneratorPage').then((m) => ({ default: m.LottoGeneratorPage }))
+);
+const TypingTestPage = lazy(() => import('./pages/TypingTestPage').then((m) => ({ default: m.TypingTestPage })));
+const BmiCalculatorPage = lazy(() =>
+  import('./pages/BmiCalculatorPage').then((m) => ({ default: m.BmiCalculatorPage }))
+);
+const MilitaryCalculatorPage = lazy(() =>
+  import('./pages/MilitaryCalculatorPage').then((m) => ({ default: m.MilitaryCalculatorPage }))
+);
+const SalaryTimerPage = lazy(() => import('./pages/SalaryTimerPage').then((m) => ({ default: m.SalaryTimerPage })));
+const TextDiffPage = lazy(() => import('./pages/TextDiffPage').then((m) => ({ default: m.TextDiffPage })));
+const YearEndTaxCalculatorPage = lazy(() =>
+  import('./pages/YearEndTaxCalculatorPage').then((m) => ({ default: m.YearEndTaxCalculatorPage }))
+);
+const HousingSubscriptionPage = lazy(() =>
+  import('./pages/HousingSubscriptionPage').then((m) => ({ default: m.HousingSubscriptionPage }))
+);
+const MemoryGamePage = lazy(() => import('./pages/MemoryGamePage').then((m) => ({ default: m.MemoryGamePage })));
+const KoreanCalendarPage = lazy(() =>
+  import('./pages/KoreanCalendarPage').then((m) => ({ default: m.KoreanCalendarPage }))
+);
+const DutchPayPage = lazy(() => import('./pages/DutchPayPage').then((m) => ({ default: m.DutchPayPage })));
+const TaxVatCalculatorPage = lazy(() =>
+  import('./pages/TaxVatCalculatorPage').then((m) => ({ default: m.TaxVatCalculatorPage }))
+);
+const RealEstateCalculatorPage = lazy(() =>
+  import('./pages/RealEstateCalculatorPage').then((m) => ({ default: m.RealEstateCalculatorPage }))
+);
+const SudokuPage = lazy(() => import('./pages/SudokuPage').then((m) => ({ default: m.SudokuPage })));
+const ExchangeRateCalculatorPage = lazy(() =>
+  import('./pages/ExchangeRateCalculatorPage').then((m) => ({ default: m.ExchangeRateCalculatorPage }))
+);
+const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
+const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
+const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ default: m.GuidesPage })));
+const PrivacyPolicyPage = lazy(() =>
+  import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
+);
+
+const RouteLoadingFallback = () => (
+  <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
+    <div className="h-5 w-40 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+    <div className="h-8 w-72 animate-pulse rounded bg-slate-200 dark:bg-slate-800" />
+    <div className="h-40 w-full animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800/60" />
+  </div>
+);
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<RootLayout />}>
-          <Route index element={<Home />} />
-          <Route path="clock" element={<ClockPage />} />
-          <Route path="calendar" element={<CalendarPage />} />
-          <Route path="holidays" element={<HolidaysPage />} />
-          <Route path="character-counter" element={<CharacterCounterPage />} />
-          <Route path="salary-calculator" element={<SalaryCalculatorPage />} />
-          <Route path="vacation-calculator" element={<VacationCalculatorPage />} />
-          <Route path="parttime-calculator" element={<ParttimeCalculatorPage />} />
-          <Route path="severance-pay-calculator" element={<SeverancePayCalculatorPage />} />
-          <Route path="gpa-calculator" element={<GpaCalculatorPage />} />
-          <Route path="age-calculator" element={<AgeCalculatorPage />} />
-          <Route path="lunch-roulette" element={<LunchRoulettePage />} />
-          <Route path="ladder-game" element={<LadderGamePage />} />
-          <Route path="qr-generator" element={<QrGeneratorPage />} />
-          <Route path="savings-calculator" element={<SavingsCalculatorPage />} />
-          <Route path="loan-calculator" element={<LoanCalculatorPage />} />
-          <Route path="image-compressor" element={<ImageCompressorPage />} />
-          <Route path="unit-converter" element={<UnitConverterPage />} />
-          <Route path="wedding-gift-calculator" element={<WeddingGiftCalculatorPage />} />
-          <Route path="certificate-calculator" element={<CertificateCalculatorPage />} />
-          <Route path="meeting-timer" element={<MeetingTimerPage />} />
-          <Route path="doodle" element={<DoodlePage />} />
-          <Route path="reaction-time" element={<ReactionTimePage />} />
-          <Route path="game-2048" element={<Game2048Page />} />
-          <Route path="snake-game" element={<SnakeGamePage />} />
-          <Route path="unemployment-calculator" element={<UnemploymentCalculatorPage />} />
-          <Route path="lotto-generator" element={<LottoGeneratorPage />} />
-          <Route path="typing-test" element={<TypingTestPage />} />
-          <Route path="bmi-calculator" element={<BmiCalculatorPage />} />
-          <Route path="military-calculator" element={<MilitaryCalculatorPage />} />
-          <Route path="salary-timer" element={<SalaryTimerPage />} />
-          <Route path="text-diff" element={<TextDiffPage />} />
-          <Route path="year-end-tax-calculator" element={<YearEndTaxCalculatorPage />} />
-          <Route path="housing-subscription-calculator" element={<HousingSubscriptionPage />} />
-          <Route path="memory-game" element={<MemoryGamePage />} />
-          <Route path="korean-calendar" element={<KoreanCalendarPage />} />
-          <Route path="dutch-pay" element={<DutchPayPage />} />
-          <Route path="tax-vat-calculator" element={<TaxVatCalculatorPage />} />
-          <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
-          <Route path="sudoku" element={<SudokuPage />} />
-          <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="contact" element={<ContactPage />} />
-          <Route path="terms" element={<TermsPage />} />
-          <Route path="guides" element={<GuidesPage />} />
-          <Route path="guides/:slug" element={<GuidesPage />} />
-          <Route path="privacy" element={<PrivacyPolicyPage />} />
-        </Route>
-      </Routes>
+      <Suspense fallback={<RouteLoadingFallback />}>
+        <Routes>
+          <Route path="/" element={<RootLayout />}>
+            <Route index element={<Home />} />
+            <Route path="clock" element={<ClockPage />} />
+            <Route path="calendar" element={<CalendarPage />} />
+            <Route path="holidays" element={<HolidaysPage />} />
+            <Route path="character-counter" element={<CharacterCounterPage />} />
+            <Route path="salary-calculator" element={<SalaryCalculatorPage />} />
+            <Route path="vacation-calculator" element={<VacationCalculatorPage />} />
+            <Route path="parttime-calculator" element={<ParttimeCalculatorPage />} />
+            <Route path="severance-pay-calculator" element={<SeverancePayCalculatorPage />} />
+            <Route path="gpa-calculator" element={<GpaCalculatorPage />} />
+            <Route path="age-calculator" element={<AgeCalculatorPage />} />
+            <Route path="lunch-roulette" element={<LunchRoulettePage />} />
+            <Route path="ladder-game" element={<LadderGamePage />} />
+            <Route path="qr-generator" element={<QrGeneratorPage />} />
+            <Route path="savings-calculator" element={<SavingsCalculatorPage />} />
+            <Route path="loan-calculator" element={<LoanCalculatorPage />} />
+            <Route path="image-compressor" element={<ImageCompressorPage />} />
+            <Route path="unit-converter" element={<UnitConverterPage />} />
+            <Route path="wedding-gift-calculator" element={<WeddingGiftCalculatorPage />} />
+            <Route path="certificate-calculator" element={<CertificateCalculatorPage />} />
+            <Route path="meeting-timer" element={<MeetingTimerPage />} />
+            <Route path="doodle" element={<DoodlePage />} />
+            <Route path="reaction-time" element={<ReactionTimePage />} />
+            <Route path="game-2048" element={<Game2048Page />} />
+            <Route path="snake-game" element={<SnakeGamePage />} />
+            <Route path="unemployment-calculator" element={<UnemploymentCalculatorPage />} />
+            <Route path="lotto-generator" element={<LottoGeneratorPage />} />
+            <Route path="typing-test" element={<TypingTestPage />} />
+            <Route path="bmi-calculator" element={<BmiCalculatorPage />} />
+            <Route path="military-calculator" element={<MilitaryCalculatorPage />} />
+            <Route path="salary-timer" element={<SalaryTimerPage />} />
+            <Route path="text-diff" element={<TextDiffPage />} />
+            <Route path="year-end-tax-calculator" element={<YearEndTaxCalculatorPage />} />
+            <Route path="housing-subscription-calculator" element={<HousingSubscriptionPage />} />
+            <Route path="memory-game" element={<MemoryGamePage />} />
+            <Route path="korean-calendar" element={<KoreanCalendarPage />} />
+            <Route path="dutch-pay" element={<DutchPayPage />} />
+            <Route path="tax-vat-calculator" element={<TaxVatCalculatorPage />} />
+            <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
+            <Route path="sudoku" element={<SudokuPage />} />
+            <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="contact" element={<ContactPage />} />
+            <Route path="terms" element={<TermsPage />} />
+            <Route path="guides" element={<GuidesPage />} />
+            <Route path="guides/:slug" element={<GuidesPage />} />
+            <Route path="privacy" element={<PrivacyPolicyPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

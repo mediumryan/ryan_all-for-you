@@ -73,6 +73,35 @@ export const GuidesPage = () => {
                     ))}
                   </ul>
                 )}
+                {section.table && (
+                  <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                    <table className="w-full text-left text-xs sm:text-sm">
+                      <thead className="bg-slate-50 text-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+                        <tr>
+                          {section.table.headers.map((header) => (
+                            <th key={header} scope="col" className="px-4 py-3 font-bold whitespace-nowrap">
+                              {header}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                        {section.table.rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30">
+                            {row.map((cell, cIdx) => (
+                              <td
+                                key={cIdx}
+                                className={`px-4 py-2.5 ${cIdx === 0 ? 'font-semibold text-slate-900 dark:text-white whitespace-nowrap' : ''}`}
+                              >
+                                {cell}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
               </section>
             ))}
           </div>

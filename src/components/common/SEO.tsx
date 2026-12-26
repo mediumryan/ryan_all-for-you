@@ -128,6 +128,32 @@ export const SEO = () => {
         },
       });
     }
+
+    // 5. Google Analytics (GA4) SPA 페이지뷰 추적 (VITE_GA_MEASUREMENT_ID 설정 시 자동 활성화)
+    const gaId = import.meta.env.VITE_GA_MEASUREMENT_ID as string | undefined;
+    if (gaId && /^G-[A-Z0-9]+$/i.test(gaId)) {
+      const win = window as unknown as {
+        dataLayer?: unknown[];
+        gtag?: (...args: unknown[]) => void;
+      };
+      if (!document.getElementById('afy-ga4-script')) {
+        const script = document.createElement('script');
+        script.id = 'afy-ga4-script';
+        script.async = true;
+        script.src = `https://www.googletagmanager.com/gtag/js?id=${gaId}`;
+        document.head.appendChild(script);
+
+        win.dataLayer = win.dataLayer || [];
+        win.gtag = function gtag(...args: unknown[]) {
+          win.dataLayer?.push(args);
+        };
+        win.gtag('js', new Date());
+      }
+      win.gtag?.('config', gaId, {
+        page_path: pathname,
+        page_title: title,
+      });
+    }
   }, [location.pathname]);
 
   return null;
