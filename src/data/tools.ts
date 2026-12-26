@@ -497,13 +497,13 @@ export const ALL_TOOLS: ToolItem[] = [
   // 6. 알쓸지식 (경제 / 주식 & 기초 실무)
   {
     id: 'stock-metrics',
-    title: '주식 재무지표(PER·PBR·ROE) 계산 & 해석기',
+    title: '주식 재무지표(PER·PBR·ROE) 완벽 정리',
     path: '/stock-metrics',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
     subCategory: '경제 / 주식',
     icon: '📊',
-    description: '주가, EPS, BPS, 배당금을 입력해 PER·PBR·ROE·배당수익률을 계산하고 저평가 여부를 쉽게 해석',
+    description: 'PER·PBR·ROE·배당수익률의 뜻과 업종별 적정 기준, 가치주·성장주 판별 시 주의할 함정까지 한눈에 정리',
     keywords: ['주식', '주식기초', 'PER', 'PBR', 'ROE', '배당수익률', '재무제표', '저평가', '가치투자', '알쓸지식'],
     isHot: true,
   },
@@ -515,7 +515,7 @@ export const ALL_TOOLS: ToolItem[] = [
     categoryLabel: '알쓸지식',
     subCategory: '경제 / 주식',
     icon: '📈',
-    description: '일반 계좌 vs 중개형 ISA 세금 절세 시뮬레이터와 국내·미국 지수 ETF 투자 기초 정리',
+    description: '일반 계좌와 중개형 ISA의 세금 차이, 손익통산 원리, 국내·미국 지수 ETF 선택 기준을 알기 쉽게 정리',
     keywords: ['ISA', 'ISA계좌', '중개형ISA', 'ETF', '배당소득세', '절세', '재테크기초', '사회초년생', '알쓸지식'],
     isHot: true,
   },
@@ -527,7 +527,7 @@ export const ALL_TOOLS: ToolItem[] = [
     categoryLabel: '알쓸지식',
     subCategory: '경제 / 주식',
     icon: '🌐',
-    description: '기준금리 인상기/인하기와 환율 변동 시 내 예금·대출·주식 자산에 미치는 영향을 시나리오로 정리',
+    description: '기준금리·원달러 환율·인플레이션이 내 월급, 대출, 예·적금, 주식 자산에 미치는 영향을 핵심만 정리',
     keywords: ['경제기초', '기준금리', '환율', '인플레이션', '물가', '금리인상', '금리인하', '경제지표', '알쓸지식'],
   },
   {
@@ -544,13 +544,13 @@ export const ALL_TOOLS: ToolItem[] = [
   },
   {
     id: 'business-email-templates',
-    title: '비즈니스 이메일 & 두괄식 보고서 템플릿',
+    title: '비즈니스 이메일 & 두괄식 보고서 작성법',
     path: '/business-email-templates',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
     subCategory: '기초 실무',
     icon: '✉️',
-    description: '일정 조율, 자료 요청, 정중한 거절, 회신 독촉 등 상황별 비즈니스 메일 문구 즉시 커스텀·복사',
+    description: '일정 조율, 자료 요청, 정중한 거절, 두괄식 보고까지 바로 참고할 수 있는 실무 메일 작성 원칙과 예시 모음',
     keywords: ['비즈니스이메일', '업무메일', '이메일작성', '보고서작성', '두괄식', '사회초년생', '직장인매너', '알쓸지식'],
   },
   {
@@ -561,7 +561,7 @@ export const ALL_TOOLS: ToolItem[] = [
     categoryLabel: '알쓸지식',
     subCategory: '기초 실무',
     icon: '🧾',
-    description: '거래 상황별 적격증빙 판별기, 4대 지출증빙 비교표, 간이영수증 한도 및 가산세 주의사항 안내',
+    description: '일반·면세 사업자, 개인 프리랜서, 소액 지출별 적격증빙 기준과 가산세 주의사항을 표로 한눈에 정리',
     keywords: ['세금계산서', '현금영수증', '지출증빙', '적격증빙', '경리', '회계기초', '간이영수증', '원천징수', '알쓸지식'],
   },
 ];

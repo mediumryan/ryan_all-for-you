@@ -3,199 +3,168 @@ import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
-interface EmailTemplate {
+interface EmailExample {
   id: string;
   category: string;
   title: string;
+  point: string;
   subject: string;
   body: string;
 }
 
-const TEMPLATES: EmailTemplate[] = [
+const EMAIL_EXAMPLES: EmailExample[] = [
   {
     id: 'request',
     category: '자료·협조 요청',
     title: '타 부서 / 거래처 자료 전달 요청',
-    subject: '[요청] {프로젝트} 진행을 위한 관련 자료 전달 요청 (~{기한}까지)',
-    body: `안녕하세요, {수신자}님. {발신자}입니다.\n\n현재 진행 중인 {프로젝트} 관련하여 원활한 일정 준수를 위해 아래 자료 확인을 요청드립니다.\n\n1. 요청 자료: (필요한 파일명 또는 항목 입력)\n2. 회신 희망 기한: {기한}\n3. 참고 사항: (특이사항이 있을 경우 기재)\n\n바쁘시겠지만 일정 확인 후 회신 부탁드립니다.\n감사합니다.`,
+    point: '무엇이 필요한지, 언제까지 받아야 하는지 번호를 매겨 한눈에 보이게 작성합니다.',
+    subject: '[요청] 4분기 정산 자료 전달 요청 (~12/28 금 15시까지)',
+    body: `안녕하세요, 마케팅팀 김OO 매니저님. 경영지원팀 홍길동입니다.\n\n현재 진행 중인 4분기 결산과 관련해 원활한 일정 준수를 위해 아래 자료 확인을 요청드립니다.\n\n1. 요청 자료: 12월 집행 광고비 내역서 (세금계산서 사본 포함)\n2. 회신 희망 기한: 12월 28일(금) 15:00까지\n3. 참고 사항: 미정산 건이 있다면 비고란에 사유 기재 부탁드립니다.\n\n바쁘시겠지만 일정 확인 후 회신 부탁드립니다.\n감사합니다.`,
   },
   {
     id: 'schedule',
     category: '일정 조율',
     title: '미팅·회의 일정 제안 및 확정',
-    subject: '[일정 조율] {프로젝트} 관련 미팅 일정 확인 부탁드립니다',
-    body: `안녕하세요, {수신자}님. {발신자}입니다.\n\n{프로젝트} 건 논의를 위해 아래와 같이 미팅 일정을 제안드립니다.\n\n• 1안: (월/일 요일 시간)\n• 2안: (월/일 요일 시간)\n• 장소/방식: (회의실 또는 화상회의 링크)\n\n가능하신 시간대를 회신해 주시면 확정 후 초대 메일 발송하겠습니다.\n감사합니다.`,
+    point: '"언제 되세요?" 대신 2~3가지 구체적인 후보 일정을 먼저 제시하면 왕복 메일이 줄어듭니다.',
+    subject: '[일정 조율] 신규 온보딩 개편 건 미팅 일정 확인 부탁드립니다',
+    body: `안녕하세요, 기획팀 이OO 팀장님. 개발팀 홍길동입니다.\n\n신규 온보딩 화면 개편 논의를 위해 아래와 같이 미팅 일정을 제안드립니다.\n\n• 1안: 1월 6일(화) 14:00 ~ 15:00\n• 2안: 1월 7일(수) 10:30 ~ 11:30\n• 장소/방식: 본관 3층 소회의실 (온라인 참석 가능)\n\n가능하신 시간대를 회신해 주시면 확정 후 캘린더 초대 발송하겠습니다.\n감사합니다.`,
   },
   {
     id: 'followup',
     category: '회신 독촉',
     title: '답변 지연 건 정중한 리마인드',
-    subject: 'Re: [리마인드] {프로젝트} 검토 결과 확인 부탁드립니다',
-    body: `안녕하세요, {수신자}님. {발신자}입니다.\n\n지난번 전달드렸던 {프로젝트} 건 관련하여 현재 검토 진행 상황이 궁금하여 다시 메일드립니다.\n후속 일정 진행을 위해 {기한}까지 회신 주시면 대단히 감사하겠습니다.\n\n혹시 추가 설명이 필요하신 부분이 있다면 언제든 편하게 말씀해 주세요.\n감사합니다.`,
+    point: '상대를 탓하기보다 후속 일정 때문에 확인이 필요하다는 점을 부드럽게 전달합니다.',
+    subject: 'Re: [리마인드] 계약서 초안 검토 결과 확인 부탁드립니다',
+    body: `안녕하세요, 법무팀 박OO 대리님. 영업팀 홍길동입니다.\n\n지난주 월요일 전달드렸던 파트너사 계약서 초안 관련하여 현재 검토 진행 상황이 궁금하여 다시 메일드립니다.\n거래처와 최종 일정 조율을 위해 이번 주 수요일 16시까지 회신 주시면 대단히 감사하겠습니다.\n\n혹시 추가 설명이나 수정이 필요한 부분이 있다면 언제든 편하게 말씀해 주세요.\n감사합니다.`,
   },
   {
     id: 'decline',
     category: '정중한 거절',
     title: '일정·요청 정중히 거절 및 대안 제시',
-    subject: 'Re: {프로젝트} 협조 요청 건 회신드립니다',
-    body: `안녕하세요, {수신자}님. {발신자}입니다.\n\n제안해 주신 {프로젝트} 건에 대해 내부적으로 검토하였으나, 현재 진행 중인 우선 과제 일정으로 인해 {기한} 내 지원이 어려운 상황입니다.\n\n기대에 부응하지 못해 송구스러우며, 혹시 일정을 (차주/익월) 이후로 조정 가능하시다면 다시 논의드릴 수 있습니다.\n너른 양해 부탁드립니다. 감사합니다.`,
+    point: '단순히 "안 됩니다"로 끝내지 않고, 어려운 사유와 함께 가능한 대안 일정을 제시합니다.',
+    subject: 'Re: 사내 세미나 발표 협조 요청 건 회신드립니다',
+    body: `안녕하세요, 인사팀 최OO 매니저님. 홍길동입니다.\n\n뜻깊은 사내 세미나 발표를 제안해 주셔서 감사드립니다. 내부 일정과 함께 신중히 검토하였으나, 1월 말까지 집중해야 하는 우선 프로젝트 일정으로 인해 금번 요청에는 참여가 어려운 상황입니다.\n\n기대에 부응하지 못해 송구스러우며, 혹시 2월 중순 이후 차기 세미나로 일정 조정이 가능하다면 기꺼이 참여해 논의드릴 수 있습니다.\n너른 양해 부탁드립니다. 감사합니다.`,
   },
   {
     id: 'report',
     category: '두괄식 보고',
     title: '상사 대상 주간·프로젝트 핵심 보고',
-    subject: '[보고] {프로젝트} 진행 현황 및 향후 계획 공유',
-    body: `안녕하세요 팀장님, {발신자}입니다.\n\n{프로젝트} 진행 현황을 아래와 같이 두괄식으로 보고드립니다.\n\n[핵심 요약]\n• 결론: 현재 전체 일정 대비 정상 진행 중 ({기한} 완료 예정)\n• 주요 이슈: (특이사항 없음 또는 의사결정 필요 사항 1줄)\n\n[세부 내용]\n1. 완료 사항: \n2. 진행 예정: \n\n검토 후 의견 있으시면 말씀 부탁드립니다.\n감사합니다.`,
+    point: '결론과 이슈 유무를 맨 위 2~3줄에 요약하고, 세부 내역을 아래에 배치합니다.',
+    subject: '[보고] 12월 4주차 정산 자동화 프로젝트 진행 현황 공유',
+    body: `안녕하세요 팀장님, 홍길동입니다.\n\n정산 자동화 프로젝트 진행 현황을 아래와 같이 두괄식으로 보고드립니다.\n\n[핵심 요약]\n• 결론: 전체 일정 대비 정상 진행 중 (12/30 완료 예정)\n• 주요 이슈: 특이사항 없음 (외부 API 연동 테스트 통과)\n\n[세부 내용]\n1. 금주 완료 사항: 데이터 검증 로직 반영 및 QA 1차 완료\n2. 차주 진행 예정: 운영 배포 및 실무자 매뉴얼 공유\n\n검토 후 의견 있으시면 말씀 부탁드립니다.\n감사합니다.`,
+  },
+];
+
+const PRINCIPLES = [
+  {
+    title: '1. 제목만 봐도 목적이 보이게',
+    desc: '[요청], [보고], [공유], [긴급] 같은 말머리를 달고, 마감 기한이 있다면 (~12/28) 형태로 제목 끝에 적어 두세요.',
+  },
+  {
+    title: '2. 첫 문단에 결론부터(두괄식)',
+    desc: '바쁜 실무자는 메일 첫 3줄만 읽고 중요도를 판단합니다. 배경 설명보다 "무엇을 요청/보고하는지"를 먼저 쓰세요.',
+  },
+  {
+    title: '3. 메일 보내기 전 3가지 체크',
+    desc: '첨부파일 누락 여부, 참조(CC) 대상 확인, 파일명 날짜·버전 표기(예: 제안서_v2_261226.pdf)를 마지막으로 확인하세요.',
   },
 ];
 
 export const BusinessEmailTemplatesPage = () => {
-  const [selectedId, setSelectedId] = useState<string>(TEMPLATES[0].id);
-  const [recipient, setRecipient] = useState<string>('김OO 매니저');
-  const [sender, setSender] = useState<string>('홍길동 드림');
-  const [project, setProject] = useState<string>('Q4 정산 자동화 프로젝트');
-  const [deadline, setDeadline] = useState<string>('이번 주 금요일 15시');
-  const [copiedPart, setCopiedPart] = useState<'subject' | 'body' | null>(null);
+  const [copiedId, setCopiedId] = useState<string | null>(null);
 
-  const template = TEMPLATES.find((t) => t.id === selectedId) ?? TEMPLATES[0];
-
-  const applyVars = (text: string) =>
-    text
-      .replaceAll('{수신자}', recipient || 'OOO')
-      .replaceAll('{발신자}', sender || 'OOO')
-      .replaceAll('{프로젝트}', project || '해당 업무')
-      .replaceAll('{기한}', deadline || '금주 중');
-
-  const renderedSubject = applyVars(template.subject);
-  const renderedBody = applyVars(template.body);
-
-  const handleCopy = (part: 'subject' | 'body', content: string) => {
+  const handleCopy = (item: EmailExample) => {
+    const content = `제목: ${item.subject}\n\n${item.body}`;
     navigator.clipboard.writeText(content);
-    setCopiedPart(part);
-    setTimeout(() => setCopiedPart(null), 1500);
+    setCopiedId(item.id);
+    setTimeout(() => setCopiedId(null), 1500);
   };
 
   return (
     <div className="space-y-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <KnowledgeBreadcrumb subCategory="기초 실무" title="비즈니스 이메일 & 보고서 템플릿" />
+      <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-8">
         <div>
-          <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-            BUSINESS EMAIL &amp; REPORT TEMPLATES
-          </span>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            비즈니스 이메일 &amp; 두괄식 보고서 템플릿
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            상황을 선택하고 이름·프로젝트명만 입력하면 바로 복사해 보낼 수 있는 실무 메일·보고 양식이 완성됩니다.
-          </p>
+          <KnowledgeBreadcrumb subCategory="기초 실무" title="비즈니스 이메일 & 두괄식 보고서 작성법" />
+          <header className="border-b border-slate-100 pb-5 dark:border-slate-800">
+            <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              BUSINESS EMAIL &amp; REPORT WRITING • 읽는 시간 약 4분
+            </span>
+            <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+              비즈니스 이메일 &amp; 두괄식 보고서 작성법
+            </h1>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              직장에서 가장 자주 마주치는 자료 요청, 일정 조율, 리마인드, 정중한 거절, 그리고 상사 보고까지—읽는 사람의 시간을 아껴주고 일 잘하는 인상을 남기는 메일 작성 원칙과 실전 예시를 정리했습니다.
+            </p>
+          </header>
         </div>
 
-        {/* 상황 선택 버튼 */}
-        <div className="mt-6 flex flex-wrap gap-2">
-          {TEMPLATES.map((t) => (
-            <button
-              key={t.id}
-              type="button"
-              onClick={() => setSelectedId(t.id)}
-              aria-pressed={selectedId === t.id}
-              className={`min-h-[40px] rounded-xl px-3.5 py-2 text-xs font-bold border transition ${
-                selectedId === t.id
-                  ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
-                  : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-              }`}
-            >
-              {t.category}
-            </button>
-          ))}
-        </div>
+        {/* 1. 기본 원칙 */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            1. 호감과 신뢰를 얻는 업무 메일 3원칙
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            {PRINCIPLES.map((p) => (
+              <div
+                key={p.title}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40 space-y-1.5"
+              >
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{p.title}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        {/* 변수 입력 폼 */}
-        <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/30">
-          <div>
-            <label htmlFor="mail-recipient" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              수신자
-            </label>
-            <input
-              id="mail-recipient"
-              type="text"
-              value={recipient}
-              onChange={(e) => setRecipient(e.target.value)}
-              className="w-full min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            />
-          </div>
-          <div>
-            <label htmlFor="mail-sender" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              발신자
-            </label>
-            <input
-              id="mail-sender"
-              type="text"
-              value={sender}
-              onChange={(e) => setSender(e.target.value)}
-              className="w-full min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            />
-          </div>
-          <div>
-            <label htmlFor="mail-project" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              업무 / 프로젝트명
-            </label>
-            <input
-              id="mail-project"
-              type="text"
-              value={project}
-              onChange={(e) => setProject(e.target.value)}
-              className="w-full min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            />
-          </div>
-          <div>
-            <label htmlFor="mail-deadline" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
-              기한 / 일정
-            </label>
-            <input
-              id="mail-deadline"
-              type="text"
-              value={deadline}
-              onChange={(e) => setDeadline(e.target.value)}
-              className="w-full min-h-[40px] rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-            />
-          </div>
-        </div>
+        {/* 2. 상황별 실전 예시 */}
+        <section className="space-y-4">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            2. 상황별 바로 참고하는 실무 메일 예시 5선
+          </h2>
+          <div className="space-y-4">
+            {EMAIL_EXAMPLES.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 dark:border-slate-800 dark:bg-slate-800/30 space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                      {item.category}
+                    </span>
+                    <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(item)}
+                    className="rounded-lg border border-slate-200 bg-white px-3 py-1 text-xs font-semibold text-slate-600 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300 transition"
+                  >
+                    {copiedId === item.id ? '✓ 복사됨' : '예문 복사'}
+                  </button>
+                </div>
 
-        {/* 완성된 메일 미리보기 */}
-        <div className="mt-6 space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-700 dark:bg-slate-950/60">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3 dark:border-slate-800">
-            <div className="text-sm font-bold text-slate-900 dark:text-white">
-              <span className="text-xs font-semibold text-slate-400 mr-2">제목:</span>
-              {renderedSubject}
-            </div>
-            <button
-              type="button"
-              onClick={() => handleCopy('subject', renderedSubject)}
-              className="self-start sm:self-center shrink-0 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-bold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
-            >
-              {copiedPart === 'subject' ? '✅ 제목 복사됨' : '제목 복사'}
-            </button>
+                <p className="text-xs text-indigo-700 dark:text-indigo-300 font-medium">
+                  💡 작성 포인트: {item.point}
+                </p>
+
+                <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 space-y-2.5">
+                  <div className="border-b border-slate-100 pb-2 dark:border-slate-800 text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                    제목: {item.subject}
+                  </div>
+                  <pre className="whitespace-pre-wrap font-sans text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                    {item.body}
+                  </pre>
+                </div>
+              </div>
+            ))}
           </div>
+        </section>
+      </article>
 
-          <pre className="whitespace-pre-wrap font-sans text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            {renderedBody}
-          </pre>
-
-          <div className="pt-2 flex justify-end">
-            <button
-              type="button"
-              onClick={() => handleCopy('body', renderedBody)}
-              className="min-h-[42px] rounded-xl bg-indigo-600 hover:bg-indigo-700 px-5 py-2 text-xs font-bold text-white shadow transition"
-            >
-              {copiedPart === 'body' ? '✅ 본문 복사 완료!' : '📋 메일 본문 전체 복사'}
-            </button>
-          </div>
-        </div>
-      </div>
-
+      <AdBanner />
       <ToolGuideArticle toolId="business-email-templates" />
-      <AdBanner slotId="business-email-footer" />
     </div>
   );
 };

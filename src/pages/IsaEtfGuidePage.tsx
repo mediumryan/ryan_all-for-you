@@ -1,190 +1,145 @@
-import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
-type IsaType = 'general' | 'lowIncome';
+const ACCOUNT_COMPARISON = [
+  {
+    item: '과세 방식',
+    normal: '배당·매매차익 각각 15.4% 원천징수 (손익통산 불가)',
+    isa: '만기·해지 시 순이익 합산 후 비과세 한도 초과분만 9.9% 분리과세',
+  },
+  {
+    item: '비과세 한도',
+    normal: '없음 (국내 상장 해외 ETF 매매차익도 15.4%)',
+    isa: '일반형 200만원 / 서민형(총급여 5천만원 이하 등) 400만원',
+  },
+  {
+    item: '손익통산',
+    normal: '불가능 (A에서 300만원 벌고 B에서 200만원 잃어도 300만원에 과세)',
+    isa: '가능 (순이익 100만원에 대해서만 비과세 한도 적용)',
+  },
+  {
+    item: '납입 한도',
+    normal: '제한 없음',
+    isa: '연간 2,000만원 (최대 총 1억원, 미사용 한도 이월 가능)',
+  },
+  {
+    item: '의무 가입기간',
+    normal: '없음 (언제든 출금 가능)',
+    isa: '최소 3년 (원금 범위 내 중도 인출은 가능)',
+  },
+];
+
+const ETF_GUIDE = [
+  {
+    title: '국내 상장 해외지수 ETF (예: TIGER/KODEX 미국S&P500)',
+    pros: '원화로 편하게 매수 가능하고, 중개형 ISA 계좌 안에서 매매차익·배당 모두 비과세/9.9% 저율과세 혜택을 받습니다.',
+    fit: '절세 계좌(ISA·연금저축)를 활용해 장기 적립식 투자를 하는 사회초년생에게 가장 유리합니다.',
+  },
+  {
+    title: '미국 직투 ETF (예: SPY, VOO, QQQ)',
+    pros: '운용보수가 매우 낮고 거래량이 풍부하며, 연간 250만원까지 매매차익 양도소득세 기본공제가 적용됩니다.',
+    fit: 'ISA 납입 한도를 이미 채웠거나 달러 자산을 직접 보유하고 싶은 투자자에게 적합합니다.',
+  },
+];
 
 export const IsaEtfGuidePage = () => {
-  const [isaType, setIsaType] = useState<IsaType>('general');
-  const [totalGainMan, setTotalGainMan] = useState<number>(600); // 3년간 순이익 600만원 가정
-  const [lossOffsetMan, setLossOffsetMan] = useState<number>(150); // 다른 종목 손실 150만원
-
-  // 일반 계좌는 손익통산이 안 되므로 수익 난 금액(totalGainMan + lossOffsetMan) 전체에 15.4% 과세
-  const grossProfitWon = (totalGainMan + lossOffsetMan) * 10000;
-  const normalAccountTax = Math.floor(grossProfitWon * 0.154);
-
-  // 중개형 ISA는 손익통산 후 순이익(totalGainMan) 기준으로 비과세 한도 차감, 초과분 9.9% 분리과세
-  const netProfitWon = Math.max(0, totalGainMan * 10000);
-  const taxFreeLimitWon = isaType === 'lowIncome' ? 4_000_000 : 2_000_000;
-  const taxableIsaWon = Math.max(0, netProfitWon - taxFreeLimitWon);
-  const isaAccountTax = Math.floor(taxableIsaWon * 0.099);
-
-  const savedTax = Math.max(0, normalAccountTax - isaAccountTax);
-
   return (
     <div className="space-y-8">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-        <KnowledgeBreadcrumb subCategory="경제 / 주식" title="ISA 계좌 & ETF 절세 가이드" />
+      <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-8">
         <div>
-          <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-            ISA &amp; ETF TAX-SAVING GUIDE
-          </span>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
-            사회초년생 ISA 계좌 &amp; ETF 절세 가이드
-          </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            일반 주식 계좌와 중개형 ISA 계좌의 세금 차이를 직접 시뮬레이션하고, 국내·미국 지수 ETF 투자 기초를 확인하세요.
-          </p>
+          <KnowledgeBreadcrumb subCategory="경제 / 주식" title="ISA 계좌 & ETF 절세 가이드" />
+          <header className="border-b border-slate-100 pb-5 dark:border-slate-800">
+            <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+              ISA &amp; ETF TAX-SAVING GUIDE • 읽는 시간 약 4분
+            </span>
+            <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
+              사회초년생 ISA 계좌 &amp; ETF 절세 가이드
+            </h1>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              같은 주식과 ETF를 사더라도 어떤 계좌에 담느냐에 따라 세금이 크게 달라집니다. 중개형 ISA가 왜 필수 절세 통장으로 불리는지, 그리고 ETF는 어떻게 골라야 하는지 핵심만 정리했습니다.
+            </p>
+          </header>
         </div>
 
-        {/* ISA 절세 시뮬레이터 */}
-        <section className="mt-6 rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-800/30 space-y-5">
-          <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-            🧮 일반 계좌 vs 중개형 ISA 예상 세금 비교 시뮬레이터
+        {/* 1. 일반 계좌 vs 중개형 ISA 비교 */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            1. 일반 주식 계좌 vs 중개형 ISA 핵심 차이
           </h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div>
-              <span className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                ISA 가입 유형
-              </span>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsaType('general')}
-                  aria-pressed={isaType === 'general'}
-                  className={`min-h-[42px] rounded-xl text-xs font-bold border transition ${
-                    isaType === 'general'
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  }`}
-                >
-                  일반형 (200만)
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsaType('lowIncome')}
-                  aria-pressed={isaType === 'lowIncome'}
-                  className={`min-h-[42px] rounded-xl text-xs font-bold border transition ${
-                    isaType === 'lowIncome'
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-200 bg-white text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
-                  }`}
-                >
-                  서민형 (400만)
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <label htmlFor="isa-net-gain" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                3년간 과세 대상 순이익 (만원)
-              </label>
-              <input
-                id="isa-net-gain"
-                type="number"
-                inputMode="numeric"
-                value={totalGainMan || ''}
-                onChange={(e) => setTotalGainMan(Math.max(0, Number(e.target.value)))}
-                step={50}
-                className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-mono font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              />
-            </div>
-
-            <div>
-              <label htmlFor="isa-loss-offset" className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
-                타 종목·펀드 손실 상계액 (만원)
-              </label>
-              <input
-                id="isa-loss-offset"
-                type="number"
-                inputMode="numeric"
-                value={lossOffsetMan || ''}
-                onChange={(e) => setLossOffsetMan(Math.max(0, Number(e.target.value)))}
-                step={50}
-                className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 py-2 text-base sm:text-sm font-mono font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="rounded-2xl bg-white p-4 border border-slate-200 dark:bg-slate-900 dark:border-slate-700">
-              <span className="text-xs text-slate-500">일반 계좌 예상 세금 (15.4%)</span>
-              <div className="mt-1 text-2xl font-black font-mono text-rose-600 dark:text-rose-400">
-                {normalAccountTax.toLocaleString()}원
-              </div>
-              <p className="mt-1 text-[11px] text-slate-400">손실 상계 불가 · 이익분 전체 과세</p>
-            </div>
-
-            <div className="rounded-2xl bg-white p-4 border border-slate-200 dark:bg-slate-900 dark:border-slate-700">
-              <span className="text-xs text-slate-500">중개형 ISA 예상 세금 (9.9%)</span>
-              <div className="mt-1 text-2xl font-black font-mono text-blue-600 dark:text-blue-400">
-                {isaAccountTax.toLocaleString()}원
-              </div>
-              <p className="mt-1 text-[11px] text-slate-400">
-                {(taxFreeLimitWon / 10000).toLocaleString()}만원 비과세 + 손익통산 적용
-              </p>
-            </div>
-
-            <div className="rounded-2xl bg-emerald-600 p-4 text-white shadow-md">
-              <span className="text-xs text-emerald-100">ISA 활용 절세 금액</span>
-              <div className="mt-1 text-2xl font-black font-mono">
-                +{savedTax.toLocaleString()}원 절약
-              </div>
-              <p className="mt-1 text-[11px] text-emerald-100">의무가입기간 3년 유지 해지 기준</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 비교표 */}
-        <section className="mt-8 space-y-3">
-          <h2 className="text-base font-bold text-slate-900 dark:text-white">
-            📋 일반 계좌 vs 중개형 ISA 핵심 비교
-          </h2>
-          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+          <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700">
             <table className="w-full text-left text-xs sm:text-sm">
-              <thead className="bg-slate-50 text-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+              <thead className="bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                 <tr>
-                  <th scope="col" className="px-4 py-3 font-bold">비교 항목</th>
-                  <th scope="col" className="px-4 py-3 font-bold">일반 위탁 계좌</th>
-                  <th scope="col" className="px-4 py-3 font-bold">중개형 ISA 계좌</th>
+                  <th className="px-4 py-3 font-bold w-32">구분</th>
+                  <th className="px-4 py-3 font-bold">일반 위탁계좌</th>
+                  <th className="px-4 py-3 font-bold text-emerald-700 dark:text-emerald-400">중개형 ISA 계좌</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-slate-600 dark:text-slate-300">
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">배당 · 국내상장 해외ETF 과세</td>
-                  <td className="px-4 py-3">15.4% 원천징수</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600 dark:text-emerald-400">200~400만원 비과세 후 9.9% 분리과세</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">손익통산 여부</td>
-                  <td className="px-4 py-3">불가 (이익 난 종목만 과세)</td>
-                  <td className="px-4 py-3 font-semibold text-emerald-600 dark:text-emerald-400">가능 (전체 순이익 기준 과세)</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">서민형 가입 요건</td>
-                  <td className="px-4 py-3">제한 없음</td>
-                  <td className="px-4 py-3">직전 연도 총급여 5,000만원 이하 (종합소득 3,800만원 이하)</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">납입 한도 &amp; 의무 기간</td>
-                  <td className="px-4 py-3">제한 없음</td>
-                  <td className="px-4 py-3">연 2,000만원 (최대 1억원) · 최소 3년 유지</td>
-                </tr>
-                <tr>
-                  <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">추천 투자 상품</td>
-                  <td className="px-4 py-3">미국 직투 주식·ETF</td>
-                  <td className="px-4 py-3">국내 상장 미국 S&amp;P500·나스닥100 ETF, 고배당주</td>
-                </tr>
+              <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+                {ACCOUNT_COMPARISON.map((row) => (
+                  <tr key={row.item} className="bg-white dark:bg-slate-900">
+                    <td className="px-4 py-3 font-bold text-slate-900 dark:text-white">{row.item}</td>
+                    <td className="px-4 py-3 text-slate-600 dark:text-slate-300">{row.normal}</td>
+                    <td className="px-4 py-3 font-medium text-slate-800 dark:text-slate-100">{row.isa}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
         </section>
-      </div>
 
+        {/* 2. 실제 세금 차이 예시 */}
+        <section className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20 space-y-3">
+          <h2 className="text-base font-bold text-emerald-900 dark:text-emerald-200">
+            💡 숫자로 보는 손익통산과 절세 효과 예시
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            3년 동안 국내 상장 미국 ETF에서 <strong>750만원 수익</strong>을 내고, 다른 펀드에서 <strong>150만원 손실</strong>이 발생해 최종 순이익이 <strong>600만원</strong>이라고 가정해 보겠습니다.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-slate-200 dark:border-slate-700 space-y-1">
+              <div className="font-bold text-slate-500">일반 계좌 세금</div>
+              <div className="text-lg font-extrabold text-slate-900 dark:text-white font-mono">1,155,000원</div>
+              <p className="text-xs text-slate-500">손실 상계 없이 수익 750만원 전체에 15.4% 과세</p>
+            </div>
+            <div className="rounded-xl bg-white dark:bg-slate-900 p-4 border border-emerald-300 dark:border-emerald-700 space-y-1">
+              <div className="font-bold text-emerald-600 dark:text-emerald-400">중개형 ISA 세금 (서민형 기준)</div>
+              <div className="text-lg font-extrabold text-emerald-700 dark:text-emerald-300 font-mono">198,000원</div>
+              <p className="text-xs text-slate-500">순이익 600만원 중 400만원 비과세, 초과 200만원만 9.9% 과세</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 3. ETF 투자 선택 기준 */}
+        <section className="space-y-3">
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            2. 국내 상장 ETF vs 미국 직투 ETF, 어디에 담을까?
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {ETF_GUIDE.map((item) => (
+              <div
+                key={item.title}
+                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-800/40 space-y-2"
+              >
+                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{item.title}</h3>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  <strong className="text-slate-800 dark:text-slate-100">장점:</strong> {item.pros}
+                </p>
+                <p className="text-xs text-emerald-700 dark:text-emerald-300 leading-relaxed">
+                  <strong>추천 대상:</strong> {item.fit}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            ※ 참고: 중개형 ISA에서는 미국 증시에 상장된 해외 직투 ETF(SPY, VOO 등)는 매수할 수 없으며, 국내 증시에 상장된 해외지수 추종 ETF와 국내 주식·채권형 ETF만 거래할 수 있습니다.
+          </p>
+        </section>
+      </article>
+
+      <AdBanner />
       <ToolGuideArticle toolId="isa-etf-guide" />
-      <AdBanner slotId="isa-etf-footer" />
     </div>
   );
 };
