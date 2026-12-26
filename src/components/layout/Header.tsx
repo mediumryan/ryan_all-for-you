@@ -27,7 +27,7 @@ export const Header = () => {
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           {/* 로고 & 메인 드롭다운 네비게이션 */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-3 xl:gap-5">
             <NavLink
               to="/"
               className="group flex shrink-0 items-center transition"
@@ -36,11 +36,11 @@ export const Header = () => {
             </NavLink>
 
             {/* 데스크톱 그룹화 드롭다운 네비게이션 */}
-            <nav className="hidden lg:flex items-center gap-1">
+            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               <NavLink
                 to="/"
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  `whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'
@@ -63,7 +63,7 @@ export const Header = () => {
                   >
                     <button
                       type="button"
-                      className="flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
+                      className="flex items-center gap-1 whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800 transition"
                     >
                       <span>{category.icon}</span>
                       <span>{category.label}</span>
@@ -105,7 +105,7 @@ export const Header = () => {
               <NavLink
                 to="/guides"
                 className={({ isActive }) =>
-                  `rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  `whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
                       : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'

@@ -100,6 +100,24 @@ const SudokuPage = lazy(() => import('./pages/SudokuPage').then((m) => ({ defaul
 const ExchangeRateCalculatorPage = lazy(() =>
   import('./pages/ExchangeRateCalculatorPage').then((m) => ({ default: m.ExchangeRateCalculatorPage }))
 );
+const StockMetricsPage = lazy(() =>
+  import('./pages/StockMetricsPage').then((m) => ({ default: m.StockMetricsPage }))
+);
+const IsaEtfGuidePage = lazy(() =>
+  import('./pages/IsaEtfGuidePage').then((m) => ({ default: m.IsaEtfGuidePage }))
+);
+const MacroEconomyGuidePage = lazy(() =>
+  import('./pages/MacroEconomyGuidePage').then((m) => ({ default: m.MacroEconomyGuidePage }))
+);
+const ExcelCheatsheetPage = lazy(() =>
+  import('./pages/ExcelCheatsheetPage').then((m) => ({ default: m.ExcelCheatsheetPage }))
+);
+const BusinessEmailTemplatesPage = lazy(() =>
+  import('./pages/BusinessEmailTemplatesPage').then((m) => ({ default: m.BusinessEmailTemplatesPage }))
+);
+const AccountingProofGuidePage = lazy(() =>
+  import('./pages/AccountingProofGuidePage').then((m) => ({ default: m.AccountingProofGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -163,6 +181,12 @@ export default function App() {
             <Route path="real-estate-calculator" element={<RealEstateCalculatorPage />} />
             <Route path="sudoku" element={<SudokuPage />} />
             <Route path="exchange-rate" element={<ExchangeRateCalculatorPage />} />
+            <Route path="stock-metrics" element={<StockMetricsPage />} />
+            <Route path="isa-etf-guide" element={<IsaEtfGuidePage />} />
+            <Route path="macro-economy-guide" element={<MacroEconomyGuidePage />} />
+            <Route path="excel-cheatsheet" element={<ExcelCheatsheetPage />} />
+            <Route path="business-email-templates" element={<BusinessEmailTemplatesPage />} />
+            <Route path="accounting-proof-guide" element={<AccountingProofGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
