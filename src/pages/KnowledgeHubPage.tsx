@@ -84,6 +84,20 @@ export const KnowledgeHubPage = () => {
         </div>
 
         {/* 블로그 포스트 카드 리스트 */}
+        {filteredPosts.length === 0 ? (
+          <div className="mt-6 rounded-2xl border border-dashed border-slate-200 bg-slate-50/50 p-10 text-center dark:border-slate-700 dark:bg-slate-800/20">
+            <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">
+              {activeSubCat} 카테고리에 곧 유익한 읽을거리가 업데이트될 예정입니다.
+            </p>
+            <button
+              type="button"
+              onClick={() => handleSelectCategory('all')}
+              className="mt-3 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition"
+            >
+              전체 글 보기
+            </button>
+          </div>
+        ) : (
         <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
           {filteredPosts.map((post) => (
             <Link
@@ -94,7 +108,7 @@ export const KnowledgeHubPage = () => {
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-flex items-center gap-1 rounded-full bg-indigo-100 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                    {post.subCategory === '경제 / 주식' ? '📈' : '💻'} {post.subCategory}
+                    {KNOWLEDGE_SUBCATEGORIES.find((s) => s.key === post.subCategory)?.icon ?? '📖'} {post.subCategory}
                   </span>
                   <span className="text-2xl">{post.icon}</span>
                 </div>
@@ -108,7 +122,7 @@ export const KnowledgeHubPage = () => {
               </div>
 
               <div className="mt-4 pt-3 border-t border-slate-200/70 dark:border-slate-700/60 flex items-center justify-between text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-                <span>글 읽고 바로 써보기 →</span>
+                <span>글 읽어보기 →</span>
                 {post.isHot && (
                   <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-bold text-rose-600 dark:bg-rose-950 dark:text-rose-400">
                     인기
@@ -118,6 +132,7 @@ export const KnowledgeHubPage = () => {
             </Link>
           ))}
         </div>
+        )}
       </section>
 
       <AdBanner slotId="knowledge-hub-footer" />

@@ -90,6 +90,7 @@ export const Header = () => {
                           <div className="space-y-2 mt-1">
                             {KNOWLEDGE_SUBCATEGORIES.map((sub) => {
                               const subItems = categoryTools.filter((t) => t.subCategory === sub.key);
+                              if (subItems.length === 0) return null;
                               return (
                                 <div key={sub.key}>
                                   <div className="px-2.5 py-1 text-[10px] font-extrabold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">

@@ -4,13 +4,15 @@ import { getStatutoryRates } from './statutoryRegistry';
 const STATUTORY = getStatutoryRates();
 const MINIMUM_WAGE_LABEL = `${STATUTORY.year}년 최저시급(${STATUTORY.minimumWage.hourly.toLocaleString()}원)`;
 
+export type KnowledgeSubCategory = '경제 / 주식' | '기초 실무' | '생활 상식' | '디지털 상식';
+
 export interface ToolItem {
   id: string;
   title: string;
   path: string;
   category: string;
   categoryLabel: string;
-  subCategory?: '경제 / 주식' | '기초 실무';
+  subCategory?: KnowledgeSubCategory;
   icon: string;
   description: string;
   keywords: string[];
@@ -18,13 +20,15 @@ export interface ToolItem {
 }
 
 export const KNOWLEDGE_SUBCATEGORIES: {
-  key: '경제 / 주식' | '기초 실무';
+  key: KnowledgeSubCategory;
   label: string;
   icon: string;
   description: string;
 }[] = [
-  { key: '경제 / 주식', label: '경제 / 주식', icon: '📈', description: '주식 재무지표, ISA·ETF 절세, 금리·환율·물가' },
-  { key: '기초 실무', label: '기초 실무', icon: '💻', description: '엑셀 함수·단축키, 비즈니스 이메일, 지출증빙·경리' },
+  { key: '경제 / 주식', label: '경제 / 주식', icon: '📈', description: '주식 재무지표, ISA·연금·ETF, 배당, 금리·환율, 부동산 계약' },
+  { key: '기초 실무', label: '기초 실무', icon: '💻', description: '엑셀, 비즈니스 이메일, 지출증빙, 근로계약·급여명세서, 보고서' },
+  { key: '생활 상식', label: '생활 상식', icon: '🌿', description: '건강·보험·소비·생활 속 알아두면 쓸모있는 실용 상식' },
+  { key: '디지털 상식', label: '디지털 상식', icon: '🔐', description: '보안·피싱 예방, IT 활용 팁, 디지털 리터러시 상식' },
 ];
 
 export interface ToolCategory {
@@ -563,5 +567,74 @@ export const ALL_TOOLS: ToolItem[] = [
     icon: '🧾',
     description: '일반·면세 사업자, 개인 프리랜서, 소액 지출별 적격증빙 기준과 가산세 주의사항을 표로 한눈에 정리',
     keywords: ['세금계산서', '현금영수증', '지출증빙', '적격증빙', '경리', '회계기초', '간이영수증', '원천징수', '알쓸지식'],
+  },
+  {
+    id: 'pension-irp-guide',
+    title: '연금저축·IRP·퇴직연금(DB/DC) 한눈에 비교',
+    path: '/pension-irp-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
+    icon: '🏦',
+    description: '사회초년생이 꼭 알아야 할 절세 연금 계좌 3종의 차이, 세액공제 한도, 중도 해지·수령 시 세금 주의사항 정리',
+    keywords: ['연금저축', 'IRP', '퇴직연금', 'DB형', 'DC형', '세액공제', '연말정산', '노후준비', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'dividend-basics-guide',
+    title: '배당주 투자 기초: 배당기준일·배당락일·배당세금',
+    path: '/dividend-basics-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
+    icon: '💸',
+    description: '언제 매수해야 배당을 받는지(T+2 결제일), 배당락일 원리, 배당소득세 15.4%와 금융소득종합과세 기준 정리',
+    keywords: ['배당주', '배당기준일', '배당락일', '배당금', '배당소득세', '금융소득종합과세', '주식기초', '알쓸지식'],
+  },
+  {
+    id: 'lease-contract-guide',
+    title: '전·월세 계약 전 등기부등본 보는 법 & 전세사기 예방',
+    path: '/lease-contract-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
+    icon: '🏠',
+    description: '등기부등본 갑구·을구 확인법, 근저당·선순위 보증금 계산, 전입신고·확정일자·보증보험 필수 체크리스트',
+    keywords: ['전세사기', '등기부등본', '갑구을구', '근저당', '전입신고', '확정일자', '전세보증보험', '월세계약', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'labor-contract-guide',
+    title: '근로계약서·연봉계약서 사인 전 필수 확인 7가지',
+    path: '/labor-contract-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
+    icon: '📝',
+    description: '포괄임금제(고정 OT), 수습기간 급여 기준, 식대 비과세, 퇴직금 포함/별도 여부 등 신입·이직자 필수 점검 사항',
+    keywords: ['근로계약서', '연봉계약서', '포괄임금제', '수습기간', '비과세식대', '퇴직금', '노동법기초', '이직', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'payslip-insurance-guide',
+    title: '직장인 급여명세서 항목별 해석 & 4대보험 기본 상식',
+    path: '/payslip-insurance-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
+    icon: '💳',
+    description: '국민연금·건강보험·장기요양·고용보험·소득세 공제 항목과 요율 계산 기준을 알기 쉽게 정리',
+    keywords: ['급여명세서', '월급명세서', '4대보험', '국민연금', '건강보험', '고용보험', '근로소득세', '실수령액', '알쓸지식'],
+  },
+  {
+    id: 'ppt-design-guide',
+    title: '보고서·PPT 가독성을 높이는 실무 디자인 기본기',
+    path: '/ppt-design-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
+    icon: '🎨',
+    description: '폰트 크기 위계, 3색 컬러 법칙, 정렬·여백, 표·그래프 정리 등 디자이너 없이도 깔끔하게 만드는 실전 원칙',
+    keywords: ['PPT디자인', '보고서작성', '파워포인트', '가독성', '실무팁', '문서작성', '신입사원', '알쓸지식'],
   },
 ];

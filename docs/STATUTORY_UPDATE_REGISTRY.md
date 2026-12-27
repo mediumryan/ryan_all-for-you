@@ -41,7 +41,7 @@ formatPercent(rates.healthInsurance.employeeRate, 3); // '3.595%'
 
 | 시기 | 담당 부처 / 기관 | 주요 변동 대상 | 영향 받는 서비스 (Route) |
 |---|---|---|---|
-| **매년 1월 1일** | 기획재정부 / 보건복지부 / 고용노동부 | • 최저임금 시행<br>• 4대 보험 요율 변경<br>• 실업급여 상·하한액 조정<br>• 근로소득 간이세액표 개정 | • [급여/실수령액 계산기](/salary-calculator)<br>• [주휴수당/알바시급 계산기](/parttime-calculator)<br>• [실업급여 계산기](/unemployment-calculator) |
+| **매년 1월 1일** | 기획재정부 / 보건복지부 / 고용노동부 | • 최저임금 시행<br>• 4대 보험 요율 변경<br>• 실업급여 상·하한액 조정<br>• 근로소득 간이세액표·세액공제 한도 개정 | • [급여/실수령액 계산기](/salary-calculator)<br>• [주휴수당/알바시급 계산기](/parttime-calculator)<br>• [실업급여 계산기](/unemployment-calculator)<br>• [근로계약서 확인 7가지](/labor-contract-guide) (`getStatutoryRates` 자동 연동)<br>• [급여명세서 & 4대보험](/payslip-insurance-guide) (`getStatutoryRates` 자동 연동)<br>• [연금저축·IRP 비교](/pension-irp-guide) / [배당주 세금](/dividend-basics-guide) (세법 개정 시 점검) |
 | **매년 6~7월** | 과학기술정보통신부 / 보건복지부·국민연금공단 | • 차년도 월력요항(공휴일/대체공휴일) 발표<br>• 국민연금 기준소득월액 상·하한액 고시 (7월 1일 시행) | • [공휴일 & 연휴 캘린더](/holidays)<br>• [급여/실수령액 계산기](/salary-calculator) |
 | **매년 8월** | 최저임금위원회 / 고용노동부 | • 차년도 최저임금 심의·확정 고시 (8월 5일경) | • [주휴수당/알바시급 계산기](/parttime-calculator) 사전 반영 |
 | **매년 9~11월** | 보건복지부 (건정심 / 장기요양위원회) | • 차년도 건강보험료율<br>• 차년도 장기요양보험료율 | • [급여/실수령액 계산기](/salary-calculator) |

@@ -124,6 +124,24 @@ const BusinessEmailTemplatesPage = lazy(() =>
 const AccountingProofGuidePage = lazy(() =>
   import('./pages/AccountingProofGuidePage').then((m) => ({ default: m.AccountingProofGuidePage }))
 );
+const PensionIrpGuidePage = lazy(() =>
+  import('./pages/PensionIrpGuidePage').then((m) => ({ default: m.PensionIrpGuidePage }))
+);
+const DividendBasicsGuidePage = lazy(() =>
+  import('./pages/DividendBasicsGuidePage').then((m) => ({ default: m.DividendBasicsGuidePage }))
+);
+const LeaseContractGuidePage = lazy(() =>
+  import('./pages/LeaseContractGuidePage').then((m) => ({ default: m.LeaseContractGuidePage }))
+);
+const LaborContractGuidePage = lazy(() =>
+  import('./pages/LaborContractGuidePage').then((m) => ({ default: m.LaborContractGuidePage }))
+);
+const PayslipInsuranceGuidePage = lazy(() =>
+  import('./pages/PayslipInsuranceGuidePage').then((m) => ({ default: m.PayslipInsuranceGuidePage }))
+);
+const PptDesignGuidePage = lazy(() =>
+  import('./pages/PptDesignGuidePage').then((m) => ({ default: m.PptDesignGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -195,6 +213,12 @@ export default function App() {
             <Route path="excel-cheatsheet" element={<ExcelCheatsheetPage />} />
             <Route path="business-email-templates" element={<BusinessEmailTemplatesPage />} />
             <Route path="accounting-proof-guide" element={<AccountingProofGuidePage />} />
+            <Route path="pension-irp-guide" element={<PensionIrpGuidePage />} />
+            <Route path="dividend-basics-guide" element={<DividendBasicsGuidePage />} />
+            <Route path="lease-contract-guide" element={<LeaseContractGuidePage />} />
+            <Route path="labor-contract-guide" element={<LaborContractGuidePage />} />
+            <Route path="payslip-insurance-guide" element={<PayslipInsuranceGuidePage />} />
+            <Route path="ppt-design-guide" element={<PptDesignGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />

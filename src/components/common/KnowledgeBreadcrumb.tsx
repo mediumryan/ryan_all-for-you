@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
+import { KNOWLEDGE_SUBCATEGORIES, type KnowledgeSubCategory } from '../../data/tools';
 
 interface KnowledgeBreadcrumbProps {
-  subCategory: '경제 / 주식' | '기초 실무';
+  subCategory: KnowledgeSubCategory;
   title: string;
 }
 
@@ -22,7 +23,7 @@ export const KnowledgeBreadcrumb = ({ subCategory, title }: KnowledgeBreadcrumbP
         to={`/knowledge?category=${encodedCategory}`}
         className="rounded-full bg-indigo-50 px-2.5 py-0.5 font-bold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300"
       >
-        {subCategory === '경제 / 주식' ? '📈' : '💻'} {subCategory}
+        {KNOWLEDGE_SUBCATEGORIES.find((s) => s.key === subCategory)?.icon ?? '📖'} {subCategory}
       </Link>
       <span aria-hidden="true" className="hidden sm:inline">/</span>
       <span className="hidden sm:inline truncate max-w-[220px] text-slate-400">{title}</span>
