@@ -142,6 +142,36 @@ const PayslipInsuranceGuidePage = lazy(() =>
 const PptDesignGuidePage = lazy(() =>
   import('./pages/PptDesignGuidePage').then((m) => ({ default: m.PptDesignGuidePage }))
 );
+const MedicalInsuranceGuidePage = lazy(() =>
+  import('./pages/MedicalInsuranceGuidePage').then((m) => ({ default: m.MedicalInsuranceGuidePage }))
+);
+const ExpirationStorageGuidePage = lazy(() =>
+  import('./pages/ExpirationStorageGuidePage').then((m) => ({ default: m.ExpirationStorageGuidePage }))
+);
+const UtilityBillGuidePage = lazy(() =>
+  import('./pages/UtilityBillGuidePage').then((m) => ({ default: m.UtilityBillGuidePage }))
+);
+const RecyclingGuidePage = lazy(() =>
+  import('./pages/RecyclingGuidePage').then((m) => ({ default: m.RecyclingGuidePage }))
+);
+const TrafficFineGuidePage = lazy(() =>
+  import('./pages/TrafficFineGuidePage').then((m) => ({ default: m.TrafficFineGuidePage }))
+);
+const PhishingResponseGuidePage = lazy(() =>
+  import('./pages/PhishingResponseGuidePage').then((m) => ({ default: m.PhishingResponseGuidePage }))
+);
+const Password2faGuidePage = lazy(() =>
+  import('./pages/Password2faGuidePage').then((m) => ({ default: m.Password2faGuidePage }))
+);
+const WifiUrlSecurityGuidePage = lazy(() =>
+  import('./pages/WifiUrlSecurityGuidePage').then((m) => ({ default: m.WifiUrlSecurityGuidePage }))
+);
+const BackupPdfGuidePage = lazy(() =>
+  import('./pages/BackupPdfGuidePage').then((m) => ({ default: m.BackupPdfGuidePage }))
+);
+const BatteryCareGuidePage = lazy(() =>
+  import('./pages/BatteryCareGuidePage').then((m) => ({ default: m.BatteryCareGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -219,6 +249,16 @@ export default function App() {
             <Route path="labor-contract-guide" element={<LaborContractGuidePage />} />
             <Route path="payslip-insurance-guide" element={<PayslipInsuranceGuidePage />} />
             <Route path="ppt-design-guide" element={<PptDesignGuidePage />} />
+            <Route path="medical-insurance-guide" element={<MedicalInsuranceGuidePage />} />
+            <Route path="expiration-storage-guide" element={<ExpirationStorageGuidePage />} />
+            <Route path="utility-bill-guide" element={<UtilityBillGuidePage />} />
+            <Route path="recycling-guide" element={<RecyclingGuidePage />} />
+            <Route path="traffic-fine-guide" element={<TrafficFineGuidePage />} />
+            <Route path="phishing-response-guide" element={<PhishingResponseGuidePage />} />
+            <Route path="password-2fa-guide" element={<Password2faGuidePage />} />
+            <Route path="wifi-url-security-guide" element={<WifiUrlSecurityGuidePage />} />
+            <Route path="backup-pdf-guide" element={<BackupPdfGuidePage />} />
+            <Route path="battery-care-guide" element={<BatteryCareGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
