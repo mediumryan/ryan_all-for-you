@@ -172,6 +172,15 @@ const BackupPdfGuidePage = lazy(() =>
 const BatteryCareGuidePage = lazy(() =>
   import('./pages/BatteryCareGuidePage').then((m) => ({ default: m.BatteryCareGuidePage }))
 );
+const HealthCheckupGuidePage = lazy(() =>
+  import('./pages/HealthCheckupGuidePage').then((m) => ({ default: m.HealthCheckupGuidePage }))
+);
+const OverseasTravelGuidePage = lazy(() =>
+  import('./pages/OverseasTravelGuidePage').then((m) => ({ default: m.OverseasTravelGuidePage }))
+);
+const AiPromptGuidePage = lazy(() =>
+  import('./pages/AiPromptGuidePage').then((m) => ({ default: m.AiPromptGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -259,6 +268,9 @@ export default function App() {
             <Route path="wifi-url-security-guide" element={<WifiUrlSecurityGuidePage />} />
             <Route path="backup-pdf-guide" element={<BackupPdfGuidePage />} />
             <Route path="battery-care-guide" element={<BatteryCareGuidePage />} />
+            <Route path="health-checkup-guide" element={<HealthCheckupGuidePage />} />
+            <Route path="overseas-travel-guide" element={<OverseasTravelGuidePage />} />
+            <Route path="ai-prompt-guide" element={<AiPromptGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
