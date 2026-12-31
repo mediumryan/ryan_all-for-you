@@ -4,7 +4,7 @@ import { getStatutoryRates } from './statutoryRegistry';
 const STATUTORY = getStatutoryRates();
 const MINIMUM_WAGE_LABEL = `${STATUTORY.year}년 최저시급(${STATUTORY.minimumWage.hourly.toLocaleString()}원)`;
 
-export type KnowledgeSubCategory = '경제 / 주식' | '기초 실무' | '생활 상식' | '디지털 상식';
+export type KnowledgeSubCategory = '경제 / 주식' | '기초 실무' | '생활 상식' | '디지털 상식' | 'PC·맥·생산성';
 
 export interface ToolItem {
   id: string;
@@ -29,6 +29,7 @@ export const KNOWLEDGE_SUBCATEGORIES: {
   { key: '기초 실무', label: '기초 실무', icon: '💻', description: '엑셀, 비즈니스 이메일, 지출증빙, 근로계약·급여명세서, 보고서' },
   { key: '생활 상식', label: '생활 상식', icon: '🌿', description: '건강·보험·소비·생활 속 알아두면 쓸모있는 실용 상식' },
   { key: '디지털 상식', label: '디지털 상식', icon: '🔐', description: '보안·피싱 예방, IT 활용 팁, 디지털 리터러시 상식' },
+  { key: 'PC·맥·생산성', label: 'PC·맥·생산성', icon: '🖥️', description: 'Mac/Windows 활용 팁, 생산성 도구, 노션·구글시트 노하우' },
 ];
 
 export interface ToolCategory {
@@ -786,5 +787,40 @@ export const ALL_TOOLS: ToolItem[] = [
     description: '원하는 답변을 얻는 역할·맥락·출력형식 프롬프트 공식과 사내 기밀·개인정보 유출 막는 보안 수칙 정리',
     keywords: ['AI프롬프트', '챗GPT활용법', '제미나이', '프롬프트작성법', 'AI보안수칙', '업무자동화', '디지털상식', '알쓸지식'],
     isHot: true,
+  },
+  {
+    id: 'mac-windows-guide',
+    title: 'Windows vs macOS 차이점 & 맥 입문자 필수 단축키·앱 삭제 상식',
+    path: '/mac-windows-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: 'PC·맥·생산성',
+    icon: '🖥️',
+    description: 'Ctrl vs Command 키 매핑, 창 닫기·완전 종료 차이, 앱 삭제 시 ~/Library 찌꺼기 정리와 맥 필수 단축키 정리',
+    keywords: ['맥북입문', 'macOS단축키', '맥앱삭제', 'Windows차이', 'Command키', '생산성팁', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'credit-score-rate-guide',
+    title: '신용점수 관리 & 승진·연봉 인상 시 금리인하요구권 활용법',
+    path: '/credit-score-rate-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '경제 / 주식',
+    icon: '📉',
+    description: 'KCB·NICE 신용점수를 깎는 행동과 올리는 습관, 승진·이직·신용상승 시 대출 이자를 낮추는 금리인하요구권 절차 정리',
+    keywords: ['신용점수', '신용등급', '금리인하요구권', '대출이자줄이기', 'KCB', 'NICE', '리볼빙', '재테크', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'meeting-minutes-guide',
+    title: '일 잘하는 사람의 회의록 작성법 & 액션아이템 정리 노하우',
+    path: '/meeting-minutes-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: '기초 실무',
+    icon: '🗒️',
+    description: '받아쓰기 회의록에서 벗어나 회의 목적·결정 사항·액션아이템(담당자·기한)으로 정리하는 실무 회의록 구조와 예시',
+    keywords: ['회의록작성법', '액션아이템', '회의록양식', '회의정리', '직장인실무', '신입사원', '업무노하우', '알쓸지식'],
   },
 ];

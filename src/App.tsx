@@ -181,6 +181,15 @@ const OverseasTravelGuidePage = lazy(() =>
 const AiPromptGuidePage = lazy(() =>
   import('./pages/AiPromptGuidePage').then((m) => ({ default: m.AiPromptGuidePage }))
 );
+const MacWindowsGuidePage = lazy(() =>
+  import('./pages/MacWindowsGuidePage').then((m) => ({ default: m.MacWindowsGuidePage }))
+);
+const CreditScoreRateGuidePage = lazy(() =>
+  import('./pages/CreditScoreRateGuidePage').then((m) => ({ default: m.CreditScoreRateGuidePage }))
+);
+const MeetingMinutesGuidePage = lazy(() =>
+  import('./pages/MeetingMinutesGuidePage').then((m) => ({ default: m.MeetingMinutesGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -271,6 +280,9 @@ export default function App() {
             <Route path="health-checkup-guide" element={<HealthCheckupGuidePage />} />
             <Route path="overseas-travel-guide" element={<OverseasTravelGuidePage />} />
             <Route path="ai-prompt-guide" element={<AiPromptGuidePage />} />
+            <Route path="mac-windows-guide" element={<MacWindowsGuidePage />} />
+            <Route path="credit-score-rate-guide" element={<CreditScoreRateGuidePage />} />
+            <Route path="meeting-minutes-guide" element={<MeetingMinutesGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
