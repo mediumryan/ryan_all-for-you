@@ -55,21 +55,6 @@ const EMAIL_EXAMPLES: EmailExample[] = [
   },
 ];
 
-const PRINCIPLES = [
-  {
-    title: '1. 제목만 봐도 목적이 보이게',
-    desc: '[요청], [보고], [공유], [긴급] 같은 말머리를 달고, 마감 기한이 있다면 (~12/28) 형태로 제목 끝에 적어 두세요.',
-  },
-  {
-    title: '2. 첫 문단에 결론부터(두괄식)',
-    desc: '바쁜 실무자는 메일 첫 3줄만 읽고 중요도를 판단합니다. 배경 설명보다 "무엇을 요청/보고하는지"를 먼저 쓰세요.',
-  },
-  {
-    title: '3. 메일 보내기 전 3가지 체크',
-    desc: '첨부파일 누락 여부, 참조(CC) 대상 확인, 파일명 날짜·버전 표기(예: 제안서_v2_261226.pdf)를 마지막으로 확인하세요.',
-  },
-];
-
 export const BusinessEmailTemplatesPage = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
@@ -87,41 +72,46 @@ export const BusinessEmailTemplatesPage = () => {
           <KnowledgeBreadcrumb subCategory="기초 실무" title="비즈니스 이메일 & 두괄식 보고서 작성법" />
           <header className="border-b border-slate-100 pb-5 dark:border-slate-800">
             <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
-              BUSINESS EMAIL &amp; REPORT WRITING • 읽는 시간 약 4분
+              BUSINESS EMAIL &amp; REPORT WRITING • 읽는 시간 약 5분
             </span>
             <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
               비즈니스 이메일 &amp; 두괄식 보고서 작성법
             </h1>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              직장에서 가장 자주 마주치는 자료 요청, 일정 조율, 리마인드, 정중한 거절, 그리고 상사 보고까지—읽는 사람의 시간을 아껴주고 일 잘하는 인상을 남기는 메일 작성 원칙과 실전 예시를 정리했습니다.
+            <p className="mt-2 text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+              메신저가 아무리 활발해진 시대라도, 중요한 계약 조건이나 외부 협조 요청, 공식 보고는 여전히 이메일로 오갑니다. 이메일은 단순한 인사치레가 아니라 나중에 책임 소재와 합의 내용을 증명하는 공식 기록이기 때문입니다. 그럼에도 사회초년생이나 바쁜 실무자 중에는 무엇을 원하는지 끝까지 읽어야 알 수 있는 장문의 메일을 보내거나, 정작 중요한 마감 기한을 빠뜨려 불필요한 왕복 연락을 만드는 경우가 많습니다. 읽는 사람의 시간을 아껴주고 "일 잘한다"는 신뢰를 주는 비즈니스 이메일과 두괄식 보고서 작성의 핵심 원리를 정리했습니다.
             </p>
           </header>
         </div>
 
         {/* 1. 기본 원칙 */}
-        <section className="space-y-3">
+        <section className="space-y-3.5">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            1. 호감과 신뢰를 얻는 업무 메일 3원칙
+            1. 호감과 신뢰를 얻는 업무 메일 3가지 핵심 원칙
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            {PRINCIPLES.map((p) => (
-              <div
-                key={p.title}
-                className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40 space-y-1.5"
-              >
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white">{p.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">{p.desc}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            좋은 업무 메일의 출발점은 '제목만 보고도 열어볼지 말지, 언제까지 답해야 할지 판단할 수 있는가'입니다. 하루에 수십 통씩 메일을 받는 팀장이나 거래처 담당자는 제목을 1초 만에 훑고 우선순위를 정합니다. 제목 맨 앞에 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">[요청]</code>, <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">[보고]</code>, <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">[공유]</code> 같은 말머리를 달아 메일의 성격을 먼저 알리고, 회신이 필요한 건이라면 제목 끝에 <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">(~12/28 15시까지)</code>처럼 마감 시한을 함께 적어두면 상대방이 일정을 놓칠 확률이 크게 줄어듭니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            본문을 쓸 때는 철저하게 '두괄식' 구조를 지켜야 합니다. 일기나 소설처럼 배경 설명과 경위를 구구절절 늘어놓다가 마지막 줄에 가서야 "그래서 자료 좀 부탁드립니다"라고 쓰면, 바쁜 실무자는 앞부분만 읽다가 요점을 놓치기 쉽습니다. 인사말 바로 다음 첫 문단에는 반드시 "무엇 때문에 메일을 보냈는지(목적)"와 "상대방이 해 주어야 할 일(결론)"을 먼저 배치하세요. 세부 일정이나 참고 자료는 그 아래에 번호(1, 2, 3)나 글머리 기호(•)로 끊어 적어야 스마트폰 화면에서도 한눈에 들어옵니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            마지막으로 '보내기' 버튼을 누르기 전 10초만 투자해 세 가지를 점검하세요. 첫째, 본문에 "첨부파일 확인 부탁드립니다"라고 써놓고 파일을 빠뜨리지 않았는지 확인합니다. 둘째, 받는 사람(To)과 참조(CC)가 올바른지 살펴봅니다. 실무에서 답변이나 결정을 내려야 하는 핵심 당사자는 '받는 사람'에, 진행 상황을 알고만 있으면 되는 유관 부서나 상사는 '참조'에 넣는 것이 원칙입니다. 셋째, 첨부 파일명에 버전과 날짜(예: <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs dark:bg-slate-800">제안서_v2_261228.pdf</code>)를 명확히 표기해 상대방 PC에 저장되었을 때 다른 파일과 섞이지 않도록 배려하는 것이 좋습니다.
+          </p>
         </section>
 
         {/* 2. 상황별 실전 예시 */}
         <section className="space-y-4">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            2. 상황별 바로 참고하는 실무 메일 예시 5선
+            2. 상황별 실무 메일 작성 전략 &amp; 바로 쓰는 예문 5선
           </h2>
-          <div className="space-y-4">
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            직장에서 가장 자주 부딪히는 다섯 가지 상황—자료 요청, 일정 조율, 답변 독촉, 정중한 거절, 그리고 상사 보고—에는 각각 상대방의 부담을 줄이면서 원하는 답을 빠르게 이끌어내는 요령이 있습니다. 예를 들어 미팅 일정을 잡을 때 "언제 시간이 되시나요?"라고 막연하게 물으면 상대가 달력을 보고 답장하고 다시 조율하느라 메일이 서너 번 오가게 됩니다. 반면 2~3개의 구체적인 후보 시간대를 먼저 제시하면 상대방은 그중 하나를 고르기만 하면 되므로 단 한 번의 회신으로 일정이 확정됩니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            회신이 늦어져 리마인드 메일을 보낼 때도 감정적으로 "왜 아직 답이 없나요?"라는 뉘앙스를 풍기기보다, "거래처와의 후속 일정 조율을 위해 수요일까지 확인이 필요하다"는 식으로 업무상의 이유를 정중히 설명하는 편이 훨씬 협조를 얻기 쉽습니다. 거절할 때 역시 단순히 불가 통보로 끝내기보다 현재 집중해야 할 우선 과제를 짧게 언급하고 가능한 대안 일정을 함께 제안하면 관계가 껄끄러워지는 것을 막을 수 있습니다. 아래 예문을 상황에 맞게 복사해 이름과 날짜만 바꿔 활용해 보세요.
+          </p>
+
+          <div className="space-y-4 pt-2">
             {EMAIL_EXAMPLES.map((item) => (
               <div
                 key={item.id}
@@ -160,6 +150,16 @@ export const BusinessEmailTemplatesPage = () => {
               </div>
             ))}
           </div>
+        </section>
+
+        {/* 3. 실수 방지 & 마무리 */}
+        <section className="rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 dark:border-indigo-900/50 dark:bg-indigo-950/20 space-y-2">
+          <h2 className="text-base font-bold text-indigo-900 dark:text-indigo-200">
+            3. 메일 한 통이 나의 업무 평판을 만듭니다
+          </h2>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            비즈니스 이메일에서 완벽한 미사여구나 화려한 문장은 필요하지 않습니다. 오히려 상대방이 "이 사람이 나에게 무엇을 원하는지", "언제까지 무엇을 해 주면 되는지"를 10초 안에 파악할 수 있도록 배려하는 명료함이 최고의 문장력입니다. 오늘 보내는 메일부터 제목에 말머리와 기한을 달고, 첫 문단에 결론을 적는 두괄식 습관을 적용해 보세요. 불필요한 확인 전화와 재질문이 사라지면서 업무 전체의 속도가 한결 매끄러워질 것입니다.
+          </p>
         </section>
       </article>
 

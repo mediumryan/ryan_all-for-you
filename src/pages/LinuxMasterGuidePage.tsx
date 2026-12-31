@@ -2,46 +2,6 @@ import { AdBanner } from '../components/common/AdBanner';
 import { ToolGuideArticle } from '../components/common/ToolGuideArticle';
 import { KnowledgeBreadcrumb } from '../components/common/KnowledgeBreadcrumb';
 
-const BEGINNER_TIPS = [
-  {
-    title: '파일·디렉토리 기본 탐색 (ls · cd · pwd · find)',
-    desc: 'ls -la로 숨김 파일과 권한까지 보고, cd -로 방금 전 폴더로 즉시 돌아갑니다. 파일을 찾을 때는 find . -name "*.log"처럼 패턴 검색을 활용하세요.',
-  },
-  {
-    title: '권한과 소유자 이해하기 (chmod · chown · sudo)',
-    desc: '리눅스 파일 권한은 읽기(r=4)·쓰기(w=2)·실행(x=1) 조합입니다. 스크립트를 실행 가능하게 만들 때는 chmod +x script.sh, 관리자 권한 실행은 sudo를 씁니다.',
-  },
-  {
-    title: '터미널 히스토리 역검색 (Ctrl + R)',
-    desc: '예전에 쳤던 긴 명령어를 위 방향키로 수십 번 찾지 말고, Ctrl + R을 누른 뒤 키워드 몇 글자만 입력하면 가장 최근 일치 명령어를 바로 불러옵니다.',
-  },
-  {
-    title: '배포판별 패키지 관리 (apt · dnf · pacman)',
-    desc: 'Ubuntu/Debian 계열은 sudo apt update && sudo apt install, RedHat/Fedora 계열은 dnf를 통해 검증된 저장소에서 소프트웨어를 안전하게 설치·업데이트합니다.',
-  },
-];
-
-const ADVANCED_TOOLS = [
-  {
-    badge: '유닉스 철학의 꽃',
-    name: '파이프(|) & 텍스트 스트림 조합 (grep · awk · fzf)',
-    detail:
-      '작고 명확한 명령어 여러 개를 파이프(|)로 연결해 강력한 자동화를 만듭니다. 예를 들어 "cat access.log | grep 500 | wc -l" 한 줄로 서버 500 에러 건수를 즉시 세고, 모던 도구인 ripgrep(rg)과 fzf를 쓰면 수만 줄 코드·로그를 0.1초 만에 대화형으로 필터링합니다.',
-  },
-  {
-    badge: '원격 서버 & 세션 유지',
-    name: 'SSH 키 인증(~/.ssh/config) & tmux 화면 분할',
-    detail:
-      '매번 비밀번호와 IP를 치는 대신 공개키 등록(ssh-copy-id)과 ~/.ssh/config 별칭 설정으로 "ssh prod" 한 줄에 접속합니다. 서버 안에서 tmux를 켜두면 네트워크가 끊겨도 작업 세션이 살아남고, 한 화면을 여러 창으로 쪼개 로그 모니터링과 작업을 동시에 할 수 있습니다.',
-  },
-  {
-    badge: '백그라운드 & 스케줄링',
-    name: 'systemd 서비스 관리 & cron 정기 자동화',
-    detail:
-      '실행 중인 백그라운드 데몬 상태 확인과 재시작은 systemctl status/restart와 journalctl -f로 통합 관리하며, 매일 새벽 백업이나 정리 스크립트는 crontab(또는 systemd timer)에 등록해 무인으로 자동 실행합니다.',
-  },
-];
-
 export const LinuxMasterGuidePage = () => {
   return (
     <div className="space-y-8">
@@ -50,82 +10,79 @@ export const LinuxMasterGuidePage = () => {
           <KnowledgeBreadcrumb subCategory="Linux" title="Linux 탄생 철학·필수 명령어·고급 생산성" />
           <header className="border-b border-slate-100 pb-5 dark:border-slate-800">
             <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-              LINUX MASTER GUIDE • 읽는 시간 약 5분
+              LINUX MASTER GUIDE • 읽는 시간 약 7분
             </span>
             <h1 className="mt-1 text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">
               Linux 완벽 정리: 탄생 철학부터 필수 명령어·고급 생산성까지
             </h1>
-            <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              클라우드 서버, 안드로이드 스마트폰, 슈퍼컴퓨터, 그리고 도커 컨테이너까지 현대 IT 인프라의 심장을 움직이는 운영체제 Linux. 1991년 대학생의 취미 프로젝트에서 시작된 기원과 철학부터 실무 명령어, 고급 터미널 생산성 기술까지 정리했습니다.
+            <p className="mt-3 text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-7">
+              우리가 매일 사용하는 웹사이트와 클라우드 서버, 손안의 안드로이드 스마트폰, 세계 최고 성능의 슈퍼컴퓨터, 그리고 도커(Docker) 컨테이너까지 현대 IT 인프라의 심장을 움직이는 운영체제는 단연 <strong>Linux</strong>입니다. 데스크톱 시장에서는 Windows나 macOS에 비해 낯설게 느껴질 수 있지만, 개발과 서버 운영의 세계에 발을 들이는 순간 Linux의 원리를 이해하는 것은 선택이 아닌 필수가 됩니다. 1991년 한 대학생의 취미 프로젝트에서 시작된 Linux의 철학부터 실무에서 바로 쓰는 기본기, 그리고 터미널 생산성을 극대화하는 고급 기술까지 깊이 있게 정리했습니다.
             </p>
           </header>
         </div>
 
         {/* 1. 기원과 특징 */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            1. 기원과 특징: 1991년 토르발스의 커널과 GNU 오픈소스 정신
+        <section className="space-y-4">
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            1. 1991년 대학생의 취미에서 현대 IT의 심장으로: Linux의 기원과 철학
           </h2>
-          <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-800/40 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-            <p>
-              <strong>기원:</strong> 1991년 핀란드 헬싱키 대학의 학생 <strong>리누스 토르발스(Linus Torvalds)</strong>가 유닉스 호환 운영체제 커널을 직접 만들어 인터넷에 소스코드를 공개한 것이 시작입니다. 이 커널이 리처드 스톨만의 <strong>GNU 프로젝트</strong>(컴파일러·쉘·기본 유틸리티)와 결합하면서 완전한 무료 오픈소스 운영체제(GNU/Linux)가 되었고, 오늘날 <strong>Ubuntu, Debian, Fedora, Arch</strong> 같은 다양한 배포판으로 발전했습니다.
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div className="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700">
-                <div className="font-bold text-slate-900 dark:text-white">모든 것은 파일이다</div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">일반 문서뿐 아니라 하드디스크, 키보드, 프로세스 정보(/proc)까지 파일처럼 다룹니다.</p>
-              </div>
-              <div className="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700">
-                <div className="font-bold text-slate-900 dark:text-white">단일 루트(/) 트리</div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">C:\, D:\ 구분 없이 최상위 루트(/) 아래에 모든 디스크와 장치가 마운트됩니다.</p>
-              </div>
-              <div className="rounded-xl bg-white dark:bg-slate-900 p-3.5 border border-slate-200 dark:border-slate-700">
-                <div className="font-bold text-slate-900 dark:text-white">다중 사용자 &amp; 경량성</div>
-                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">GUI 없이 CLI만으로도 가볍고 안정적으로 돌아가 서버·클라우드 표준이 되었습니다.</p>
-              </div>
-            </div>
-          </div>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            Linux의 역사는 1991년 핀란드 헬싱키 대학교의 학생이었던 <strong>리누스 토르발스(Linus Torvalds)</strong>가 &ldquo;단지 취미로 작은 유닉스 호환 커널을 만들고 있다&rdquo;며 인터넷 뉴스그룹에 소스코드를 공개하면서 시작되었습니다. 마침 당시 리처드 스톨만이 이끌던 <strong>GNU 프로젝트</strong>는 컴파일러와 쉘, 기본 유틸리티를 모두 무료 오픈소스로 개발해 두었지만 정작 핵심 커널이 부족한 상태였습니다. 토르발스의 커널과 GNU의 도구가 결합하면서 완전한 무료 오픈소스 운영체제(GNU/Linux)가 탄생했고, 이후 전 세계 개발자들의 기여를 받아 <strong>Ubuntu, Debian, Fedora, Arch</strong> 같은 수많은 배포판으로 발전하게 됩니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            Linux가 서버와 클라우드의 절대 표준이 된 비결은 명확한 설계 철학에 있습니다. 첫째는 <strong>&lsquo;모든 것은 파일이다(Everything is a file)&rsquo;</strong>라는 원칙입니다. 일반 텍스트 문서나 사진뿐만 아니라 하드디스크, 키보드, 심지어 현재 실행 중인 프로세스 상태(<code>/proc</code>)까지 모두 파일처럼 읽고 쓸 수 있도록 추상화되어 있어 자동화가 매우 쉽습니다. 둘째는 Windows처럼 <code>C:\</code>, <code>D:\</code>로 나뉘지 않고 최상위 <strong>단일 루트(<code>/</code>) 트리</strong> 아래에 모든 디스크와 장치를 마운트해 일관된 경로 체계를 유지한다는 점입니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            또한 그래픽 화면(GUI) 없이 가벼운 텍스트 명령줄(CLI)만으로도 수년간 재부팅 없이 안정적으로 동작하는 경량성과 철저한 다중 사용자 권한 모델 덕분에, 비용과 안정성이 생명인 데이터센터와 클라우드 환경에서 대체 불가능한 지위를 차지하고 있습니다.
+          </p>
         </section>
 
         {/* 2. 단계별 사용 꿀팁 */}
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            2. 입문자가 반드시 익혀야 할 Linux 기본기 4가지
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            2. 검은 화면이 두렵지 않게 되는 Linux 기본기 4단계
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {BEGINNER_TIPS.map((tip) => (
-              <div
-                key={tip.title}
-                className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900 space-y-2"
-              >
-                <h3 className="text-sm sm:text-base font-bold text-emerald-700 dark:text-emerald-400">{tip.title}</h3>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{tip.desc}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            Linux 터미널을 처음 열면 깜빡이는 커서 앞에서 막막해지기 쉽습니다. 하지만 수백 개의 명령어를 모두 외울 필요는 없습니다. 실무의 80%를 차지하는 네 가지 기본기만 정확히 이해하면 검은 화면이 오히려 마우스보다 훨씬 편해집니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            첫째는 <strong>파일·디렉토리 탐색과 검색</strong>입니다. 현재 위치를 확인하는 <code>pwd</code>, 숨김 파일(<code>.</code>으로 시작하는 파일)과 권한까지 한눈에 보는 <code>ls -la</code>, 그리고 방금 작업하던 직전 폴더로 단숨에 되돌아가는 <code>cd -</code>는 매일 수십 번씩 쓰는 필수 조합입니다. 특정 폴더 아래에서 원하는 파일을 찾을 때는 <code>find . -name &quot;*.log&quot;</code>처럼 패턴을 지정해 즉시 찾아낼 수 있습니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            둘째는 <strong>권한과 소유자 개념</strong>입니다. 입문자가 가장 자주 겪는 에러가 &ldquo;Permission denied&rdquo;인데, 이때 급한 마음에 <code>chmod 777</code>을 남발하는 것은 보안상 매우 위험한 습관입니다. Linux 파일 권한은 읽기(<code>r=4</code>), 쓰기(<code>w=2</code>), 실행(<code>x=1</code>)의 합으로 소유자·그룹·기타 사용자 권한을 각각 표현합니다. 내가 만든 쉘 스크립트를 실행 가능하게 만들 때는 <code>chmod +x script.sh</code>만 주면 충분하며, 시스템 설정을 바꿀 때만 일시적으로 관리자 권한을 빌리는 <code>sudo</code>를 사용하는 것이 정석입니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            셋째는 터미널 작업 속도를 두 배로 올려주는 <strong>히스토리 역검색(<code>Ctrl + R</code>)</strong>입니다. 예전에 입력했던 긴 도커 명령어나 서버 접속 명령어를 찾으려고 위쪽 방향키를 수십 번 누르는 대신, <code>Ctrl + R</code>을 누르고 기억나는 키워드 몇 글자만 입력해 보세요. 가장 최근에 일치했던 명령어가 즉시 나타나며, 한 번 더 <code>Ctrl + R</code>을 누르면 그 이전 기록으로 거슬러 올라갑니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            넷째는 <strong>배포판별 패키지 관리</strong>입니다. Linux에서는 인터넷에서 설치 파일을 직접 내려받지 않고 검증된 공식 저장소를 이용합니다. Ubuntu나 Debian 계열에서는 <code>sudo apt update &amp;&amp; sudo apt install 패키지명</code>으로, RedHat·Fedora 계열은 <code>dnf</code>, Arch 계열은 <code>pacman</code>으로 소프트웨어와 의존성 라이브러리를 안전하게 설치하고 최신 보안 패치를 유지합니다.
+          </p>
         </section>
 
         {/* 3. 생산성 고급 기술 */}
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-            3. 실무·개발 생산성을 극대화하는 고급 기술 3선
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            3. 실무·개발 생산성을 극대화하는 고급 기술: 파이프·SSH/tmux·systemd
           </h2>
-          <div className="space-y-3.5">
-            {ADVANCED_TOOLS.map((tool) => (
-              <div
-                key={tool.name}
-                className="rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20 space-y-2"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[11px] font-bold text-white">
-                    {tool.badge}
-                  </span>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">{tool.name}</h3>
-                </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{tool.detail}</p>
-              </div>
-            ))}
-          </div>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            기본 명령어가 손에 익었다면 이제 유닉스·Linux 철학의 꽃이라 불리는 고급 기술들을 조합할 차례입니다. 가장 먼저 익혀야 할 것은 <strong>파이프(<code>|</code>)와 텍스트 스트림 조합</strong>입니다. Linux 명령어들은 각자 한 가지 작은 일만 아주 잘하도록 설계되어 있고, 파이프 기호로 앞 명령어의 출력을 뒤 명령어의 입력으로 넘겨줄 수 있습니다. 예를 들어 <code>cat access.log | grep 500 | wc -l</code>이라는 짧은 한 줄만 입력해도 수십만 줄의 서버 로그에서 500 에러가 몇 건 발생했는지 1초 만에 집계합니다. 여기에 Rust로 작성된 초고속 검색기 <strong>ripgrep(<code>rg</code>)</strong>과 대화형 퍼지 파인더 <strong><code>fzf</code></strong>를 결합하면 방대한 코드베이스나 로그 파일도 0.1초 만에 원하는 지점으로 필터링해 낼 수 있습니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            원격 서버를 다룬다면 <strong>SSH 키 인증과 <code>tmux</code></strong>는 선택이 아닌 필수입니다. 매번 서버 IP와 비밀번호를 입력하는 대신 공개키를 등록(<code>ssh-copy-id</code>)하고 내 PC의 <code>~/.ssh/config</code> 파일에 별칭을 적어두면, 터미널에 <code>ssh prod</code> 단 두 단어만 쳐서 즉시 접속할 수 있습니다. 서버에 들어간 뒤에는 반드시 <strong><code>tmux</code></strong> 세션을 켜고 작업하세요. 카페 와이파이가 잠시 끊기거나 노트북 덮개를 닫더라도 서버 안의 작업 세션은 안전하게 살아남으며, 한 화면을 여러 창으로 분할해 한쪽에서는 실시간 로그를 보고 다른 쪽에서는 코드를 수정하는 쾌적한 멀티태스킹이 가능합니다.
+          </p>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            마지막으로 백그라운드 서비스 관리와 정기 자동화입니다. 웹 서버나 데이터베이스처럼 24시간 돌아가야 하는 데몬 프로그램은 <strong><code>systemd</code></strong>가 총괄합니다. <code>systemctl status nginx</code>로 상태를 확인하고 <code>systemctl restart</code>로 재시작하며, <code>journalctl -f</code>로 실시간 통합 로그를 추적할 수 있습니다. 또한 매일 새벽 3시에 데이터베이스를 백업하거나 오래된 로그를 지우는 반복 작업은 <code>crontab -e</code>(또는 systemd timer)에 한 줄만 등록해 두면 사람이 개입하지 않아도 정해진 시각에 정확하게 실행됩니다.
+          </p>
+        </section>
+
+        {/* 4. 맺음말 */}
+        <section className="space-y-3 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5 dark:border-emerald-900/50 dark:bg-emerald-950/20">
+          <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            4. 마치며: 명령어 암기보다 중요한 &lsquo;원리&rsquo;의 이해
+          </h2>
+          <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-7">
+            Linux를 잘 다룬다는 것은 두꺼운 명령어 사전을 통째로 외우는 것이 아닙니다. 모든 것이 파일로 연결되어 있고, 작은 도구들을 파이프로 엮어 원하는 결과를 만들어 낸다는 핵심 원리를 이해하는 데 있습니다. 처음에는 <code>ls</code>, <code>cd</code>, <code>Ctrl + R</code>부터 가볍게 시작해 점차 <code>grep</code>과 <code>tmux</code>, <code>systemctl</code>로 영역을 넓혀보세요. 어느 순간 마우스 클릭보다 몇 배는 빠르고 정교하게 시스템을 제어하는 즐거움을 느끼게 될 것입니다.
+          </p>
         </section>
       </article>
 
