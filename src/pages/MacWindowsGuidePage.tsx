@@ -46,7 +46,7 @@ export const MacWindowsGuidePage = () => {
     <div className="space-y-8">
       <article className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-8">
         <div>
-          <KnowledgeBreadcrumb subCategory="PC·맥·생산성" title="Windows vs macOS 차이점 & 맥 입문 상식" />
+          <KnowledgeBreadcrumb subCategory="Mac" title="Windows vs macOS 차이점 & 맥 입문 상식" />
           <header className="border-b border-slate-100 pb-5 dark:border-slate-800">
             <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">
               MACOS &amp; PRODUCTIVITY BASICS • 읽는 시간 약 4분

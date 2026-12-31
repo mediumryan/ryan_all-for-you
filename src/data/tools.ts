@@ -4,7 +4,7 @@ import { getStatutoryRates } from './statutoryRegistry';
 const STATUTORY = getStatutoryRates();
 const MINIMUM_WAGE_LABEL = `${STATUTORY.year}년 최저시급(${STATUTORY.minimumWage.hourly.toLocaleString()}원)`;
 
-export type KnowledgeSubCategory = '경제 / 주식' | '기초 실무' | '생활 상식' | '디지털 상식' | 'PC·맥·생산성';
+export type KnowledgeSubCategory = '경제 / 주식' | '기초 실무' | '생활 상식' | '디지털 상식' | 'Windows' | 'Mac' | 'Linux';
 
 export interface ToolItem {
   id: string;
@@ -29,7 +29,9 @@ export const KNOWLEDGE_SUBCATEGORIES: {
   { key: '기초 실무', label: '기초 실무', icon: '💻', description: '엑셀, 비즈니스 이메일, 지출증빙, 근로계약·급여명세서, 보고서' },
   { key: '생활 상식', label: '생활 상식', icon: '🌿', description: '건강·보험·소비·생활 속 알아두면 쓸모있는 실용 상식' },
   { key: '디지털 상식', label: '디지털 상식', icon: '🔐', description: '보안·피싱 예방, IT 활용 팁, 디지털 리터러시 상식' },
-  { key: 'PC·맥·생산성', label: 'PC·맥·생산성', icon: '🖥️', description: 'Mac/Windows 활용 팁, 생산성 도구, 노션·구글시트 노하우' },
+  { key: 'Windows', label: 'Windows', icon: '🪟', description: '윈도우 기원·구조, 실전 단축키, PowerToys·winget·WSL2' },
+  { key: 'Mac', label: 'Mac', icon: '🍎', description: 'macOS 유닉스 기원, 입문·단축키 팁, Homebrew·Raycast 자동화' },
+  { key: 'Linux', label: 'Linux', icon: '🐧', description: '리눅스 탄생과 철학, 필수 CLI·권한, SSH·tmux·파이프라인' },
 ];
 
 export interface ToolCategory {
@@ -794,10 +796,46 @@ export const ALL_TOOLS: ToolItem[] = [
     path: '/mac-windows-guide',
     category: 'knowledge',
     categoryLabel: '알쓸지식',
-    subCategory: 'PC·맥·생산성',
-    icon: '🖥️',
+    subCategory: 'Mac',
+    icon: '🍎',
     description: 'Ctrl vs Command 키 매핑, 창 닫기·완전 종료 차이, 앱 삭제 시 ~/Library 찌꺼기 정리와 맥 필수 단축키 정리',
     keywords: ['맥북입문', 'macOS단축키', '맥앱삭제', 'Windows차이', 'Command키', '생산성팁', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'windows-master-guide',
+    title: 'Windows 완벽 정리: 역사와 특징부터 입문 꿀팁·고급 생산성까지',
+    path: '/windows-master-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: 'Windows',
+    icon: '🪟',
+    description: 'MS-DOS·NT 커널 기원, Win+V·가상데스크톱 실전 팁, PowerToys·winget·WSL2 고급 생산성 기술까지 단계별 정리',
+    keywords: ['윈도우', 'Windows11', '윈도우단축키', 'PowerToys', 'winget', 'WSL2', '윈도우역사', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'mac-master-guide',
+    title: 'macOS 완벽 정리: 유닉스 기원부터 실전 꿀팁·고급 생산성까지',
+    path: '/mac-master-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: 'Mac',
+    icon: '🍏',
+    description: 'NeXTSTEP·Darwin 유닉스 기원, Spotlight·미리보기 활용법, Homebrew·Raycast·단축어 자동화 고급 팁 정리',
+    keywords: ['macOS', '맥북활용법', 'Homebrew', 'Raycast', '맥단축어', '유닉스', '생산성', '알쓸지식'],
+    isHot: true,
+  },
+  {
+    id: 'linux-master-guide',
+    title: 'Linux 완벽 정리: 탄생 철학부터 필수 명령어·고급 생산성까지',
+    path: '/linux-master-guide',
+    category: 'knowledge',
+    categoryLabel: '알쓸지식',
+    subCategory: 'Linux',
+    icon: '🐧',
+    description: '1991년 커널 탄생과 GNU 철학, 파일 권한·패키지 관리 기초, 파이프·SSH·tmux·systemd 고급 생산성 기술 정리',
+    keywords: ['리눅스', 'Linux', '우분투', '리눅스명령어', 'SSH', 'tmux', '파이프라인', '개발자상식', '알쓸지식'],
     isHot: true,
   },
   {
