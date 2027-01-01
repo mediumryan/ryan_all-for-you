@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 
 interface BrandLogoProps {
   className?: string;
@@ -11,6 +12,9 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
   iconSize = 'md',
   showText = true,
 }) => {
+  const { pathname } = useLocation();
+  const isJa = pathname === '/ja' || pathname.startsWith('/ja/');
+
   const sizeMap = {
     sm: 'w-7 h-7',
     md: 'w-9 h-9',
@@ -75,7 +79,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             </span>
           </div>
           <span className="text-[10px] font-medium text-slate-400 dark:text-slate-500 leading-none">
-            올인원 필수 웹 툴킷
+            {isJa ? 'オールインワン便利ツール' : '올인원 필수 웹 툴킷'}
           </span>
         </div>
       )}

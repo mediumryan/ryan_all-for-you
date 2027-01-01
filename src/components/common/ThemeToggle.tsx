@@ -1,8 +1,11 @@
 import { useState, useRef, useEffect, type ReactNode } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useTheme, type Theme } from '../../context/ThemeContext';
 
 export const ThemeToggle = () => {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const { pathname } = useLocation();
+  const isJa = pathname === '/ja' || pathname.startsWith('/ja/');
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -31,7 +34,7 @@ export const ThemeToggle = () => {
   const options: { value: Theme; label: string; icon: ReactNode }[] = [
     {
       value: 'light',
-      label: '라이트 모드',
+      label: isJa ? 'ライト' : '라이트 모드',
       icon: (
         <svg className="w-4 h-4 text-amber-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -45,7 +48,7 @@ export const ThemeToggle = () => {
     },
     {
       value: 'dark',
-      label: '다크 모드',
+      label: isJa ? 'ダーク' : '다크 모드',
       icon: (
         <svg className="w-4 h-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -59,7 +62,7 @@ export const ThemeToggle = () => {
     },
     {
       value: 'system',
-      label: '시스템 설정',
+      label: isJa ? 'システム' : '시스템 설정',
       icon: (
         <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path
@@ -78,7 +81,7 @@ export const ThemeToggle = () => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        aria-label="화면 테마 설정"
+        aria-label={isJa ? '表示テーマ設定' : '화면 테마 설정'}
         aria-expanded={isOpen}
         aria-haspopup="true"
         className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
