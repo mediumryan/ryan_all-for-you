@@ -208,6 +208,15 @@ const WindowsTroubleshootingGuidePage = lazy(() =>
 const LinuxPermissionsSshGuidePage = lazy(() =>
   import('./pages/LinuxPermissionsSshGuidePage').then((m) => ({ default: m.LinuxPermissionsSshGuidePage }))
 );
+const MacHomebrewShellGuidePage = lazy(() =>
+  import('./pages/MacHomebrewShellGuidePage').then((m) => ({ default: m.MacHomebrewShellGuidePage }))
+);
+const BrowserPrivacyExtensionsGuidePage = lazy(() =>
+  import('./pages/BrowserPrivacyExtensionsGuidePage').then((m) => ({ default: m.BrowserPrivacyExtensionsGuidePage }))
+);
+const FileNamingVersionGuidePage = lazy(() =>
+  import('./pages/FileNamingVersionGuidePage').then((m) => ({ default: m.FileNamingVersionGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -323,6 +332,9 @@ export default function App() {
             <Route path="year-end-tax-guide" element={<YearEndTaxGuidePage />} />
             <Route path="windows-troubleshooting-guide" element={<WindowsTroubleshootingGuidePage />} />
             <Route path="linux-permissions-ssh-guide" element={<LinuxPermissionsSshGuidePage />} />
+            <Route path="mac-homebrew-shell-guide" element={<MacHomebrewShellGuidePage />} />
+            <Route path="browser-privacy-extensions-guide" element={<BrowserPrivacyExtensionsGuidePage />} />
+            <Route path="file-naming-version-guide" element={<FileNamingVersionGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
