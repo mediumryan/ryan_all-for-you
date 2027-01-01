@@ -3,14 +3,17 @@ import { useLocation } from 'react-router-dom';
 import { ALL_TOOLS } from '../../data/tools';
 import { GUIDE_ARTICLES } from '../../data/guides';
 import { JA_HUB_META, JA_TOOLS } from '../../data/jaTools';
+import { getStatutoryRates } from '../../data/statutoryRegistry';
 
 const DOMAIN = 'https://afyneed.com';
+/** 사이트 기본 메타 문구의 연도는 법정 수치 레지스트리 적용 연도를 따른다 (prerender-meta.mjs와 동일) */
+const STATUTORY_YEAR = getStatutoryRates().year;
 
 const DEFAULT_TITLE = `All For You - 직장인과 학생을 위한 필수 웹 툴킷 ${ALL_TOOLS.length}종`;
 const DEFAULT_DESC =
-  `급여 실수령액, 2026 실업급여, 퇴근 타이머, 한국 3개년 달력, 프리랜서 3.3%/부가세, 복비·전월세, 스도쿠 등 직장인과 학생을 위한 ${ALL_TOOLS.length}가지 무료 웹 도구 모음.`;
+  `급여 실수령액, ${STATUTORY_YEAR} 실업급여, 퇴근 타이머, 한국 3개년 달력, 프리랜서 3.3%/부가세, 복비·전월세, 스도쿠 등 직장인과 학생을 위한 ${ALL_TOOLS.length}가지 무료 웹 도구 모음.`;
 const DEFAULT_KEYWORDS =
-  '디지털시계, 뽀모도로타이머, 디데이계산기, 2026공휴일, 글자수세기, 바이트계산기, 월급실수령액계산기, 실업급여계산기, 퇴근타이머, All For You';
+  `디지털시계, 뽀모도로타이머, 디데이계산기, ${STATUTORY_YEAR}공휴일, 글자수세기, 바이트계산기, 월급실수령액계산기, 실업급여계산기, 퇴근타이머, All For You`;
 
 export const SEO = () => {
   const location = useLocation();
@@ -57,7 +60,7 @@ export const SEO = () => {
       description = '알아두면 쓸모있는 모든 지식은 여기에! 경제·주식 기초와 직장인 기초 실무 노하우를 카테고리별로 모아보세요.';
     } else if (pathname === '/guides') {
       title = '직장인·학생 실전 생활 & 금융 가이드 | All For You';
-      description = '2026 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.';
+      description = `${STATUTORY_YEAR} 급여 실수령액, 실업급여, 연말정산 카드 황금비율, 청약 가점, 근로기준법 연차·퇴직금, 해외여행 환전 절약 가이드를 확인하세요.`;
     } else if (pathname === '/about') {
       title = '서비스 소개 및 법령 검증 원칙 | All For You';
       description = 'All For You의 100% 로컬 프라이버시 원칙과 대한민국 법령·고시 정기 검증 체계를 소개합니다.';

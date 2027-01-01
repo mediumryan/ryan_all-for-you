@@ -69,7 +69,7 @@ export const Home = () => {
           {/* 추천 인기 검색어 칩 */}
           <div className="mt-3.5 flex flex-wrap items-center gap-1.5">
             <span className="text-xs font-medium text-indigo-200 mr-1">인기 검색:</span>
-            {['연차 계산', '월급 실수령액', '사다리 타기', '점심 룰렛', '학점 계산', '이미지 압축', '2026 공휴일', 'QR 코드'].map((keyword) => (
+            {['연차 계산', '월급 실수령액', '사다리 타기', '점심 룰렛', '학점 계산', '이미지 압축', `${statutory.year} 공휴일`, 'QR 코드'].map((keyword) => (
               <button
                 key={keyword}
                 type="button"
@@ -265,7 +265,7 @@ export const Home = () => {
         <div className="pt-2 flex flex-wrap items-center gap-2 text-xs">
           <span className="font-bold text-slate-700 dark:text-slate-200">추천 읽을거리:</span>
           <Link to="/guides/2026-salary-and-tax-guide" className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
-            2026 월급 실수령액 & 절세 가이드
+            {statutory.year} 월급 실수령액 & 절세 가이드
           </Link>
           <Link to="/guides/unemployment-benefit-checklist" className="rounded-lg bg-indigo-50 px-3 py-1 font-semibold text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300">
             실업급여 수급 조건 총정리

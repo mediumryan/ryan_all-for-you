@@ -411,8 +411,8 @@ export const ALL_TOOLS: ToolItem[] = [
     category: 'utility',
     categoryLabel: '생활 & 편의',
     icon: '🏖️',
-    description: '2026/2027 대체공휴일 포함 법정공휴일 총정리 및 황금연휴 연차 전략 가이드',
-    keywords: ['공휴일', '2026공휴일', '2026 공휴일', '대체공휴일', '황금연휴', '연휴', '빨간날'],
+    description: `${STATUTORY.year - 1}/${STATUTORY.year} 대체공휴일 포함 법정공휴일 총정리 및 황금연휴 연차 전략 가이드`,
+    keywords: ['공휴일', `${STATUTORY.year}공휴일`, `${STATUTORY.year} 공휴일`, `${STATUTORY.year - 1}공휴일`, '대체공휴일', '황금연휴', '연휴', '빨간날'],
   },
   {
     id: 'image-compressor',
@@ -475,7 +475,7 @@ export const ALL_TOOLS: ToolItem[] = [
     categoryLabel: '생활 & 편의',
     icon: '📆',
     description: '올해 기준 작년·올해·내년 3개년 한국 달력(월간/12개월 보기), 공휴일 표기 및 기간 내 영업일(평일) 계산',
-    keywords: ['달력', '한국달력', '2026달력', '2027달력', '연간달력', '영업일계산', '평일계산', '공휴일달력', '캘린더'],
+    keywords: ['달력', '한국달력', `${STATUTORY.year - 1}달력`, `${STATUTORY.year}달력`, '연간달력', '영업일계산', '평일계산', '공휴일달력', '캘린더'],
     isHot: true,
   },
   {

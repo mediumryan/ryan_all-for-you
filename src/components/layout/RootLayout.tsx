@@ -5,6 +5,10 @@ import { AdBanner } from '../common/AdBanner';
 import { SEO } from '../common/SEO';
 import { ALL_TOOLS } from '../../data/tools';
 import { JA_TOOLS } from '../../data/jaTools';
+import { getStatutoryRates } from '../../data/statutoryRegistry';
+
+/** 사이드바 가이드 라벨의 연도는 법정 수치 레지스트리 적용 연도를 따른다 */
+const STATUTORY_YEAR = getStatutoryRates().year;
 
 export const RootLayout = () => {
   const hotTools = ALL_TOOLS.filter((t) => t.isHot).slice(0, 8);
@@ -31,7 +35,7 @@ export const RootLayout = () => {
                 <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                   <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                     <span>🇯🇵 日本語ツール</span>
-                    <span className="text-[10px] text-slate-400">5</span>
+                    <span className="text-[10px] text-slate-400">{JA_TOOLS.length}</span>
                   </h3>
                   <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
                     {JA_TOOLS.map((tool) => (
@@ -103,12 +107,12 @@ export const RootLayout = () => {
                 <ul className="mt-3 space-y-2.5 text-xs text-slate-600 dark:text-slate-400">
                   <li>
                     <Link to="/guides/2026-salary-and-tax-guide" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
-                      2026 월급 실수령액 & 4대 보험 절세 가이드
+                      {STATUTORY_YEAR} 월급 실수령액 & 4대 보험 절세 가이드
                     </Link>
                   </li>
                   <li>
                     <Link to="/guides/unemployment-benefit-checklist" className="block hover:text-indigo-600 dark:hover:text-indigo-400 font-medium leading-snug">
-                      실업급여 수급 조건 & 2026 상·하한액 정리
+                      실업급여 수급 조건 & {STATUTORY_YEAR} 상·하한액 정리
                     </Link>
                   </li>
                   <li>

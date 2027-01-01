@@ -18,6 +18,42 @@ const BENEFIT_RANGE_NOTE =
     ? ` 다만 ${RATES.year}년에는 최저임금 인상으로 하한액이 현행 시행령 상한액을 넘어서, 고용보험법 제46조 제2항에 따라 하한액이 그대로 적용됩니다.`
     : ` 상한액과 하한액의 격차가 좁아 실질적으로 대부분의 8시간 전일제 근로자는 하루 약 ${BENEFIT_MIN_LABEL}원~${BENEFIT_MAX_LABEL}원 구간을 수급하게 됩니다.`;
 
+/**
+ * 연봉 구간별 실수령액 비교표(2026-annual-salary-table)의 4대 보험 공제액은
+ * statutoryRegistry 요율로 계산해 해가 바뀌어도 최신 요율이 자동 반영되게 한다.
+ * (소득세·지방소득세는 간이세액표를 근사한 기존 추정치를 그대로 둔다)
+ */
+const ANNUAL_SALARY_TABLE_SOURCE: { annualLabel: string; monthlyGross: number; incomeTax: number }[] = [
+  { annualLabel: '3,000만원', monthlyGross: 2500000, incomeTax: 64400 },
+  { annualLabel: '4,000만원', monthlyGross: 3333333, incomeTax: 114500 },
+  { annualLabel: '5,000만원', monthlyGross: 4166666, incomeTax: 208000 },
+  { annualLabel: '6,000만원', monthlyGross: 5000000, incomeTax: 334000 },
+  { annualLabel: '8,000만원', monthlyGross: 6666666, incomeTax: 645000 },
+  { annualLabel: '1억원', monthlyGross: 8333333, incomeTax: 1082000 },
+];
+const ANNUAL_SALARY_TABLE_ROWS = ANNUAL_SALARY_TABLE_SOURCE.map(
+  ({ annualLabel, monthlyGross, incomeTax }) => {
+    const taxableIncome = Math.max(0, monthlyGross - RATES.mealNonTaxableLimit);
+    const pensionBase = Math.min(
+      Math.max(taxableIncome, RATES.nationalPension.baseMin),
+      RATES.nationalPension.baseMax
+    );
+    const nationalPension = Math.floor(pensionBase * RATES.nationalPension.employeeRate);
+    const healthInsurance = Math.floor(taxableIncome * RATES.healthInsurance.employeeRate);
+    const longTermCare = Math.floor(healthInsurance * RATES.longTermCare.ratioOfHealthInsurance);
+    const employmentInsurance = Math.floor(taxableIncome * RATES.employmentInsurance.employeeRate);
+    const insuranceTotal = nationalPension + healthInsurance + longTermCare + employmentInsurance;
+    const netSalary = monthlyGross - insuranceTotal - incomeTax;
+    return [
+      annualLabel,
+      `${monthlyGross.toLocaleString()}원`,
+      `${insuranceTotal.toLocaleString()}원`,
+      `${incomeTax.toLocaleString()}원`,
+      `약 ${(Math.floor(netSalary / 1000) * 1000).toLocaleString()}원`,
+    ];
+  }
+);
+
 export interface GuideTable {
   headers: string[];
   rows: string[][];
@@ -258,12 +294,12 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     ],
   },
   {
+    // slug는 기존 공개 URL(/guides/2026-annual-salary-table) 유지를 위해 그대로 둔다 (sitemap.xml과 동일)
     slug: '2026-annual-salary-table',
     category: '직장 & 급여',
-    title: '2026 연봉별 실수령액 비교표(3,000만원~1억원)와 구간별 세금 변화 분석',
-    summary:
-      '연봉 3,000만원부터 1억원까지 비과세 식대 20만원·본인 1인 기준 월 세전 급여, 4대 보험 공제, 예상 월 실수령액을 표로 한눈에 비교하고 구간별 특징을 짚어봅니다.',
-    updatedAt: '2026-12-26',
+    title: `${RATES.year} 연봉별 실수령액 비교표(3,000만원~1억원)와 구간별 세금 변화 분석`,
+    summary: `연봉 3,000만원부터 1억원까지 비과세 식대 ${MEAL_LIMIT_LABEL}만원·본인 1인 기준 월 세전 급여, 4대 보험 공제, 예상 월 실수령액을 표로 한눈에 비교하고 구간별 특징을 짚어봅니다.`,
+    updatedAt: '2027-01-01',
     readMinutes: 5,
     relatedTools: [
       { label: '급여 & 실수령액 계산기', path: '/salary-calculator' },
@@ -271,27 +307,20 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     ],
     sections: [
       {
-        heading: '1. 2026년 주요 연봉 구간별 예상 월 실수령액 비교표',
+        heading: `1. ${RATES.year}년 주요 연봉 구간별 예상 월 실수령액 비교표`,
         paragraphs: [
-          '아래 표는 퇴직금 별도 연봉, 비과세 식대 월 20만원, 부양가족 1인(본인) 기준으로 산출한 월 세전 급여 및 공제 후 예상 실수령액 참고표입니다. 실제 회사 내규(추가 비과세 수당, 상여금 분리 지급 여부, 간이세액 80%·100%·120% 선택)에 따라 일부 차이가 발생할 수 있습니다.',
+          `아래 표는 퇴직금 별도 연봉, 비과세 식대 월 ${MEAL_LIMIT_LABEL}만원, 부양가족 1인(본인) 기준으로 산출한 월 세전 급여 및 공제 후 예상 실수령액 참고표입니다. 4대 보험 공제액은 ${RATES.year}년 법정 요율(국민연금 ${PENSION_LABEL}, 건강보험 ${HEALTH_LABEL}, 장기요양 건강보험료의 ${CARE_LABEL}, 고용보험 ${EMPLOYMENT_LABEL})로 계산했습니다. 실제 회사 내규(추가 비과세 수당, 상여금 분리 지급 여부, 간이세액 80%·100%·120% 선택)에 따라 일부 차이가 발생할 수 있습니다.`,
         ],
         table: {
           headers: ['계약 연봉', '세전 월급', '4대 보험 합계(약)', '소득세·지방세(약)', '예상 월 실수령액'],
-          rows: [
-            ['3,000만원', '2,500,000원', '215,900원', '64,400원', '약 2,219,000원'],
-            ['4,000만원', '3,333,333원', '294,200원', '114,500원', '약 2,924,000원'],
-            ['5,000만원', '4,166,666원', '372,500원', '208,000원', '약 3,586,000원'],
-            ['6,000만원', '5,000,000원', '450,800원', '334,000원', '약 4,215,000원'],
-            ['8,000만원', '6,666,666원', '573,000원', '645,000원', '약 5,448,000원'],
-            ['1억원', '8,333,333원', '651,000원', '1,082,000원', '약 6,600,000원'],
-          ],
+          rows: ANNUAL_SALARY_TABLE_ROWS,
         },
       },
       {
         heading: '2. 연봉이 오를수록 실수령 비율이 줄어드는 이유',
         paragraphs: [
           '대한민국 근로소득세는 소득 구간이 올라갈수록 높은 세율이 적용되는 누진세(6%~45%) 구조를 따릅니다. 연봉 3,000만원대에서는 세전 대비 실수령 비율이 약 88% 수준이지만, 연봉 1억원 구간에서는 약 79% 내외로 낮아집니다.',
-          '반면 국민연금은 기준소득월액 상한선(월 617만원 기준)이 존재하기 때문에 일정 연봉 이상부터는 국민연금 보험료가 더 이상 오르지 않고 고정되는 특징이 있습니다.',
+          `반면 국민연금은 기준소득월액 상한선(월 ${(RATES.nationalPension.baseMax / 10000).toLocaleString()}만원 기준)이 존재하기 때문에 일정 연봉 이상부터는 국민연금 보험료가 더 이상 오르지 않고 고정되는 특징이 있습니다.`,
         ],
       },
     ],
@@ -411,8 +440,8 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     category: '일정 & 달력',
     title: '2026~2027 대한민국 공휴일·대체공휴일 총정리 및 황금연휴 연차 배치 전략',
     summary:
-      '2026년과 2027년의 주요 설날·추석·국경일 대체공휴일 일정과 직장인이 최소 연차로 최장 연휴를 만들 수 있는 전략 포인트를 정리했습니다.',
-    updatedAt: '2026-12-26',
+      '2026년과 2027년의 주요 설날·추석·국경일 대체공휴일 일정(2026년부터 추가된 노동절·제헌절 포함)과 직장인이 최소 연차로 최장 연휴를 만들 수 있는 전략 포인트를 정리했습니다.',
+    updatedAt: '2027-01-01',
     readMinutes: 4,
     relatedTools: [
       { label: '한국 스마트 달력 (3개년)', path: '/korean-calendar' },
@@ -423,23 +452,26 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       {
         heading: '1. 2026~2027년 주목할 황금연휴 & 대체공휴일 요약',
         paragraphs: [
-          '「관공서의 공휴일에 관한 규정」에 따라 주말과 겹치는 주요 공휴일에는 평일 대체공휴일이 적용됩니다. 미리 연간 휴가 계획을 세워두면 항공권·숙소 예약 비용을 크게 절약할 수 있습니다.',
+          '「관공서의 공휴일에 관한 규정」에 따라 주말과 겹치는 주요 공휴일에는 평일 대체공휴일이 적용됩니다. 2026년 4월 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 새로 공휴일이 되었고 대체공휴일 대상에도 포함되었으므로, 아래 표처럼 연휴가 길어지는 구간이 생깁니다. 미리 연간 휴가 계획을 세워두면 항공권·숙소 예약 비용을 크게 절약할 수 있습니다.',
         ],
         table: {
           headers: ['시기', '연휴 구성', '연차 활용 전략', '최대 연속 휴일'],
           rows: [
             ['2026년 2월 (설날)', '2/16(월)~2/18(수)', '2/19(목)·20(금) 연차 2일 사용', '최대 9일 (2/14~2/22)'],
-            ['2026년 5월 (어린이날)', '5/5(화)', '5/4(월) 연차 1일 사용', '4일 연휴 (5/2~5/5)'],
-            ['2026년 9월 (추석)', '9/24(목)~9/28(월, 대체)', '별도 연차 없이 기본 5일 연휴', '기본 5일 (9/24~9/28)'],
+            ['2026년 5월 (노동절·어린이날)', '5/1(금) 노동절 ~ 5/5(화) 어린이날', '5/4(월) 연차 1일 사용', '최대 5일 (5/1~5/5)'],
+            ['2026년 7월 (제헌절)', '7/17(금) 제헌절', '별도 연차 없이 금·토·일 3일 연휴', '3일 (7/17~7/19)'],
+            ['2026년 9월 (추석)', '9/24(목)~9/26(토), 대체공휴일 없음', '9/28(월)은 평일 · 9/23(수) 또는 9/28(월) 연차 1일 사용', '기본 4일 (9/24~9/27), 연차 시 5일'],
             ['2027년 2월 (설날)', '2/6(토)~2/9(화, 대체)', '2/10(수)~12(금) 연차 3일 사용', '최대 9일 (2/6~2/14)'],
+            ['2027년 5월 (노동절·어린이날)', '5/1(토)~5/3(월, 노동절 대체), 5/5(수) 어린이날', '5/4(화) 연차 1일 사용', '최대 5일 (5/1~5/5)'],
+            ['2027년 7월 (제헌절)', '7/17(토)~7/19(월, 제헌절 대체)', '별도 연차 없이 3일 연휴', '3일 (7/17~7/19)'],
             ['2027년 9월 (추석)', '9/14(화)~9/16(목)', '9/13(월) 또는 9/17(금) 1일 사용', '6일 연휴'],
           ],
         },
       },
       {
-        heading: '2. 대체공휴일 적용 예외 날짜 확인하기',
+        heading: '2. 대체공휴일 적용 기준과 예외 날짜 확인하기',
         paragraphs: [
-          '설·추석 연휴, 어린이날, 삼일절, 광복절, 개천절, 한글날, 부처님오신날, 성탄절은 주말(토·일)과 겹치면 대체공휴일이 지정되지만, 신정(1월 1일)과 현충일(6월 6일)은 현행 규정상 대체공휴일 대상에서 제외됩니다.',
+          '국경일(삼일절·제헌절·광복절·개천절·한글날)과 노동절·어린이날·부처님오신날·성탄절은 토요일이나 일요일, 다른 공휴일과 겹치면 다음 첫 번째 비공휴일이 대체공휴일이 됩니다. 반면 설·추석 연휴는 일요일과 겹칠 때만 대체공휴일이 생기므로, 2026년 추석 연휴(9/24~9/26)처럼 토요일에 끝나는 해에는 9/28(월)이 평일 그대로입니다. 신정(1월 1일)과 현충일(6월 6일)은 현행 규정상 대체공휴일 대상에서 제외됩니다.',
         ],
       },
     ],

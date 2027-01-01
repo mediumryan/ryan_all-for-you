@@ -33,7 +33,7 @@ export const AboutPage = () => {
             <div className="text-xl mb-1">⚖️</div>
             <h3 className="font-bold text-slate-900 dark:text-white">법령·고시 기반 정확성</h3>
             <p className="mt-1 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-              근로기준법, 고용보험법, 소득세법, 주택임대차보호법, 과기정통부 월력요항 등 공식 정부 고시 기준에 따라 매년·매분기 수치를 점검하고 갱신합니다.
+              근로기준법, 고용보험법, 소득세법, 주택임대차보호법, 우주항공청 월력요항 등 공식 정부 고시 기준에 따라 매년·매분기 수치를 점검하고 갱신합니다.
             </p>
           </div>
           <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-800/40">

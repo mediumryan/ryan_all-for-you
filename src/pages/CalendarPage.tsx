@@ -8,8 +8,9 @@ interface DDayItem {
   date: string;
 }
 
+// 기본 예시 일정의 "올해의 마지막 날"은 해가 바뀌어도 현재 연도를 따른다
 const DEFAULT_ITEMS: DDayItem[] = [
-  { id: '1', title: '올해의 마지막 날', date: '2026-12-31' },
+  { id: '1', title: '올해의 마지막 날', date: `${new Date().getFullYear()}-12-31` },
   { id: '2', title: '설날 연휴', date: '2027-02-06' },
 ];
 

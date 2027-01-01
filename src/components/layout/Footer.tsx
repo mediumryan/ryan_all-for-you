@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { BrandLogo } from '../common/BrandLogo';
+import { ALL_TOOLS } from '../../data/tools';
 
 export const Footer = () => {
   const location = useLocation();
@@ -16,7 +17,7 @@ export const Footer = () => {
             <p className="text-xs text-slate-500 dark:text-slate-400 text-center md:text-left">
               {isJa
                 ? '日本の暮らしとお金のための無料計算ツール5選（ふるさと納税・手取り・消費税・年収の壁・新NISA）'
-                : '대한민국 직장인과 학생을 위한 40종 무료 웹 도구 & 실전 생활·금융 가이드 허브'}
+                : `대한민국 직장인과 학생을 위한 ${ALL_TOOLS.length}종 무료 웹 도구 & 실전 생활·금융 가이드 허브`}
             </p>
           </div>
 

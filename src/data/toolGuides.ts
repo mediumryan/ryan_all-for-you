@@ -1,3 +1,22 @@
+import { formatPercent, getStatutoryRates } from './statutoryRegistry';
+
+/**
+ * 도구 가이드 본문에 인용되는 법정 수치·연도 표기도 statutoryRegistry 단일 기준에서 만든다.
+ * (예: "2026 최저시급(10,030원)" 같은 고정 문구가 해가 바뀔 때 함께 갱신되도록)
+ */
+const STATUTORY = getStatutoryRates();
+const STATUTORY_YEAR = STATUTORY.year;
+const MIN_WAGE_LABEL = STATUTORY.minimumWage.hourly.toLocaleString();
+const MEAL_LIMIT_LABEL = (STATUTORY.mealNonTaxableLimit / 10000).toLocaleString();
+const PENSION_LABEL = formatPercent(STATUTORY.nationalPension.employeeRate);
+const HEALTH_LABEL = formatPercent(STATUTORY.healthInsurance.employeeRate, 3);
+const CARE_LABEL = formatPercent(STATUTORY.longTermCare.ratioOfHealthInsurance, 2);
+const EMPLOYMENT_LABEL = formatPercent(STATUTORY.employmentInsurance.employeeRate, 1);
+const BENEFIT_MAX_LABEL = STATUTORY.unemploymentBenefit.dailyMax.toLocaleString();
+const BENEFIT_MIN_LABEL = Math.floor(
+  STATUTORY.minimumWage.hourly * STATUTORY.unemploymentBenefit.minWageRatio * 8
+).toLocaleString();
+
 export interface ToolGuideData {
   title: string;
   intro: string;
@@ -180,7 +199,7 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
     intro:
       '올해를 기준으로 작년, 올해, 내년 총 3개년의 월간·연간 달력을 한곳에서 빠르게 조회하고, 계약 기간이나 납기일 산정에 필요한 실제 영업일(평일)을 계산할 수 있습니다.',
     points: [
-      '과기정통부 월력요항 및 「관공서의 공휴일에 관한 규정」에 따른 법정공휴일·대체공휴일·선거일 정보를 반영합니다.',
+      '우주항공청 월력요항 및 「관공서의 공휴일에 관한 규정」에 따른 법정공휴일·대체공휴일·선거일 정보를 반영합니다.',
       '영업일 카운터는 지정한 시작일과 종료일(모두 포함) 사이에서 토·일요일 주말과 평일에 겹친 법정공휴일을 자동으로 제외해 실제 근무일수를 알려줍니다.',
       '12개월 한눈에 보기 모드에서 원하는 달이나 공휴일을 클릭하면 해당 월간 달력 상세 화면으로 즉시 이동합니다.',
     ],
@@ -302,7 +321,7 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
     ],
     relatedLinks: [
       { label: '급여 & 4대 보험 실수령액 계산기', path: '/salary-calculator' },
-      { label: '2026 월급 실수령액 절세 가이드', path: '/guides/2026-salary-and-tax-guide' },
+      { label: `${STATUTORY_YEAR} 월급 실수령액 절세 가이드`, path: '/guides/2026-salary-and-tax-guide' },
     ],
   },
   'snake-game': {
@@ -459,12 +478,12 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
     ],
   },
   salary: {
-    title: '💰 2026 4대 보험 요율 및 근로소득세·비과세 식대 공제 원리',
+    title: `💰 ${STATUTORY_YEAR} 4대 보험 요율 및 근로소득세·비과세 식대 공제 원리`,
     intro:
       '계약 연봉 또는 월급에서 국민연금, 건강보험, 장기요양보험, 고용보험 및 근로소득세·지방소득세를 제외한 실제 통장 실수령액을 시뮬레이션합니다.',
     points: [
-      '4대 보험 근로자 부담률: 국민연금 4.5%(기준소득월액 상·하한 적용), 건강보험 3.545%, 장기요양보험(건보료의 12.95%), 고용보험 0.9%.',
-      '비과세 식대 공제: 월 20만원 한도의 식대는 과세 대상 급여에서 제외되어 세금과 4대 보험료 부담을 동시에 줄여줍니다.',
+      `4대 보험 근로자 부담률: 국민연금 ${PENSION_LABEL}(기준소득월액 상·하한 적용), 건강보험 ${HEALTH_LABEL}, 장기요양보험(건보료의 ${CARE_LABEL}), 고용보험 ${EMPLOYMENT_LABEL}.`,
+      `비과세 식대 공제: 월 ${MEAL_LIMIT_LABEL}만원 한도의 식대는 과세 대상 급여에서 제외되어 세금과 4대 보험료 부담을 동시에 줄여줍니다.`,
       '부양가족 수 공제: 본인 포함 부양가족 수가 많을수록 매달 원천징수되는 근로소득세가 줄어듭니다.',
     ],
     faqs: [
@@ -475,7 +494,7 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
     ],
   },
   parttime: {
-    title: '⏱️ 2026 최저시급(10,030원) & 주휴수당 발생 조건 계산 가이드',
+    title: `⏱️ ${STATUTORY_YEAR} 최저시급(${MIN_WAGE_LABEL}원) & 주휴수당 발생 조건 계산 가이드`,
     intro:
       '아르바이트·단시간 근로자의 주당 소정근로시간과 시급을 바탕으로 법정 주휴수당 지급 대상 여부와 주급·월 환산 급여를 계산합니다.',
     points: [
@@ -507,11 +526,11 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
     ],
   },
   unemployment: {
-    title: '📑 2026 실업급여(구직급여) 1일 상·하한액 및 소정급여일수 안내',
+    title: `📑 ${STATUTORY_YEAR} 실업급여(구직급여) 1일 상·하한액 및 소정급여일수 안내`,
     intro:
-      '퇴직 전 평균 월급, 고용보험 총 가입기간, 퇴직 당시 만 나이를 바탕으로 2026년 고용보험법 기준 예상 구직급여 일액과 총 수급액을 산출합니다.',
+      `퇴직 전 평균 월급, 고용보험 총 가입기간, 퇴직 당시 만 나이를 바탕으로 ${STATUTORY_YEAR}년 고용보험법 기준 예상 구직급여 일액과 총 수급액을 산출합니다.`,
     points: [
-      '2026년 1일 상·하한액: 상한액 66,000원, 하한액은 2026 최저시급(10,030원)의 80% × 1일 근로시간(8시간 기준 64,192원).',
+      `${STATUTORY_YEAR}년 1일 상·하한액: 상한액 ${BENEFIT_MAX_LABEL}원, 하한액은 ${STATUTORY_YEAR} 최저시급(${MIN_WAGE_LABEL}원)의 80% × 1일 근로시간(8시간 기준 ${BENEFIT_MIN_LABEL}원).`,
       '소정급여일수: 가입기간(1년 미만~10년 이상)과 연령(50세 미만 / 50세 이상·장애인)에 따라 120일~270일 지급.',
       '수급 기본 요건: 퇴직 전 18개월 내 피보험단위기간 180일 이상 및 비자발적 이직 사유.',
     ],
@@ -682,9 +701,9 @@ export const TOOL_GUIDE_ARTICLES: Record<string, ToolGuideData> = {
   holidays: {
     title: '🎌 대한민국 법정공휴일·대체공휴일 규정 및 황금연휴 전략',
     intro:
-      '과학기술정보통신부 월력요항 및 「관공서의 공휴일에 관한 규정」을 기반으로 2025·2026·2027년 공휴일·대체공휴일과 연차 배치 추천 일정을 제공합니다.',
+      '우주항공청 월력요항 및 「관공서의 공휴일에 관한 규정」을 기반으로 2025·2026·2027년 공휴일·대체공휴일과 연차 배치 추천 일정을 제공합니다.',
     points: [
-      '대체공휴일 적용 대상: 설날·추석 연휴 및 어린이날, 삼일절, 광복절, 개천절, 한글날, 부처님오신날, 성탄절이 주말과 겹치면 다음 비공휴일이 대체공휴일로 지정됩니다.',
+      '대체공휴일 적용 대상: 설날·추석 연휴(일요일과 겹칠 때) 및 삼일절·제헌절·광복절·개천절·한글날·노동절·어린이날·부처님오신날·성탄절(토·일요일과 겹칠 때)이 주말과 겹치면 다음 비공휴일이 대체공휴일로 지정됩니다. 신정과 현충일은 대체 대상이 아닙니다.',
       '징검다리 연휴 공략: 화요일이나 목요일이 공휴일인 주에 월요일 또는 금요일 연차 1개를 사용하면 4일 연휴를 만들 수 있습니다.',
     ],
     faqs: [
