@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AdBanner } from '../components/common/AdBanner';
 import { formatPercent, getStatutoryRates } from '../data/statutoryRegistry';
+import { calcSalaryBreakdown } from '../utils/salaryTax';
 
 export const SalaryCalculatorPage = () => {
   // 법정 요율은 statutoryRegistry 단일 기준에서 가져온다 (연도 시행일 기준 자동 적용)
@@ -15,36 +16,25 @@ export const SalaryCalculatorPage = () => {
   const [nonTaxable, setNonTaxable] = useState<number>(rates.mealNonTaxableLimit); // 비과세 식대 기본값
   const [familyCount, setFamilyCount] = useState<number>(1); // 본인 포함 부양가족 수
 
-  // 월 기준 과세 대상 계산
+  // 월 기준 과세 대상 계산 (연봉 기준이면 12로 나눠 월급여로 환산)
   const monthlyGross = calcType === 'annual' ? Math.floor(salaryInput / 12) : salaryInput;
-  const taxableIncome = Math.max(0, monthlyGross - nonTaxable);
 
-  // 4대 보험 요율 (근로자 부담분 기준)
-  // 국민연금: 기준소득월액 상·하한액 범위로 절사 후 근로자 부담률 적용
-  const pensionBase = Math.min(Math.max(taxableIncome, pensionRule.baseMin), pensionRule.baseMax);
-  const nationalPension = Math.floor(pensionBase * pensionRule.employeeRate);
-
-  // 건강보험: 보수월액 × 근로자 부담률
-  const healthInsurance = Math.floor(taxableIncome * healthRule.employeeRate);
-
-  // 장기요양보험: 건강보험료 × (장기요양보험료율 ÷ 건강보험료율)
-  const careInsurance = Math.floor(healthInsurance * careRule.ratioOfHealthInsurance);
-
-  // 고용보험(실업급여 계정): 근로자 부담률
-  const employmentInsurance = Math.floor(taxableIncome * employmentRule.employeeRate);
-
-  // 근로소득세 간이세액표 근사 추정 (부양가족 수 공제 반영)
-  const estimatedTax = Math.max(
-    0,
-    Math.floor((taxableIncome * 0.035 - (familyCount - 1) * 20000) * 0.8)
-  );
-  // 지방소득세: 소득세의 10%
-  const localTax = Math.floor(estimatedTax * 0.1);
-
-  // 총 공제액 및 예상 실수령액
-  const totalDeduction =
-    nationalPension + healthInsurance + careInsurance + employmentInsurance + estimatedTax + localTax;
-  const netSalary = Math.max(0, monthlyGross - totalDeduction);
+  // 4대 보험·근로소득세·지방소득세·실수령액은 가이드 표와 공유하는 공용 계산 로직(src/utils/salaryTax.ts)으로 산출
+  // 근로소득세: 국세청 근로소득 간이세액표(소득세법 시행령 별표 2) 산출 방식
+  const {
+    nationalPension,
+    healthInsurance,
+    careInsurance,
+    employmentInsurance,
+    taxTotal,
+    totalDeduction,
+    netSalary,
+  } = calcSalaryBreakdown({
+    monthlyGross,
+    nonTaxable,
+    familyCount,
+    rates,
+  });
 
   return (
     <div className="space-y-8">
@@ -217,7 +207,7 @@ export const SalaryCalculatorPage = () => {
                 </td>
                 <td className="px-5 py-3 text-slate-500">간이세액표 기준</td>
                 <td className="px-5 py-3 text-right text-rose-600 dark:text-rose-400">
-                  -{(estimatedTax + localTax).toLocaleString()}원
+                  -{taxTotal.toLocaleString()}원
                 </td>
               </tr>
               <tr className="bg-slate-50 font-bold dark:bg-slate-800/40">
@@ -234,8 +224,12 @@ export const SalaryCalculatorPage = () => {
 
         <p className="mt-3 text-[11px] leading-relaxed text-slate-400 dark:text-slate-500">
           ※ {rates.year}년 기준 근로자 부담 요율입니다. 국민연금 기준소득월액 {pensionRule.baseMin.toLocaleString()}원~
-          {pensionRule.baseMax.toLocaleString()}원({pensionRule.basePeriodLabel}) 범위에서 부과하며, 근로소득세는
-          간이세액표를 근사 추정한 값이라 실제 급여명세서와 차이가 있을 수 있습니다.
+          {pensionRule.baseMax.toLocaleString()}원({pensionRule.basePeriodLabel}) 범위에서 부과하며, 근로소득세는 국세청
+          근로소득 간이세액표(소득세법 시행령 별표 2) 산출 방식을 반영해 근로소득공제·기본공제·연금보험료공제·가족 수별
+          특별소득공제·기본세율 누진세율(6~45%)·근로소득세액공제를 계산한 뒤 매월 분으로 나눈 값입니다. 지방소득세는
+          소득세의 10%이고, 8세 이상 20세 이하 자녀가 있으면 자녀 수별 세액공제(1명 월 20,830원, 2명 월 45,830원)가 추가로
+          차감됩니다. 부양가족 추가공제(경로우대·장애인 등)와 연말정산 공제·감면은 반영되지 않아 실제 급여명세서와 차이가
+          있을 수 있습니다.
         </p>
       </div>
 
