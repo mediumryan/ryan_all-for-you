@@ -199,6 +199,15 @@ const MacMasterGuidePage = lazy(() =>
 const LinuxMasterGuidePage = lazy(() =>
   import('./pages/LinuxMasterGuidePage').then((m) => ({ default: m.LinuxMasterGuidePage }))
 );
+const YearEndTaxGuidePage = lazy(() =>
+  import('./pages/YearEndTaxGuidePage').then((m) => ({ default: m.YearEndTaxGuidePage }))
+);
+const WindowsTroubleshootingGuidePage = lazy(() =>
+  import('./pages/WindowsTroubleshootingGuidePage').then((m) => ({ default: m.WindowsTroubleshootingGuidePage }))
+);
+const LinuxPermissionsSshGuidePage = lazy(() =>
+  import('./pages/LinuxPermissionsSshGuidePage').then((m) => ({ default: m.LinuxPermissionsSshGuidePage }))
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })));
 const ContactPage = lazy(() => import('./pages/ContactPage').then((m) => ({ default: m.ContactPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then((m) => ({ default: m.TermsPage })));
@@ -295,6 +304,9 @@ export default function App() {
             <Route path="windows-master-guide" element={<WindowsMasterGuidePage />} />
             <Route path="mac-master-guide" element={<MacMasterGuidePage />} />
             <Route path="linux-master-guide" element={<LinuxMasterGuidePage />} />
+            <Route path="year-end-tax-guide" element={<YearEndTaxGuidePage />} />
+            <Route path="windows-troubleshooting-guide" element={<WindowsTroubleshootingGuidePage />} />
+            <Route path="linux-permissions-ssh-guide" element={<LinuxPermissionsSshGuidePage />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="contact" element={<ContactPage />} />
             <Route path="terms" element={<TermsPage />} />
