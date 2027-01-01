@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
-import { NavLink, Link } from 'react-router-dom';
+import { NavLink, Link, useLocation } from 'react-router-dom';
 import { TOOL_CATEGORIES, ALL_TOOLS, KNOWLEDGE_SUBCATEGORIES } from '../../data/tools';
+import { JA_TOOLS } from '../../data/jaTools';
 import { SearchModal } from '../common/SearchModal';
 import { BrandLogo } from '../common/BrandLogo';
 import { ThemeToggle } from '../common/ThemeToggle';
@@ -10,9 +11,14 @@ export const Header = () => {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  // /ja 경로에서는 일본어 툴 메뉴와 JA↔KO 전환 링크를 보여준다
+  const location = useLocation();
+  const isJa = location.pathname === '/ja' || location.pathname.startsWith('/ja/');
+
   // Ctrl+K / Cmd+K 단축키 리스너
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isJa) return;
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsSearchOpen((prev) => !prev);
@@ -20,7 +26,7 @@ export const Header = () => {
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [isJa]);
 
   return (
     <>
@@ -29,13 +35,45 @@ export const Header = () => {
           {/* 로고 & 메인 드롭다운 네비게이션 */}
           <div className="flex items-center gap-3 xl:gap-5">
             <NavLink
-              to="/"
+              to={isJa ? '/ja' : '/'}
               className="group flex shrink-0 items-center transition"
             >
               <BrandLogo />
             </NavLink>
 
-            {/* 데스크톱 그룹화 드롭다운 네비게이션 */}
+            {/* 데스크톱 그룹화 드롭다운 네비게이션 (일본어 경로에서는 일본어 툴 링크) */}
+            {isJa ? (
+              <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
+                <NavLink
+                  to="/ja"
+                  end
+                  className={({ isActive }) =>
+                    `whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                      isActive
+                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                        : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'
+                    }`
+                  }
+                >
+                  🇯🇵 日本語ツール
+                </NavLink>
+                {JA_TOOLS.map((tool) => (
+                  <NavLink
+                    key={tool.id}
+                    to={tool.path}
+                    className={({ isActive }) =>
+                      `whitespace-nowrap rounded-lg px-2 xl:px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                        isActive
+                          ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300'
+                          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400'
+                      }`
+                    }
+                  >
+                    {tool.icon} {tool.shortTitle}
+                  </NavLink>
+                ))}
+              </nav>
+            ) : (
             <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1">
               <NavLink
                 to="/"
@@ -162,23 +200,36 @@ export const Header = () => {
                 📚 가이드
               </NavLink>
             </nav>
+            )}
           </div>
 
-          {/* 우측 검색 버튼 & 테마 토글 & 모바일 햄버거 토글 */}
+          {/* 우측 검색 버튼 & 테마 토글 & JA/KO 전환 & 모바일 햄버거 토글 */}
           <div className="flex items-center gap-2">
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-1.5 text-xs text-slate-500 hover:border-indigo-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 transition"
-            >
-              <span>🔍</span>
-              <span className="hidden sm:inline">기능 빠른 검색...</span>
-              <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-400 shadow-sm border border-slate-200 dark:bg-slate-700 dark:border-slate-600">
-                ⌘K
-              </kbd>
-            </button>
+            {!isJa && (
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-100/80 px-3.5 py-1.5 text-xs text-slate-500 hover:border-indigo-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 transition"
+              >
+                <span>🔍</span>
+                <span className="hidden sm:inline">기능 빠른 검색...</span>
+                <kbd className="hidden sm:inline-block rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-slate-400 shadow-sm border border-slate-200 dark:bg-slate-700 dark:border-slate-600">
+                  ⌘K
+                </kbd>
+              </button>
+            )}
 
             {/* 다크/라이트 모드 토글 */}
             <ThemeToggle />
+
+            {/* 일본어/한국어 버전 전환 링크 */}
+            <Link
+              to={isJa ? '/' : '/ja'}
+              title={isJa ? '韓国語版トップページへ' : '日本語版ツールへ'}
+              aria-label={isJa ? '韓国語版トップページへ' : '日本語版ツールへ'}
+              className="inline-flex shrink-0 items-center gap-1 rounded-xl border border-slate-200 bg-slate-100/80 px-2.5 py-1.5 text-xs font-bold text-slate-600 transition hover:border-indigo-300 hover:bg-white dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            >
+              {isJa ? '🇰🇷 KO' : '🇯🇵 JA'}
+            </Link>
 
             {/* 모바일 메뉴 버튼 */}
             <button
@@ -193,6 +244,45 @@ export const Header = () => {
         {/* 모바일 전체 카테고리 드로어 */}
         {mobileMenuOpen && (
           <div className="lg:hidden border-t border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900 space-y-4 max-h-[75vh] overflow-y-auto">
+            {isJa ? (
+              <>
+                <div className="flex flex-wrap gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
+                  <Link
+                    to="/ja"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg bg-indigo-50 px-3 py-1.5 text-xs font-bold text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300"
+                  >
+                    🇯🇵 日本語ツール一覧
+                  </Link>
+                  <Link
+                    to="/"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                  >
+                    🇰🇷 韓国語版トップ
+                  </Link>
+                </div>
+                <div className="space-y-1.5">
+                  <div className="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1.5">
+                    <span>🧰</span>
+                    <span>日本語の無料ツール</span>
+                  </div>
+                  <div className="grid grid-cols-1 gap-1.5 pl-2">
+                    {JA_TOOLS.map((tool) => (
+                      <Link
+                        key={tool.id}
+                        to={tool.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="rounded-lg p-1.5 text-xs text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                      >
+                        {tool.icon} {tool.title}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              </>
+            ) : (
+            <>
             <div className="flex flex-wrap gap-2 pb-2 border-b border-slate-100 dark:border-slate-800">
               <Link
                 to="/guides"
@@ -239,12 +329,14 @@ export const Header = () => {
                 </div>
               );
             })}
+            </>
+            )}
           </div>
         )}
       </header>
 
       {/* 검색 모달 */}
-      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <SearchModal isOpen={isSearchOpen && !isJa} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 };

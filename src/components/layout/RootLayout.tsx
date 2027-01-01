@@ -1,12 +1,15 @@
-import { Link, Outlet } from 'react-router-dom';
+import { Link, Outlet, useLocation } from 'react-router-dom';
 import { Header } from './Header';
 import { Footer } from './Footer';
 import { AdBanner } from '../common/AdBanner';
 import { SEO } from '../common/SEO';
 import { ALL_TOOLS } from '../../data/tools';
+import { JA_TOOLS } from '../../data/jaTools';
 
 export const RootLayout = () => {
   const hotTools = ALL_TOOLS.filter((t) => t.isHot).slice(0, 8);
+  const location = useLocation();
+  const isJa = location.pathname === '/ja' || location.pathname.startsWith('/ja/');
 
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
@@ -23,6 +26,51 @@ export const RootLayout = () => {
 
           {/* 사이드바 영역 */}
           <aside className="lg:col-span-4 xl:col-span-3 flex flex-col gap-6">
+            {isJa ? (
+              <>
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
+                    <span>🇯🇵 日本語ツール</span>
+                    <span className="text-[10px] text-slate-400">5</span>
+                  </h3>
+                  <ul className="mt-3 space-y-2 text-xs text-slate-600 dark:text-slate-400">
+                    {JA_TOOLS.map((tool) => (
+                      <li key={tool.id}>
+                        <Link
+                          to={tool.path}
+                          className="flex items-center gap-2 transition hover:text-indigo-600 dark:hover:text-indigo-400"
+                        >
+                          <span>{tool.icon}</span>
+                          <span className="truncate font-medium">{tool.shortTitle}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to="/ja"
+                    className="mt-3 block text-[11px] font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    日本語トップへ →
+                  </Link>
+                </div>
+
+                <div className="rounded-2xl border border-indigo-100 bg-indigo-50/70 p-4 text-xs text-indigo-900 dark:border-indigo-900/50 dark:bg-indigo-950/30 dark:text-indigo-200 space-y-2">
+                  <div className="font-bold flex items-center gap-1.5">
+                    <span>🛡️</span>
+                    <span>すべてブラウザ内で計算</span>
+                  </div>
+                  <p className="leading-relaxed text-[11px] text-indigo-800/90 dark:text-indigo-300/90">
+                    入力した年収や金額は外部に送信・保存されません。表示内容は2027年1月時点の税制・料率をもとにした概算です。
+                  </p>
+                  <Link to="/ja" className="inline-block font-bold text-indigo-700 hover:underline dark:text-indigo-300">
+                    ご利用にあたって →
+                  </Link>
+                </div>
+
+                <AdBanner format="rectangle" label="サイドバー広告" />
+              </>
+            ) : (
+            <>
             <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
               <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 flex items-center justify-between">
                 <span>🔥 실시간 인기 도구</span>
@@ -91,6 +139,8 @@ export const RootLayout = () => {
 
               <AdBanner format="rectangle" label="사이드바 배너 1" />
             </div>
+            </>
+            )}
           </aside>
         </div>
       </main>

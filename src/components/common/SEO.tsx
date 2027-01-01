@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { ALL_TOOLS } from '../../data/tools';
 import { GUIDE_ARTICLES } from '../../data/guides';
+import { JA_HUB_META, JA_TOOLS } from '../../data/jaTools';
 
 const DOMAIN = 'https://afyneed.com';
 
@@ -20,6 +21,12 @@ export const SEO = () => {
     // 현재 경로에 맞는 툴 검색
     const matchedTool = ALL_TOOLS.find((t) => t.path === pathname || `${t.path}/` === pathname);
 
+    // 일본어 툴(/ja, /ja/*) 경로 판별
+    const isJaPath = pathname === '/ja' || pathname.startsWith('/ja/');
+    const matchedJaTool = isJaPath
+      ? JA_TOOLS.find((t) => t.path === pathname || `${t.path}/` === pathname)
+      : undefined;
+
     let title = DEFAULT_TITLE;
     let description = DEFAULT_DESC;
     let keywords = DEFAULT_KEYWORDS;
@@ -29,7 +36,15 @@ export const SEO = () => {
       ? GUIDE_ARTICLES.find((g) => `/guides/${g.slug}` === pathname)
       : undefined;
 
-    if (matchedTool) {
+    if (matchedJaTool) {
+      title = `${matchedJaTool.title} | All For You`;
+      description = matchedJaTool.seoDescription;
+      keywords = `${matchedJaTool.keywords.join(', ')}, All For You`;
+    } else if (pathname === '/ja' || pathname === '/ja/') {
+      title = JA_HUB_META.title;
+      description = JA_HUB_META.description;
+      keywords = JA_HUB_META.keywords.join(', ');
+    } else if (matchedTool) {
       title = `${matchedTool.title} | All For You`;
       description = `${matchedTool.description} - 100% 무료, 설치나 회원가입 없는 직장인/학생 필수 도구.`;
       keywords = `${matchedTool.keywords.join(', ')}, all for you, 올포유, 무료계산기`;
@@ -92,6 +107,28 @@ export const SEO = () => {
     }
     canonicalLink.setAttribute('href', canonicalUrl);
 
+    // 3-1. 문서 언어(html lang)와 hreflang 대체 링크 갱신
+    document.documentElement.lang = isJaPath ? 'ja' : 'ko';
+    document
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((el) => el.remove());
+    const hreflangList = isJaPath
+      ? [
+          { hreflang: 'ja', href: canonicalUrl },
+          { hreflang: 'x-default', href: `${DOMAIN}/` },
+        ]
+      : [
+          { hreflang: 'ko', href: canonicalUrl },
+          { hreflang: 'x-default', href: canonicalUrl },
+        ];
+    hreflangList.forEach(({ hreflang, href }) => {
+      const link = document.createElement('link');
+      link.setAttribute('rel', 'alternate');
+      link.setAttribute('hreflang', hreflang);
+      link.setAttribute('href', href);
+      document.head.appendChild(link);
+    });
+
     // 4. Schema.org 구조화 데이터 (JSON-LD) 삽입 (검색엔진 리치 스니펫 대응)
     let ldJsonScript = document.getElementById('afy-json-ld') as HTMLScriptElement | null;
     if (!ldJsonScript) {
@@ -101,7 +138,33 @@ export const SEO = () => {
       document.head.appendChild(ldJsonScript);
     }
 
-    if (matchedTool) {
+    if (matchedJaTool) {
+      ldJsonScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: matchedJaTool.title,
+        url: canonicalUrl,
+        description: matchedJaTool.description,
+        applicationCategory: 'UtilityApplication',
+        operatingSystem: 'All',
+        inLanguage: 'ja',
+        browserRequirements: 'Requires JavaScript',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'JPY',
+        },
+      });
+    } else if (pathname === '/ja' || pathname === '/ja/') {
+      ldJsonScript.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: '日本の暮らしとお金の計算ツール',
+        url: canonicalUrl,
+        description: JA_HUB_META.description,
+        inLanguage: 'ja',
+      });
+    } else if (matchedTool) {
       ldJsonScript.textContent = JSON.stringify({
         '@context': 'https://schema.org',
         '@type': 'WebApplication',

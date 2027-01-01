@@ -215,6 +215,22 @@ const GuidesPage = lazy(() => import('./pages/GuidesPage').then((m) => ({ defaul
 const PrivacyPolicyPage = lazy(() =>
   import('./pages/PrivacyPolicyPage').then((m) => ({ default: m.PrivacyPolicyPage }))
 );
+const JaHubPage = lazy(() => import('./pages/ja/JaHubPage').then((m) => ({ default: m.JaHubPage })));
+const FurusatoTaxPage = lazy(() =>
+  import('./pages/ja/FurusatoTaxPage').then((m) => ({ default: m.FurusatoTaxPage }))
+);
+const SalaryNetPage = lazy(() =>
+  import('./pages/ja/SalaryNetPage').then((m) => ({ default: m.SalaryNetPage }))
+);
+const ConsumptionTaxPage = lazy(() =>
+  import('./pages/ja/ConsumptionTaxPage').then((m) => ({ default: m.ConsumptionTaxPage }))
+);
+const FuyoWallPage = lazy(() =>
+  import('./pages/ja/FuyoWallPage').then((m) => ({ default: m.FuyoWallPage }))
+);
+const NisaSimulatorPage = lazy(() =>
+  import('./pages/ja/NisaSimulatorPage').then((m) => ({ default: m.NisaSimulatorPage }))
+);
 
 const RouteLoadingFallback = () => (
   <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
@@ -313,6 +329,12 @@ export default function App() {
             <Route path="guides" element={<GuidesPage />} />
             <Route path="guides/:slug" element={<GuidesPage />} />
             <Route path="privacy" element={<PrivacyPolicyPage />} />
+            <Route path="ja" element={<JaHubPage />} />
+            <Route path="ja/furusato-tax" element={<FurusatoTaxPage />} />
+            <Route path="ja/salary-net" element={<SalaryNetPage />} />
+            <Route path="ja/consumption-tax" element={<ConsumptionTaxPage />} />
+            <Route path="ja/fuyo-wall" element={<FuyoWallPage />} />
+            <Route path="ja/nisa-simulator" element={<NisaSimulatorPage />} />
           </Route>
         </Routes>
       </Suspense>

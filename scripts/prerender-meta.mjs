@@ -58,8 +58,14 @@ function escapeHtml(str) {
     .replaceAll('"', '&quot;');
 }
 
-function buildPageHtml(template, { title, description, keywords, canonicalUrl, jsonLd, bodyHtml }) {
+function buildPageHtml(
+  template,
+  { title, description, keywords, canonicalUrl, jsonLd, bodyHtml, lang = 'ko', hreflangs = [] }
+) {
   let html = template;
+
+  // 문서 언어(html lang) — 일본어 라우트는 ja, 기존 한국어 페이지는 ko 유지
+  html = html.replace(/<html lang="[^"]*">/, `<html lang="${escapeHtml(lang)}">`);
 
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
@@ -83,11 +89,21 @@ function buildPageHtml(template, { title, description, keywords, canonicalUrl, j
     `<meta property="og:description" content="${escapeHtml(description)}" />`
   );
 
-  // 기존 canonical/ld+json 제거 후 head 닫기 직전에 삽입
+  // 기존 canonical/ld+json/hreflang 제거 후 head 닫기 직전에 삽입
   html = html.replace(/<link rel="canonical"[^>]*>\s*/g, '');
+  html = html.replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/g, '');
   html = html.replace(/<script id="afy-json-ld"[\s\S]*?<\/script>\s*/g, '');
 
-  const headInject = `    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n    <script id="afy-json-ld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`;
+  const hreflangTags = hreflangs
+    .map(
+      (h) =>
+        `    <link rel="alternate" hreflang="${escapeHtml(h.hreflang)}" href="${escapeHtml(h.href)}" />`
+    )
+    .join('\n');
+
+  const headInject = `    <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />\n${
+    hreflangTags ? `${hreflangTags}\n` : ''
+  }    <script id="afy-json-ld" type="application/ld+json">${JSON.stringify(jsonLd)}</script>\n  </head>`;
   html = html.replace('  </head>', headInject);
 
   html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
@@ -105,6 +121,7 @@ function main() {
   const { GUIDE_ARTICLES } = loadTsModule('src/data/guides.ts');
   const { TOOL_GUIDE_ARTICLES } = loadTsModule('src/data/toolGuides.ts');
   const { getStatutoryRates } = loadTsModule('src/data/statutoryRegistry.ts');
+  const { JA_TOOLS, JA_HUB_META } = loadTsModule('src/data/jaTools.ts');
 
   // 사이트 메타 문구의 연도 표기도 법정 수치 레지스트리의 적용 연도를 따른다
   const statutoryYear = getStatutoryRates().year;
@@ -305,7 +322,82 @@ function main() {
     });
   }
 
+  // 5. 日本語ツール (/ja) 허브 및 개별 5개 도구
+  routes.push({
+    filePath: path.join(DIST_DIR, 'ja.html'),
+    title: JA_HUB_META.title,
+    description: JA_HUB_META.description,
+    keywords: JA_HUB_META.keywords.join(', '),
+    canonicalUrl: `${DOMAIN}/ja`,
+    lang: 'ja',
+    hreflangs: [
+      { hreflang: 'ja', href: `${DOMAIN}/ja` },
+      { hreflang: 'x-default', href: `${DOMAIN}/` },
+    ],
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: '日本の暮らしとお金の計算ツール',
+      url: `${DOMAIN}/ja`,
+      inLanguage: 'ja',
+      description: JA_HUB_META.description,
+    },
+    bodyHtml: `<main><h1>日本の暮らしとお金の計算ツール</h1><p>${escapeHtml(
+      JA_HUB_META.description
+    )}</p><ul>${JA_TOOLS.map(
+      (t) =>
+        `<li><a href="${escapeHtml(t.path)}">${escapeHtml(t.title)}</a> - ${escapeHtml(t.description)}</li>`
+    ).join('\n')}</ul></main>`,
+  });
+
+  for (const tool of JA_TOOLS) {
+    const cleanPath = tool.path.replace(/^\//, '');
+    routes.push({
+      filePath: path.join(DIST_DIR, `${cleanPath}.html`),
+      title: `${tool.title} | All For You`,
+      description: tool.seoDescription,
+      keywords: `${tool.keywords.join(', ')}, All For You`,
+      canonicalUrl: `${DOMAIN}${tool.path}`,
+      lang: 'ja',
+      hreflangs: [
+        { hreflang: 'ja', href: `${DOMAIN}${tool.path}` },
+        { hreflang: 'x-default', href: `${DOMAIN}/` },
+      ],
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: tool.title,
+        url: `${DOMAIN}${tool.path}`,
+        description: tool.description,
+        applicationCategory: 'UtilityApplication',
+        operatingSystem: 'All',
+        inLanguage: 'ja',
+        browserRequirements: 'Requires JavaScript',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'JPY' },
+      },
+      bodyHtml: `<main><article><h1>${escapeHtml(tool.title)}</h1><p>${escapeHtml(
+        tool.description
+      )}</p><ul>${tool.highlights
+        .map((h) => `<li>${escapeHtml(h)}</li>`)
+        .join('')}</ul><p><a href="/ja">日本語ツール一覧へ</a></p></article></main>`,
+    });
+  }
+
   for (const route of routes) {
+    // 기존 한국어 라우트는 lang=ko와 ko/x-default hreflang을 유지한다
+    if (!route.lang) route.lang = 'ko';
+    if (!route.hreflangs) {
+      route.hreflangs =
+        route.lang === 'ja'
+          ? [
+              { hreflang: 'ja', href: route.canonicalUrl },
+              { hreflang: 'x-default', href: `${DOMAIN}/` },
+            ]
+          : [
+              { hreflang: 'ko', href: route.canonicalUrl },
+              { hreflang: 'x-default', href: route.canonicalUrl },
+            ];
+    }
     fs.mkdirSync(path.dirname(route.filePath), { recursive: true });
     const html = buildPageHtml(template, route);
     fs.writeFileSync(route.filePath, html, 'utf8');
