@@ -68,7 +68,7 @@ export interface LongTermCareRule {
   status: StatutoryValueStatus;
 }
 
-/** 고용보험(실업급여 계정) (고용보험법 시행령 제12조) */
+/** 고용보험(실업급여 계정) (고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 제12조) */
 export interface EmploymentInsuranceRule {
   /** 전체 요율(근로자+사업주) */
   totalRate: number;
@@ -213,26 +213,23 @@ export const STATUTORY_RATES: Record<number, StatutoryRates> = {
     longTermCare: {
       ratioOfHealthInsurance: 0.139,
       rateOfIncome: 0.009994,
-      status: 'pending',
+      status: 'confirmed',
     },
     employmentInsurance: {
-      totalRate: 0.018,
-      employeeRate: 0.009,
+      totalRate: 0.02,
+      employeeRate: 0.01,
       status: 'confirmed',
     },
     unemploymentBenefit: {
-      dailyMax: 68100,
-      baseDailyWageCap: 113500,
+      dailyMax: 70568,
+      baseDailyWageCap: 117614,
       minWageRatio: 0.8,
       benefitRatio: 0.6,
-      status: 'pending',
+      status: 'confirmed',
     },
     mealNonTaxableLimit: 200000,
-    confirmed: false,
+    confirmed: true,
     pendingNotes: [
-      '장기요양보험료율 13.90%(소득 대비 0.9994%)는 2026-10-30 장기요양위원회 의결값으로, 시행령 개정안이 입법예고(2026-11-10~12-14)된 상태이며 2026-12-18 기준 공포 전이다.',
-      '고용보험(실업급여) 요율은 현행 1.8%(근로자 0.9%)가 유지된다. 2.0%(근로자 1.0%) 인상안은 시행령 개정안 입법예고(고용노동부공고 제2026-450호) 후 공포 전이다.',
-      '구직급여 1일 상한액은 현행 시행령 기준 68,100원(기초일액 상한 113,500원)이다. 2027년 최저임금 10,700원을 반영한 하한액 68,480원(8시간)이 상한액을 넘어, 고용보험법 제46조 제2항에 따라 실제 지급액은 하한액이 적용된다. 상한액을 하한액의 103%로 연동하는 시행령 개정안(기초일액 상한 = 최저임금 × 8시간 × 1.374, 1일 약 70,568원)은 2026-09-22 입법예고 후 2026-12-18 기준 공포 전이다.',
       '국민연금 기준소득월액 상·하한액(41만~659만원)은 2026-07-01~2027-06-30 적용분이며, 2027-07-01 이후 구간은 2027년 상반기 고시 예정이다.',
     ],
     sources: [
@@ -245,8 +242,24 @@ export const STATUTORY_RATES: Record<number, StatutoryRates> = {
         url: 'https://www.korea.kr/news/policyNewsView.do?newsId=148971474',
       },
       {
+        label: '노인장기요양보험법 시행령 일부개정령 (대통령령 제37003호, 2026-12-29 공포, 2027-01-01 시행) — 장기요양보험료율 100만분의 9,994',
+        url: 'https://www.law.go.kr/LSW/lsRvsDocInfoR.do?lsiSeq=293457',
+      },
+      {
         label: '2027년 장기요양보험료율 0.9994% / 건보료 대비 13.90% (보건복지부, 2026-10-30)',
         url: 'https://www.mohw.go.kr/gallery.es?act=view&bid=0003&list_no=380579&mid=a10606030000',
+      },
+      {
+        label: '고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령 일부개정령 제12조 (대통령령 제37053호, 2026-12-31 공포, 2027-01-01 시행) — 실업급여 보험료율 2.0%(노사 각각 1.0%)',
+        url: 'https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsId=009842',
+      },
+      {
+        label: '고용보험법 시행령 일부개정령 제68조 제1항 (대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행) — 기초일액 상한 117,614원, 구직급여 1일 상한 70,568원',
+        url: 'https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&lsiSeq=293995',
+      },
+      {
+        label: '고용보험법 시행령 등 고용노동부 소관 시행령안 국무회의 의결 (고용노동부 보도자료, 2026-12-29)',
+        url: 'https://moel.go.kr/news/enews/report/enewsView.do?news_seq=20490',
       },
       {
         label: '국민연금 보험료율 2027년 10% (국민연금법 부칙, 법률 제20903호)',
@@ -343,7 +356,7 @@ export const STATUTORY_UPDATE_REGISTRY: StatutoryItem[] = [
     targetFile: 'src/pages/SalaryCalculatorPage.tsx',
     category: 'tax_labor',
     updateCycle: '매년 1월 1일 (4대보험/소득세), 매년 7월 1일 (국민연금 상·하한액)',
-    lastVerifiedDate: '2026-12-18',
+    lastVerifiedDate: '2027-01-01',
     officialSource: {
       agency: '국민건강보험공단 / 국민연금공단 / 국세청 홈택스',
       url: 'https://www.nhis.or.kr',
@@ -367,7 +380,7 @@ export const STATUTORY_UPDATE_REGISTRY: StatutoryItem[] = [
     targetFile: 'src/pages/UnemploymentCalculatorPage.tsx',
     category: 'tax_labor',
     updateCycle: '매년 1월 1일 (최저임금 연동)',
-    lastVerifiedDate: '2026-12-18',
+    lastVerifiedDate: '2027-01-01',
     officialSource: {
       agency: '고용노동부 / 고용보험 e-고용서비스',
       url: 'https://www.ei.go.kr',
