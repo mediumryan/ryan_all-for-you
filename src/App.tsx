@@ -249,6 +249,9 @@ const MortgageLoanPage = lazy(() =>
 const WarikanPage = lazy(() =>
   import('./pages/ja/WarikanPage').then((m) => ({ default: m.WarikanPage }))
 );
+const JaCalendarPage = lazy(() =>
+  import('./pages/ja/JaCalendarPage').then((m) => ({ default: m.JaCalendarPage }))
+);
 
 const RouteLoadingFallback = () => (
   <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
@@ -359,6 +362,7 @@ export default function App() {
             <Route path="ja/wareki-converter" element={<WarekiConverterPage />} />
             <Route path="ja/mortgage-loan" element={<MortgageLoanPage />} />
             <Route path="ja/warikan" element={<WarikanPage />} />
+            <Route path="ja/calendar" element={<JaCalendarPage />} />
           </Route>
         </Routes>
       </Suspense>
