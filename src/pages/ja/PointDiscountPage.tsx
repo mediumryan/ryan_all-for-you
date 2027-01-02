@@ -850,14 +850,12 @@ export const PointDiscountPage = () => {
                     </td>
                   </tr>
                   <tr className="bg-white dark:bg-slate-900">
-                    <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">
-                      1{unitShort(productA.unit)}あたり（実質）
+                    <td className="px-4 py-2.5 text-slate-600 dark:text-slate-300">1{unitShort(productA.unit)}あたり（実質）</td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-800 dark:text-slate-200">
+                      {calcA.valid ? `${fmtUnitPrice(calcA.effUnitPrice)}/${unitShort(productA.unit)}` : '—'}
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono text-slate-800 dark:text-slate-200">
-                      {calcA.valid ? fmtUnitPrice(calcA.effUnitPrice) : '—'}
-                    </td>
-                    <td className="px-4 py-2.5 text-right font-mono text-slate-800 dark:text-slate-200">
-                      {calcB.valid ? fmtUnitPrice(calcB.effUnitPrice) : '—'}
+                      {calcB.valid ? `${fmtUnitPrice(calcB.effUnitPrice)}/${unitShort(productB.unit)}` : '—'}
                     </td>
                   </tr>
                   <tr className="bg-indigo-50/70 dark:bg-indigo-950/30">
@@ -869,14 +867,14 @@ export const PointDiscountPage = () => {
                         comparable && cheaper === 'a' ? 'text-indigo-700 dark:text-indigo-300' : 'text-slate-900 dark:text-white'
                       }`}
                     >
-                      {calcA.valid ? fmtPer100(calcA.per100) : '—'}
+                      {calcA.valid ? `${fmtPer100(calcA.per100)}/${unitShort(productA.unit)}` : '—'}
                     </td>
                     <td
                       className={`px-4 py-2.5 text-right font-mono font-extrabold ${
                         comparable && cheaper === 'b' ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-900 dark:text-white'
                       }`}
                     >
-                      {calcB.valid ? fmtPer100(calcB.per100) : '—'}
+                      {calcB.valid ? `${fmtPer100(calcB.per100)}/${unitShort(productB.unit)}` : '—'}
                     </td>
                   </tr>
                   <tr className="bg-white dark:bg-slate-900">
@@ -884,15 +882,20 @@ export const PointDiscountPage = () => {
                       100{unitShort(productA.unit)}あたり（ポイント還元前）
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-400">
-                      {calcA.valid ? fmtPer100(calcA.per100Normal) : '—'}
+                      {calcA.valid ? `${fmtPer100(calcA.per100Normal)}/${unitShort(productA.unit)}` : '—'}
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-400">
-                      {calcB.valid ? fmtPer100(calcB.per100Normal) : '—'}
+                      {calcB.valid ? `${fmtPer100(calcB.per100Normal)}/${unitShort(productB.unit)}` : '—'}
                     </td>
                   </tr>
                 </tbody>
               </table>
             </div>
+            {!sameUnit && (
+              <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
+                ※ 単価の行は、それぞれ入力された単位（商品A：{unitShort(productA.unit)}／商品B：{unitShort(productB.unit)}）ごとの値です。単位が異なるため大小の比較はできません。
+              </p>
+            )}
             <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400">
               ※ 価格は税込で入力してください（税抜の場合は税込に直してから入力）。実質単価＝（価格 − ポイント）÷ 内容量。100{unitShort(productA.unit)}あたりは、1{unitShort(productA.unit)}あたりの実質単価×100です。ポイントは1円未満を切り捨てています。
             </p>
