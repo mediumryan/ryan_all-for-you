@@ -240,6 +240,15 @@ const FuyoWallPage = lazy(() =>
 const NisaSimulatorPage = lazy(() =>
   import('./pages/ja/NisaSimulatorPage').then((m) => ({ default: m.NisaSimulatorPage }))
 );
+const WarekiConverterPage = lazy(() =>
+  import('./pages/ja/WarekiConverterPage').then((m) => ({ default: m.WarekiConverterPage }))
+);
+const MortgageLoanPage = lazy(() =>
+  import('./pages/ja/MortgageLoanPage').then((m) => ({ default: m.MortgageLoanPage }))
+);
+const WarikanPage = lazy(() =>
+  import('./pages/ja/WarikanPage').then((m) => ({ default: m.WarikanPage }))
+);
 
 const RouteLoadingFallback = () => (
   <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
@@ -347,6 +356,9 @@ export default function App() {
             <Route path="ja/consumption-tax" element={<ConsumptionTaxPage />} />
             <Route path="ja/fuyo-wall" element={<FuyoWallPage />} />
             <Route path="ja/nisa-simulator" element={<NisaSimulatorPage />} />
+            <Route path="ja/wareki-converter" element={<WarekiConverterPage />} />
+            <Route path="ja/mortgage-loan" element={<MortgageLoanPage />} />
+            <Route path="ja/warikan" element={<WarikanPage />} />
           </Route>
         </Routes>
       </Suspense>

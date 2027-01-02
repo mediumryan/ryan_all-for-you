@@ -66,7 +66,7 @@ export const JaHubPage = () => {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <h2 className="text-xl font-bold text-slate-900 dark:text-white">無料ツール 5選</h2>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white">無料ツール {JA_TOOLS.length}選</h2>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
               カードをタップすると、その場で計算を始められます。
             </p>
