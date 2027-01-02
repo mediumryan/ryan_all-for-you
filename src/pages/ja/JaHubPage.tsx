@@ -46,8 +46,8 @@ export const JaHubPage = () => {
           日本の暮らしとお金の計算ツール
         </h1>
         <p className="mt-3 max-w-2xl text-sm leading-relaxed text-indigo-100 sm:text-base">
-          ふるさと納税・手取り・消費税・年収の壁・新NISAを、登録なし・無料でかんたんシミュレーション。
-          すべての計算はブラウザ内で完結し、入力内容は送信されません。
+          ふるさと納税・手取り・消費税・年収の壁・新NISAから、年齢・履歴書の早見、失業保険（基本手当）、割引・ポイント還元の計算まで。
+          登録なし・無料でかんたんシミュレーションできます。すべての計算はブラウザ内で完結し、入力内容は送信されません。
         </p>
 
         <div className="mt-6 flex flex-wrap gap-2 text-xs">

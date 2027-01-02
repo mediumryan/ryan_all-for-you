@@ -252,6 +252,15 @@ const WarikanPage = lazy(() =>
 const JaCalendarPage = lazy(() =>
   import('./pages/ja/JaCalendarPage').then((m) => ({ default: m.JaCalendarPage }))
 );
+const AgeCalcPage = lazy(() =>
+  import('./pages/ja/AgeCalcPage').then((m) => ({ default: m.AgeCalcPage }))
+);
+const UnemploymentBenefitPage = lazy(() =>
+  import('./pages/ja/UnemploymentBenefitPage').then((m) => ({ default: m.UnemploymentBenefitPage }))
+);
+const PointDiscountPage = lazy(() =>
+  import('./pages/ja/PointDiscountPage').then((m) => ({ default: m.PointDiscountPage }))
+);
 
 const RouteLoadingFallback = () => (
   <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm dark:border-slate-800 dark:bg-slate-900 space-y-4">
@@ -363,6 +372,9 @@ export default function App() {
             <Route path="ja/mortgage-loan" element={<MortgageLoanPage />} />
             <Route path="ja/warikan" element={<WarikanPage />} />
             <Route path="ja/calendar" element={<JaCalendarPage />} />
+            <Route path="ja/age-calc" element={<AgeCalcPage />} />
+            <Route path="ja/unemployment-benefit" element={<UnemploymentBenefitPage />} />
+            <Route path="ja/point-discount" element={<PointDiscountPage />} />
           </Route>
         </Routes>
       </Suspense>

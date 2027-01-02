@@ -322,7 +322,7 @@ function main() {
     });
   }
 
-  // 5. 日本語ツール (/ja) 허브 및 개별 5개 도구
+  // 5. 日本語ツール (/ja) 허브 및 JA_TOOLS의 개별 도구
   routes.push({
     filePath: path.join(DIST_DIR, 'ja.html'),
     title: JA_HUB_META.title,
